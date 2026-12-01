@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.10 - 2026-12-01
+
+### Arreglado
+- El tooltip de información de la calculadora se adapta al ancho de la
+  pantalla y ya no se sale por los laterales en móvil.
+
 ## 0.40.9 - 2026-12-01
 
 ### Cambiado

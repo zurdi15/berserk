@@ -25,12 +25,19 @@ function computePosition() {
   const trigger = triggerEl.value
   if (!trigger) return
   const rect = trigger.getBoundingClientRect()
+  const maxWidth = Math.min(384, window.innerWidth - 16)
+  const halfWidth = maxWidth / 2
+  const center = Math.min(
+    Math.max(rect.left + rect.width / 2, halfWidth + 8),
+    window.innerWidth - halfWidth - 8,
+  )
   // centrado horizontalmente sobre el trigger (transform, no medir el ancho
   // del globo: así el primer pintado ya sale bien colocado, sin el salto de
   // una segunda pasada tras medir)
   style.value = {
     position: 'fixed',
-    left: `${rect.left + rect.width / 2}px`,
+    left: `${center}px`,
+    maxWidth: `${maxWidth}px`,
     bottom: `${window.innerHeight - rect.top + GAP_PX}px`,
     transform: 'translateX(-50%)',
   }
@@ -107,7 +114,7 @@ onBeforeUnmount(close)
         :id="tooltipId"
         role="tooltip"
         :style="style"
-        class="z-(--bk-z-sheet) bk-slab rounded-md px-2.5 py-1.5 text-xs text-ink whitespace-nowrap shadow-(--bk-shadow-float) pointer-events-none"
+        class="z-(--bk-z-sheet) bk-slab rounded-md px-2.5 py-1.5 text-center text-xs text-ink whitespace-normal shadow-(--bk-shadow-float) pointer-events-none"
       >
         {{ props.text }}
       </div>
