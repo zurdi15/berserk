@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.15 - 2026-12-01
+
+### Arreglado
+- La tarjeta de la calculadora conserva su disposición anterior en móvil.
+
 ## 0.40.14 - 2026-12-01
 
 ### Cambiado
