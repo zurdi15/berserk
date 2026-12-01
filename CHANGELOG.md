@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.13 - 2026-12-01
+
+### Arreglado
+- Las etiquetas flotantes permanecen arriba mientras el campo contiene un
+  valor, aunque pierda el foco.
+
 ## 0.40.12 - 2026-12-01
 
 ### Cambiado

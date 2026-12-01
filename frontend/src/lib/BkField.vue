@@ -44,8 +44,8 @@ const inputId = useId()
     <label
       v-if="floatingLabel"
       :for="inputId"
-      class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 bg-stone px-1 text-ink-faint transition-all duration-200 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-aurora"
-      :class="modelValue ? 'top-0 -translate-y-1/2 text-xs' : ''"
+      class="pointer-events-none absolute left-3 -translate-y-1/2 bg-stone px-1 text-ink-faint transition-all duration-200 peer-focus:top-0 peer-focus:text-xs peer-focus:text-aurora"
+      :class="modelValue ? 'top-0 text-xs' : 'top-1/2'"
     >
       {{ label }}
     </label>
