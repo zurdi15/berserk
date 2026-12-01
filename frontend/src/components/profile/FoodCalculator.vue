@@ -47,6 +47,7 @@ function formatGrams(value: number): string {
           v-model="personOneRaw"
           type="number"
           min="0"
+          floating-label
           :label="$t('foodCalculator.personOneRaw')"
           data-testid="food-person-one"
         />
@@ -54,6 +55,7 @@ function formatGrams(value: number): string {
           v-model="personTwoRaw"
           type="number"
           min="0"
+          floating-label
           :label="$t('foodCalculator.personTwoRaw')"
           data-testid="food-person-two"
         />
@@ -62,6 +64,7 @@ function formatGrams(value: number): string {
         v-model="cookedTotal"
         type="number"
         min="0"
+        floating-label
         :label="$t('foodCalculator.cookedTotal')"
         data-testid="food-cooked-total"
       />

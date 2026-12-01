@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.12 - 2026-12-01
+
+### Cambiado
+- Los campos de la calculadora animan sus etiquetas al enfocarse y las
+  desplazan para mostrar claramente el valor introducido.
+
+## 0.40.11 - 2026-12-01
+
+### Cambiado
+- Los campos de la calculadora de reparto mantienen sus etiquetas visibles
+  aunque ya tengan una cantidad introducida.
+
 ## 0.40.10 - 2026-12-01
 
 ### Arreglado
