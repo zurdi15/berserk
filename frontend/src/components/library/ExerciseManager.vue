@@ -139,7 +139,9 @@ function primaryGroupRune(exercise: ExerciseOut): RuneName | null {
 
 // misma regla que la columna de acciones: dueño, o admin sobre el catálogo
 function canEditRow(exercise: DisplayExercise): boolean {
-  return exercise.kind === 'own' || (exercise.kind === 'catalog' && auth.user?.is_admin === true)
+  // La biblioteca es global: cualquier usuario puede mantener sus ejercicios.
+  void exercise
+  return true
 }
 
 const formOpen = ref(false)
@@ -199,6 +201,8 @@ onMounted(loadAll)
 function openCreate() {
   editingId.value = null
   editingOwnerId.value = null
+  imageFile.value = null
+  imagePreviewUrl.value = null
   nameEs.value = ''
   nameEn.value = ''
   measurement.value = 'strength'
@@ -210,6 +214,8 @@ function openCreate() {
 function openEdit(exercise: ExerciseOut) {
   editingId.value = exercise.id
   editingOwnerId.value = exercise.owner_id
+  imageFile.value = null
+  imagePreviewUrl.value = null
   editingHasImage.value = exercise.has_image ?? false
   framePosX.value = exercise.image_pos_x ?? 50
   framePosY.value = exercise.image_pos_y ?? 50
@@ -226,6 +232,8 @@ function openEdit(exercise: ExerciseOut) {
 // imagen se sube/borra sobre un ejercicio YA existente (en creación el
 // bloque no aparece — primero se crea, luego se edita para ilustrarlo)
 const editingHasImage = ref(false)
+const imageFile = ref<File | null>(null)
+const imagePreviewUrl = ref<string | null>(null)
 
 // ── v0.21.4 ENCUADRE WYSIWYG (zurdi: "la preview debería ser 9:16 como
 // luego se ve; y poder mover la imagen y hacer zoom — tal cual quede en la
@@ -313,7 +321,14 @@ const imageFileEl = ref<HTMLInputElement | null>(null)
 async function onImageChosen(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
-  if (!file || editingId.value === null) return
+  if (!file) return
+  if (editingId.value === null) {
+    if (imagePreviewUrl.value) URL.revokeObjectURL(imagePreviewUrl.value)
+    imageFile.value = file
+    imagePreviewUrl.value = URL.createObjectURL(file)
+    input.value = ''
+    return
+  }
   try {
     imageUploading.value = true
     await uploadExerciseImage(editingId.value, file)
@@ -421,13 +436,19 @@ async function submitForm() {
         muscle_groups,
       })
     } else {
-      await createExercise({
+      const created = await createExercise({
         name_es: nameEs.value,
         name_en: nameEn.value,
         measurement: measurement.value,
         muscle_groups,
       })
+      if (imageFile.value) {
+        await uploadExerciseImage(created.id, imageFile.value)
+      }
     }
+    if (imagePreviewUrl.value) URL.revokeObjectURL(imagePreviewUrl.value)
+    imageFile.value = null
+    imagePreviewUrl.value = null
     formOpen.value = false
     await loadAll()
     toast.push('info', t('common.saved'))
@@ -625,7 +646,7 @@ async function confirmDelete() {
             <!-- v0.21.4 (zurdi): acciones en COLUMNA a la derecha, editar
                  arriba y borrar debajo -->
             <div
-              v-if="exercise.kind === 'own' || (exercise.kind === 'catalog' && auth.user?.is_admin)"
+              v-if="canEditRow(exercise)"
               class="flex flex-col items-center gap-2 shrink-0"
             >
               <BkActionBtn
@@ -720,15 +741,16 @@ async function confirmDelete() {
           </div>
         </div>
 
-        <!-- v0.12.0: imagen del ejercicio (solo editando — ver comment
-             del script). v0.21.4: la preview pasa de la franja 16:9 a un
+        <!-- v0.12.0: imagen del ejercicio. En creación se sube justo
+             después de crear la fila; en edición se sube al elegirla.
+             v0.21.4: la preview pasa de la franja 16:9 a un
              MARCO 9:16 (el aspect real con el que se ve en la app, mismo
              criterio que BkMedia tallSm) con encuadre WYSIWYG: arrastrar
              mueve el foco, el stepper hace zoom, y tal cual queda aquí es
              como se pinta en todas las superficies (imageFramingStyle) -->
-        <div v-if="editingId !== null" class="space-y-2">
+        <div class="space-y-2">
           <span class="block text-sm text-ink-muted">{{ $t('library.image') }}</span>
-          <template v-if="editingHasImage">
+          <template v-if="editingHasImage || imagePreviewUrl">
             <div
               class="relative w-40 mx-auto aspect-[9/16] overflow-hidden rounded-md border border-line select-none cursor-grab active:cursor-grabbing"
               style="touch-action: none"
@@ -739,7 +761,7 @@ async function confirmDelete() {
               @pointercancel="onFramePointerUp"
             >
               <img
-                :src="exerciseImageUrl(editingId, imageBust)"
+                :src="imagePreviewUrl || exerciseImageUrl(editingId!, imageBust)"
                 :alt="nameEs"
                 class="w-full h-full object-cover pointer-events-none"
                 :style="editorFramingStyle"
@@ -748,7 +770,7 @@ async function confirmDelete() {
               />
             </div>
             <p class="text-xs text-ink-faint text-center">{{ $t('library.imageFrameHint') }}</p>
-            <div class="w-44 mx-auto" data-testid="exercise-image-zoom">
+            <div v-if="editingId !== null" class="w-44 mx-auto" data-testid="exercise-image-zoom">
               <BkStepper
                 :model-value="frameZoom"
                 size="compact"
@@ -780,10 +802,10 @@ async function confirmDelete() {
               data-testid="exercise-image-upload"
               @click="imageFileEl?.click()"
             >
-              {{ editingHasImage ? $t('library.imageReplace') : $t('library.imageAdd') }}
+              {{ editingHasImage || imagePreviewUrl ? $t('library.imageReplace') : $t('library.imageAdd') }}
             </BkButton>
             <BkButton
-              v-if="editingHasImage"
+              v-if="editingId !== null && editingHasImage"
               variant="danger"
               size="sm"
               data-testid="exercise-image-delete"

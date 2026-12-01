@@ -149,6 +149,7 @@ export const en = {
     routinesTab: 'Routines',
     libraryTab: 'Library',
     adminTab: 'Admin',
+    foodTab: 'Food portions',
     updateShell: 'Update app to v{version}',
     timerNotification: 'Timer in the status bar',
     timerNotificationLive: 'Live chip (Now Bar)',
@@ -358,6 +359,17 @@ export const en = {
     confirmDeleteExerciseMessage: 'Are you sure you want to delete this exercise?',
     confirmDeleteGroup: 'Delete muscle group',
     confirmDeleteGroupMessage: 'Are you sure you want to delete this muscle group?',
+  },
+  foodCalculator: {
+    title: 'Food portion calculator',
+    hint: 'Enter each person’s raw amount and the total weight after cooking. It works for pasta, rice, meat, or any food that changes weight while cooking.',
+    personOneRaw: 'Your raw amount (g)',
+    personTwoRaw: 'Your partner’s raw amount (g)',
+    cookedTotal: 'Total cooked weight (g)',
+    cookedTotalHint: 'Weigh everything together after cooking.',
+    calculate: 'Calculate portions',
+    personOneResult: 'Your cooked portion',
+    personTwoResult: 'Your partner’s cooked portion',
   },
   today: {
     feed: {

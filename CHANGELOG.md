@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.8 - 2026-12-01
+
+### Añadido
+- Una calculadora de reparto de comida en el perfil: introduce las
+  cantidades en crudo y el peso total cocinado para saber cuánto corresponde
+  a cada persona.
+- Se puede adjuntar la imagen de un ejercicio directamente al crearlo.
+
+### Cambiado
+- La biblioteca de ejercicios es global: todos los usuarios pueden ver,
+  usar, editar y mantener sus ejercicios.
+
 ## 0.40.7 - 2026-11-25
 
 ### Arreglado

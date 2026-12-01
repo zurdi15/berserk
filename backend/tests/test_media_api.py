@@ -38,13 +38,13 @@ def test_exercise_image_roundtrip_and_visibility(client: TestClient, app):
     make_user(client, "freyja")
     freyja = login(app, "freyja")
     assert freyja.get(f"/api/v1/exercises/{bench}/image").status_code == 200
-    # ...pero freyja no puede editarla (no es admin ni dueña)
+    # cualquier usuario puede mantener la imagen de la biblioteca global
     assert (
         freyja.post(
             f"/api/v1/exercises/{bench}/image",
             files={"file": ("photo.png", PNG, "image/png")},
         ).status_code
-        == 404
+        == 204
     )
 
     assert client.delete(f"/api/v1/exercises/{bench}/image").status_code == 204

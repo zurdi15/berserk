@@ -97,8 +97,8 @@ def test_import_from_url_requires_edit_rights(client: TestClient, app):
     make_user(client, "vali")
     vali = login(app, "vali")
     url = image_search.IMAGE_BASE + "Barbell_Bench_Press/0.jpg"
-    # bench es del catálogo (owner NULL): un no-admin no puede tocarlo
+    # la biblioteca es global: cualquier usuario puede importar una imagen
     assert (
         vali.post(f"/api/v1/exercises/{bench}/image/from-url", json={"url": url}).status_code
-        == 404
+        == 204
     )

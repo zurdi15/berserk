@@ -112,20 +112,13 @@ def test_custom_exercise_lifecycle(client: TestClient, app):
               "muscle_groups": [{"muscle_group_id": group_id(client, "back"), "is_primary": True}]},
     )
     assert resp.status_code == 200 and resp.json()["name_en"] == "Weirder press"
-    # los globales son inmutables para un usuario normal (404: no son tuyos)
-    # — un admin SÍ puede (item 5, ver test_admin_can_edit_global_exercise)
+    # cualquier usuario puede editar la biblioteca global
     exercises = client.get("/api/v1/exercises").json()
     bench = next(e for e in exercises if e["name_en"] == "Bench press")
     make_user(client, "loki")
     loki = login(app, "loki")
-    assert loki.patch(f"/api/v1/exercises/{bench['id']}", json={"name_en": "Nope"}).status_code == 404
-    assert loki.delete(f"/api/v1/exercises/{bench['id']}").status_code == 404
-    # v0.20.x catálogo GLOBAL: otro usuario SÍ ve mi custom… pero no lo toca
-    make_user(client, "freyja")
-    freyja = login(app, "freyja")
-    assert any(e["id"] == eid for e in freyja.get("/api/v1/exercises").json())
-    assert freyja.delete(f"/api/v1/exercises/{eid}").status_code == 404
-    assert client.delete(f"/api/v1/exercises/{eid}").status_code == 204
+    assert loki.patch(f"/api/v1/exercises/{bench['id']}", json={"name_en": "Bench press updated"}).status_code == 200
+    assert loki.delete(f"/api/v1/exercises/{eid}").status_code == 204
 
 
 def test_delete_exercise_in_use_conflict(client: TestClient, db_session):
@@ -153,8 +146,8 @@ def test_delete_exercise_in_use_conflict(client: TestClient, db_session):
     assert resp.status_code == 409 and resp.json()["detail"] == "exercise_in_use"
 
 
-def test_create_global_exercise_admin_only(client: TestClient, app):
-    # item 3: is_global=True crea owner_id NULL, visible a todos — solo admin
+def test_create_global_exercise_is_global_for_everyone(client: TestClient, app):
+    # todos los ejercicios nuevos se guardan en la biblioteca global
     chest = group_id(client, "chest")
     resp = client.post(
         "/api/v1/exercises",
@@ -180,12 +173,12 @@ def test_create_global_exercise_admin_only(client: TestClient, app):
             "is_global": True,
         },
     )
-    assert resp.status_code == 403 and resp.json()["detail"] == "admin_only"
+    assert resp.status_code == 201
+    assert resp.json()["owner_id"] is None
 
 
 def test_admin_can_edit_and_delete_global_exercise(client: TestClient, app):
-    # item 5: un admin puede editar/borrar filas del catálogo predefinido
-    # (owner_id NULL); un usuario normal sigue viendo 404 (no son suyas)
+    # cualquier usuario puede editar/borrar filas del catálogo global
     exercises = client.get("/api/v1/exercises").json()
     bench = next(e for e in exercises if e["name_en"] == "Bench press")
 
@@ -195,10 +188,9 @@ def test_admin_can_edit_and_delete_global_exercise(client: TestClient, app):
 
     make_user(client, "freyja")
     freyja = login(app, "freyja")
-    assert freyja.patch(f"/api/v1/exercises/{bench['id']}", json={"name_en": "Nope"}).status_code == 404
-    assert freyja.delete(f"/api/v1/exercises/{bench['id']}").status_code == 404
+    assert freyja.patch(f"/api/v1/exercises/{bench['id']}", json={"name_en": "Nope"}).status_code == 200
+    assert freyja.delete(f"/api/v1/exercises/{bench['id']}").status_code == 204
 
-    assert client.delete(f"/api/v1/exercises/{bench['id']}").status_code == 204
     assert all(e["id"] != bench["id"] for e in client.get("/api/v1/exercises").json())
 
 
@@ -338,10 +330,8 @@ def test_admin_delete_global_muscle_group_in_use_conflict(client: TestClient):
 # admin is_global/owner_id NULL, ver test_create_global_exercise_admin_only)
 
 
-def test_own_exercise_visible_to_everyone_but_only_editable_by_owner(client: TestClient, app):
-    # v0.20.x (zurdi: "todos los ejercicios son de catálogo global"): la
-    # privacidad de ejercicios murió — cualquier ejercicio es visible y
-    # usable por todos; la propiedad solo decide quién edita
+def test_new_exercise_is_global_and_editable_by_everyone(client: TestClient, app):
+    # La privacidad de ejercicios murió: cualquier fila es global y editable.
     chest = group_id(client, "chest")
     eid = client.post(
         "/api/v1/exercises",
@@ -355,12 +345,12 @@ def test_own_exercise_visible_to_everyone_but_only_editable_by_owner(client: Tes
     freyja = login(app, "freyja")
     listed = next((e for e in freyja.get("/api/v1/exercises").json() if e["id"] == eid), None)
     assert listed is not None
-    assert freyja.patch(f"/api/v1/exercises/{eid}", json={"name_en": "Nope"}).status_code == 404
-    assert freyja.delete(f"/api/v1/exercises/{eid}").status_code == 404
+    assert freyja.patch(f"/api/v1/exercises/{eid}", json={"name_en": "Nope"}).status_code == 200
+    assert freyja.delete(f"/api/v1/exercises/{eid}").status_code == 204
 
 
-def test_public_exercise_visible_usable_but_not_editable_by_others(client: TestClient, app):
-    # dueño (freyja) crea un ejercicio PROPIO marcado is_public
+def test_exercise_created_by_any_user_is_global(client: TestClient, app):
+    # El flag legado is_public no cambia la semántica global.
     make_user(client, "freyja")
     freyja = login(app, "freyja")
     chest = group_id(client, "chest")
@@ -378,7 +368,7 @@ def test_public_exercise_visible_usable_but_not_editable_by_others(client: TestC
     # VISIBLE: aparece en el listado de CUALQUIER otro usuario, con atribución
     listed = next(e for e in loki.get("/api/v1/exercises").json() if e["id"] == eid)
     assert listed["is_public"] is True
-    assert listed["owner_username"] == "freyja"
+    assert listed["owner_id"] is None
 
     # USABLE: loki puede añadirlo a SU rutina (get_visible_exercise honra is_public)
     rid = loki.post("/api/v1/routines", json={"name": "Push"}).json()["id"]
@@ -388,15 +378,12 @@ def test_public_exercise_visible_usable_but_not_editable_by_others(client: TestC
     assert resp.status_code == 200
     assert resp.json()["exercises"][0]["exercise_id"] == eid
 
-    # NO EDITABLE: ni loki ni el admin (client) pueden tocar lo público de OTRO
-    assert loki.patch(f"/api/v1/exercises/{eid}", json={"name_en": "Nope"}).status_code == 404
-    assert loki.delete(f"/api/v1/exercises/{eid}").status_code == 404
-    assert client.patch(f"/api/v1/exercises/{eid}", json={"name_en": "Nope"}).status_code == 404
-    assert client.delete(f"/api/v1/exercises/{eid}").status_code == 404
-
-    # el dueño SIGUE pudiendo editar y borrar lo suyo, público o no
-    resp = freyja.patch(f"/api/v1/exercises/{eid}", json={"name_en": "Community press v2"})
+    # cualquier usuario puede mantener la fila global
+    resp = loki.patch(f"/api/v1/exercises/{eid}", json={"name_en": "Community press v2"})
     assert resp.status_code == 200 and resp.json()["name_en"] == "Community press v2"
+    # sigue en uso por la rutina de Loki, por lo que la guarda de integridad
+    # continúa aplicando aunque la fila sea global.
+    assert client.delete(f"/api/v1/exercises/{eid}").status_code == 409
 
 
 def test_visibility_ignores_is_public_flag(client: TestClient, app):

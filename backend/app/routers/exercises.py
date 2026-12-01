@@ -57,10 +57,19 @@ def get_visible_exercise(db: Session, user_id: int, exercise_id: int) -> Exercis
     return db.get(Exercise, exercise_id)
 
 
-def _can_edit(owner_id: int | None, user: User) -> bool:
-    """Dueño siempre puede; un admin además puede sobre filas globales
-    (owner_id NULL, el catálogo predefinido) — item 5."""
+def _can_edit_muscle_group(owner_id: int | None, user: User) -> bool:
+    """Los grupos propios son privados; los globales solo los mantiene admin."""
     return owner_id == user.id or (owner_id is None and user.is_admin)
+
+
+def _can_edit_exercise(owner_id: int | None, user: User) -> bool:
+    """Los ejercicios de la biblioteca son globales y editables por todos."""
+    del owner_id, user
+    return True
+
+
+# Compatibilidad con los routers de media que reutilizan este helper.
+_can_edit = _can_edit_exercise
 
 
 def _apply_links(db: Session, exercise: Exercise, links: list[ExerciseMuscleLink], user_id: int) -> None:
@@ -109,7 +118,7 @@ def update_muscle_group(
     group_id: int, payload: MuscleGroupPatchIn, user: CurrentUser, db: Session = Depends(get_db)
 ):
     group = db.get(MuscleGroup, group_id)
-    if group is None or not _can_edit(group.owner_id, user):
+    if group is None or not _can_edit_muscle_group(group.owner_id, user):
         raise HTTPException(status_code=404, detail="not_found")
     if payload.slug is not None and payload.slug != group.slug:
         scope = (
@@ -136,7 +145,7 @@ def update_muscle_group(
 @router.delete("/muscle-groups/{group_id}", status_code=204)
 def delete_muscle_group(group_id: int, user: CurrentUser, db: Session = Depends(get_db)):
     group = db.get(MuscleGroup, group_id)
-    if group is None or not _can_edit(group.owner_id, user):
+    if group is None or not _can_edit_muscle_group(group.owner_id, user):
         raise HTTPException(status_code=404, detail="not_found")
     if db.scalar(
         select(ExerciseMuscleGroup).where(ExerciseMuscleGroup.muscle_group_id == group_id)
@@ -179,14 +188,11 @@ def list_exercises(
 
 @router.post("/exercises", response_model=ExerciseOut, status_code=201)
 def create_exercise(payload: ExerciseIn, user: CurrentUser, db: Session = Depends(get_db)):
-    if payload.is_global and not user.is_admin:
-        raise HTTPException(status_code=403, detail="admin_only")
-    owner_id = None if payload.is_global else user.id
     exercise = Exercise(
         name_es=payload.name_es,
         name_en=payload.name_en,
         measurement=payload.measurement,
-        owner_id=owner_id,
+        owner_id=None,
         is_public=payload.is_public,
     )
     db.add(exercise)
@@ -201,7 +207,7 @@ def update_exercise(
     exercise_id: int, payload: ExercisePatchIn, user: CurrentUser, db: Session = Depends(get_db)
 ):
     exercise = db.get(Exercise, exercise_id)
-    if exercise is None or not _can_edit(exercise.owner_id, user):
+    if exercise is None or not _can_edit_exercise(exercise.owner_id, user):
         raise HTTPException(status_code=404, detail="not_found")
     if payload.name_es is not None:
         exercise.name_es = payload.name_es
@@ -224,7 +230,7 @@ def update_exercise(
 @router.delete("/exercises/{exercise_id}", status_code=204)
 def delete_exercise(exercise_id: int, user: CurrentUser, db: Session = Depends(get_db)):
     exercise = db.get(Exercise, exercise_id)
-    if exercise is None or not _can_edit(exercise.owner_id, user):
+    if exercise is None or not _can_edit_exercise(exercise.owner_id, user):
         raise HTTPException(status_code=404, detail="not_found")
     in_use = db.scalar(
         select(RoutineExercise).where(RoutineExercise.exercise_id == exercise_id)

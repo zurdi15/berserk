@@ -156,6 +156,7 @@ export const es = {
     routinesTab: 'Rutinas',
     libraryTab: 'Biblioteca',
     adminTab: 'Admin',
+    foodTab: 'Reparto de comida',
     updateShell: 'Actualizar app a v{version}',
     timerNotification: 'Cronómetro en la barra',
     timerNotificationLive: 'Chip en vivo (Now Bar)',
@@ -368,6 +369,17 @@ export const es = {
     confirmDeleteExerciseMessage: '¿Estás seguro de que quieres borrar este ejercicio?',
     confirmDeleteGroup: 'Borrar grupo muscular',
     confirmDeleteGroupMessage: '¿Estás seguro de que quieres borrar este grupo muscular?',
+  },
+  foodCalculator: {
+    title: 'Calculadora de reparto',
+    hint: 'Indica cuánto le corresponde a cada persona en crudo y cuánto pesa todo una vez cocinado. Sirve para pasta, arroz, carne o cualquier alimento que cambie de peso al cocinarlo.',
+    personOneRaw: 'Tu cantidad en crudo (g)',
+    personTwoRaw: 'Cantidad de tu pareja en crudo (g)',
+    cookedTotal: 'Peso total cocinado (g)',
+    cookedTotalHint: 'Pesa todo junto después de cocinarlo.',
+    calculate: 'Calcular reparto',
+    personOneResult: 'Tu ración cocinada',
+    personTwoResult: 'Ración cocinada de tu pareja',
   },
   today: {
     feed: {

@@ -19,6 +19,7 @@ import AccountCard from '@/components/profile/AccountCard.vue'
 import PasswordCard from '@/components/profile/PasswordCard.vue'
 import SharingCard from '@/components/profile/SharingCard.vue'
 import AdminCard from '@/components/profile/AdminCard.vue'
+import FoodCalculator from '@/components/profile/FoodCalculator.vue'
 import RoutineList from '@/components/routines/RoutineList.vue'
 import ExerciseManager from '@/components/library/ExerciseManager.vue'
 import MuscleGroupManager from '@/components/library/MuscleGroupManager.vue'
@@ -37,7 +38,7 @@ import { useAuthStore } from '@/stores/auth'
 // #account eres TÚ (foto, nombre, color, contraseña). Se llama "Cuenta" y no
 // "Perfil" a propósito: la pantalla contenedora ya es Perfil, y un
 // "Perfil › Perfil" no dice nada.
-type ProfileTab = 'profile' | 'settings' | 'account' | 'routines' | 'library' | 'sharing' | 'admin'
+type ProfileTab = 'profile' | 'settings' | 'account' | 'routines' | 'library' | 'sharing' | 'admin' | 'food'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -46,7 +47,7 @@ const auth = useAuthStore()
 // item 1 (v0.3.2): #admin no es válido para un no-admin — cae al default
 // (ver useTabHash), aunque llegue por hash de un enlace viejo/compartido
 function validProfileTabs(): ProfileTab[] {
-  const base: ProfileTab[] = ['profile', 'settings', 'account', 'routines', 'library', 'sharing']
+  const base: ProfileTab[] = ['profile', 'settings', 'account', 'routines', 'library', 'sharing', 'food']
   return auth.user?.is_admin ? [...base, 'admin'] : base
 }
 
@@ -75,6 +76,7 @@ const hubRows = computed(() => {
     { tab: 'sharing', label: t('profile.sharingTab'), rune: 'gebo' },
   ]
   if (auth.user?.is_admin) rows.push({ tab: 'admin', label: t('profile.adminTab'), rune: 'tiwaz' })
+  rows.push({ tab: 'food', label: t('profile.foodTab'), rune: 'jera' })
   return rows
 })
 
@@ -136,6 +138,7 @@ const sectionTitle = computed(() => {
     library: t('profile.libraryTab'),
     sharing: t('profile.sharingTab'),
     admin: t('profile.adminTab'),
+    food: t('profile.foodTab'),
   }
   return labels[activeTab.value]
 })
@@ -272,6 +275,10 @@ async function handleLogout() {
 
       <Transition name="bk-rise" appear>
         <AdminCard v-if="activeTab === 'admin' && auth.user?.is_admin" />
+      </Transition>
+
+      <Transition name="bk-rise" appear>
+        <FoodCalculator v-if="activeTab === 'food'" />
       </Transition>
     </template>
   </div>

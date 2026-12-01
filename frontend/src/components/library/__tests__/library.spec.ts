@@ -225,6 +225,35 @@ describe('ExerciseManager', () => {
     })
   })
 
+  it('creates an exercise and uploads its image from the same form', async () => {
+    const { listExercises, listMuscleGroups, createExercise, uploadExerciseImage } = await import('@/api/domain')
+    vi.mocked(listExercises).mockResolvedValue([] as never)
+    vi.mocked(listMuscleGroups).mockResolvedValue([] as never)
+    vi.mocked(createExercise).mockResolvedValue({
+      id: 21,
+      name_es: 'Sentadilla',
+      name_en: 'Squat',
+      measurement: 'strength',
+      owner_id: null,
+      muscle_groups: [],
+    } as never)
+
+    const wrapper = buildExerciseManager()
+    await flushPromises()
+    await wrapper.find('[data-testid="new-exercise-btn"]').trigger('click')
+    await flushPromises()
+
+    const file = new File(['image'], 'squat.png', { type: 'image/png' })
+    const input = byTestId('exercise-image-input').element as HTMLInputElement
+    Object.defineProperty(input, 'files', { value: [file], configurable: true })
+    await byTestId('exercise-image-input').trigger('change')
+    await byTestId('save-exercise-btn').trigger('click')
+    await flushPromises()
+
+    expect(createExercise).toHaveBeenCalled()
+    expect(uploadExerciseImage).toHaveBeenCalledWith(21, file)
+  })
+
   it('v0.20.x: the visibility select is GONE — every exercise is global catalog now', async () => {
     const { listExercises, listMuscleGroups } = await import('@/api/domain')
     vi.mocked(listExercises).mockResolvedValue([] as never)
@@ -239,7 +268,7 @@ describe('ExerciseManager', () => {
     expect(byTestId('exercise-visibility-select').exists()).toBe(false)
   })
 
-  it('UNIFIED-LISTINGS: a PUBLIC exercise from another user renders inline with a BkUser attribution, unusable for edit/delete even by an admin', async () => {
+  it('UNIFIED-LISTINGS: a PUBLIC exercise from another user renders inline and remains editable', async () => {
     const { listExercises, listMuscleGroups } = await import('@/api/domain')
     vi.mocked(listExercises).mockResolvedValue([
       {
@@ -262,9 +291,8 @@ describe('ExerciseManager', () => {
     const attribution = row.get('[data-testid="exercise-attribution-40"]')
     expect(attribution.text()).toContain('loki')
     expect(attribution.findComponent({ name: 'BkUser' }).exists()).toBe(true)
-    // ni siquiera un admin puede editar/borrar lo público de OTRO usuario
-    expect(row.find('[data-testid="edit-exercise-40"]').exists()).toBe(false)
-    expect(row.find('[data-testid="delete-exercise-40"]').exists()).toBe(false)
+    expect(row.find('[data-testid="edit-exercise-40"]').exists()).toBe(true)
+    expect(row.find('[data-testid="delete-exercise-40"]').exists()).toBe(true)
   })
 
   it('v0.21.4 (zurdi: "quita la tag de catálogo predefinido"): catalog rows carry NO attribution chip', async () => {
@@ -371,7 +399,7 @@ describe('ExerciseManager', () => {
 
   // v0.24.1 (zurdi): tocar la fila abre el EDITOR (el detalle vive solo en
   // Progresión); una fila NO editable ni siquiera es botón
-  it('v0.24.1: tapping an editable row body opens the edit sheet; a non-editable row is not a button', async () => {
+  it('v0.24.1: tapping any global row body opens the edit sheet', async () => {
     const { listExercises, listMuscleGroups } = await import('@/api/domain')
     vi.mocked(listExercises).mockResolvedValue([
       { id: 12, name_es: 'Press Arnold', name_en: 'Arnold press', measurement: 'strength', owner_id: 7, muscle_groups: [] },
@@ -393,7 +421,10 @@ describe('ExerciseManager', () => {
     expect(document.querySelector('[data-testid="save-exercise-btn"]')).not.toBeNull()
 
     const other = wrapper.get('[data-testid="row-body-40"]')
-    expect(other.element.tagName).toBe('DIV')
+    expect(other.element.tagName).toBe('BUTTON')
+    await other.trigger('click')
+    await flushPromises()
+    expect(document.querySelector('[data-testid="save-exercise-btn"]')).not.toBeNull()
     wrapper.unmount()
   })
 
@@ -413,7 +444,7 @@ describe('ExerciseManager', () => {
     expect(wrapper.get('[data-testid="catalog-exercise-row-1"]').text()).toContain('Press banca')
   })
 
-  it('item 4: catalog (owner_id null) rows are read-only for a non-admin user', async () => {
+  it('item 4: catalog rows are editable for a non-admin user', async () => {
     const { listExercises, listMuscleGroups } = await import('@/api/domain')
     vi.mocked(listExercises).mockResolvedValue([
       { id: 1, name_es: 'Press banca', name_en: 'Bench press', measurement: 'strength', owner_id: null, muscle_groups: [] },
@@ -426,14 +457,13 @@ describe('ExerciseManager', () => {
     await flushPromises()
 
     const row = wrapper.get('[data-testid="catalog-exercise-row-1"]')
-    // solo lectura: sin controles de editar/borrar para un usuario normal
-    expect(row.find('[data-testid="edit-exercise-1"]').exists()).toBe(false)
-    expect(row.find('[data-testid="delete-exercise-1"]').exists()).toBe(false)
+    expect(row.find('[data-testid="edit-exercise-1"]').exists()).toBe(true)
+    expect(row.find('[data-testid="delete-exercise-1"]').exists()).toBe(true)
     // el propio (owner_id 7) no aparece duplicado en el catálogo
     expect(wrapper.find('[data-testid="catalog-exercise-row-12"]').exists()).toBe(false)
   })
 
-  it('item 5: an admin sees edit/delete controls on catalog (predefined) rows too, and can edit one through the same sheet', async () => {
+  it('item 5: any user can edit a global catalog row through the same sheet', async () => {
     const { listExercises, listMuscleGroups, updateExercise } = await import('@/api/domain')
     vi.mocked(listExercises).mockResolvedValue([
       { id: 1, name_es: 'Press banca', name_en: 'Bench press', measurement: 'strength', owner_id: null, muscle_groups: [] },
@@ -442,7 +472,7 @@ describe('ExerciseManager', () => {
     vi.mocked(updateExercise).mockResolvedValue({
       id: 1, name_es: 'Press banca v2', name_en: 'Bench press v2', measurement: 'strength', owner_id: null, muscle_groups: [],
     } as never)
-    setUser({ is_admin: true })
+    setUser({ is_admin: false })
 
     const wrapper = buildExerciseManager()
     await flushPromises()
