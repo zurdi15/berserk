@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.18 - 2026-12-01
+
+### Cambiado
+- Nueva release de mantenimiento.
+
 ## 0.40.17 - 2026-12-01
 
 ### Cambiado
