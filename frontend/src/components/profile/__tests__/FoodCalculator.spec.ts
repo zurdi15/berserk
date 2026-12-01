@@ -28,7 +28,6 @@ describe('FoodCalculator', () => {
 
     expect(wrapper.get('[data-testid="food-results"]').text()).toContain('400 g')
     expect(wrapper.get('[data-testid="food-results"]').text()).toContain('240 g')
-    expect(wrapper.get('[data-testid="food-total"]').text()).toContain('640 g')
     expect(wrapper.get('[data-testid="food-indicator"]').text()).toContain('Tú: 63%')
     expect(wrapper.get('[data-testid="food-indicator"]').text()).toContain('Pareja: 38%')
     expect(wrapper.get('[data-testid="food-share"]').attributes('disabled')).toBeUndefined()

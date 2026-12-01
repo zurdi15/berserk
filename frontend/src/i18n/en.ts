@@ -371,7 +371,6 @@ export const en = {
     personTwoShare: 'Partner: {percent}%',
     personOneResult: 'Your cooked portion',
     personTwoResult: 'Your partner’s cooked portion',
-    totalResult: 'Total divided',
     share: 'Copy or share',
     shareSuccess: 'Portions copied',
     shareError: 'Could not copy or share the portions',

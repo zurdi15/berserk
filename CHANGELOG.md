@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.17 - 2026-12-01
+
+### Cambiado
+- Eliminado el total repartido redundante; ahora el espacio se centra en las
+  raciones individuales, sus proporciones y las acciones para compartirlas.
+
 ## 0.40.16 - 2026-12-01
 
 ### Añadido

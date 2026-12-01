@@ -63,7 +63,7 @@ function formatGrams(value: number): string {
 
 const shareText = computed(() => {
   if (!roundedPortions.value) return ''
-  return `${t('foodCalculator.personOneResult')}: ${formatGrams(roundedPortions.value.one)} · ${t('foodCalculator.personTwoResult')}: ${formatGrams(roundedPortions.value.two)} · ${t('foodCalculator.totalResult')}: ${formatGrams(roundedPortions.value.one + roundedPortions.value.two)}`
+  return `${t('foodCalculator.personOneResult')}: ${formatGrams(roundedPortions.value.one)} · ${t('foodCalculator.personTwoResult')}: ${formatGrams(roundedPortions.value.two)}`
 })
 
 async function shareOrCopy() {
@@ -153,15 +153,7 @@ async function shareOrCopy() {
             <span>{{ $t('foodCalculator.personTwoShare', { percent: Math.round(percentages.two) }) }}</span>
           </div>
         </div>
-        <div
-          class="mt-3 flex items-center justify-between gap-3 rounded-sm border border-line bg-stone p-3"
-          :class="!roundedPortions && 'opacity-50'"
-          data-testid="food-total"
-        >
-          <div>
-            <p class="text-sm text-ink-muted">{{ $t('foodCalculator.totalResult') }}</p>
-            <p class="bk-metric text-xl text-ink">{{ roundedPortions ? formatGrams(roundedPortions.one + roundedPortions.two) : '—' }}</p>
-          </div>
+        <div class="mt-3 flex justify-end">
           <BkButton
             variant="soft"
             size="sm"
