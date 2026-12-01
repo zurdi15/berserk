@@ -1,16 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
 
-import BkButton from '@/lib/BkButton.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkField from '@/lib/BkField.vue'
+import BkTooltip from '@/lib/BkTooltip.vue'
 
-const { t } = useI18n()
 const personOneRaw = ref('')
 const personTwoRaw = ref('')
 const cookedTotal = ref('')
-const calculated = ref(false)
 
 function positiveNumber(value: string): number {
   const parsed = Number(value.replace(',', '.'))
@@ -22,7 +19,7 @@ const portions = computed(() => {
   const two = positiveNumber(personTwoRaw.value)
   const cooked = positiveNumber(cookedTotal.value)
   const rawTotal = one + two
-  if (!calculated.value || rawTotal <= 0 || cooked <= 0) return null
+  if (rawTotal <= 0 || cooked <= 0) return null
   return {
     one: cooked * one / rawTotal,
     two: cooked * two / rawTotal,
@@ -32,16 +29,19 @@ const portions = computed(() => {
 function formatGrams(value: number): string {
   return `${Math.round(value * 10) / 10} g`
 }
-
-function calculate() {
-  calculated.value = true
-}
 </script>
 
 <template>
-  <BkCard :title="$t('foodCalculator.title')">
+  <BkCard>
+    <template #header>
+      <div class="flex min-w-0 items-center gap-1.5">
+        <h2 class="bk-title text-ink truncate">{{ $t('foodCalculator.title') }}</h2>
+        <BkTooltip :text="$t('foodCalculator.info')">
+          <span class="text-lg leading-none text-ink-muted" aria-hidden="true">ⓘ</span>
+        </BkTooltip>
+      </div>
+    </template>
     <div class="space-y-4">
-      <p class="text-sm text-ink-muted">{{ t('foodCalculator.hint') }}</p>
       <div class="grid gap-3 sm:grid-cols-2">
         <BkField
           v-model="personOneRaw"
@@ -63,20 +63,24 @@ function calculate() {
         type="number"
         min="0"
         :label="$t('foodCalculator.cookedTotal')"
-        :hint="$t('foodCalculator.cookedTotalHint')"
         data-testid="food-cooked-total"
       />
-      <BkButton block data-testid="food-calculate" @click="calculate">
-        {{ $t('foodCalculator.calculate') }}
-      </BkButton>
-      <div v-if="portions" class="grid gap-2 sm:grid-cols-2" data-testid="food-results">
-        <div class="rounded-sm border border-line bg-stone p-3">
-          <p class="text-sm text-ink-muted">{{ $t('foodCalculator.personOneResult') }}</p>
-          <p class="bk-metric text-xl text-ink">{{ formatGrams(portions.one) }}</p>
-        </div>
-        <div class="rounded-sm border border-line bg-stone p-3">
-          <p class="text-sm text-ink-muted">{{ $t('foodCalculator.personTwoResult') }}</p>
-          <p class="bk-metric text-xl text-ink">{{ formatGrams(portions.two) }}</p>
+      <div class="border-t border-line pt-4">
+        <div class="grid gap-2 sm:grid-cols-2" data-testid="food-results">
+          <div
+            class="rounded-sm border p-3"
+            :class="portions ? 'border-line bg-stone' : 'border-line/60 bg-stone/50 opacity-50'"
+          >
+            <p class="text-sm text-ink-muted">{{ $t('foodCalculator.personOneResult') }}</p>
+            <p class="bk-metric text-xl text-ink">{{ portions ? formatGrams(portions.one) : '—' }}</p>
+          </div>
+          <div
+            class="rounded-sm border p-3"
+            :class="portions ? 'border-line bg-stone' : 'border-line/60 bg-stone/50 opacity-50'"
+          >
+            <p class="text-sm text-ink-muted">{{ $t('foodCalculator.personTwoResult') }}</p>
+            <p class="bk-metric text-xl text-ink">{{ portions ? formatGrams(portions.two) : '—' }}</p>
+          </div>
         </div>
       </div>
     </div>

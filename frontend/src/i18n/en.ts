@@ -362,12 +362,10 @@ export const en = {
   },
   foodCalculator: {
     title: 'Food portion calculator',
-    hint: 'Enter each person’s raw amount and the total weight after cooking. It works for pasta, rice, meat, or any food that changes weight while cooking.',
+    info: 'Splits the cooked weight between two people based on the proportion of their raw amounts. It works for pasta, rice, meat, or any food that changes weight while cooking.',
     personOneRaw: 'Your raw amount (g)',
     personTwoRaw: 'Your partner’s raw amount (g)',
     cookedTotal: 'Total cooked weight (g)',
-    cookedTotalHint: 'Weigh everything together after cooking.',
-    calculate: 'Calculate portions',
     personOneResult: 'Your cooked portion',
     personTwoResult: 'Your partner’s cooked portion',
   },

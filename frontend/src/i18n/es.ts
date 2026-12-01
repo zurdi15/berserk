@@ -372,12 +372,10 @@ export const es = {
   },
   foodCalculator: {
     title: 'Calculadora de reparto',
-    hint: 'Indica cuánto le corresponde a cada persona en crudo y cuánto pesa todo una vez cocinado. Sirve para pasta, arroz, carne o cualquier alimento que cambie de peso al cocinarlo.',
+    info: 'Reparte el peso cocinado entre dos personas según la proporción de sus cantidades en crudo. Sirve para pasta, arroz, carne o cualquier alimento que cambie de peso al cocinarlo.',
     personOneRaw: 'Tu cantidad en crudo (g)',
     personTwoRaw: 'Cantidad de tu pareja en crudo (g)',
     cookedTotal: 'Peso total cocinado (g)',
-    cookedTotalHint: 'Pesa todo junto después de cocinarlo.',
-    calculate: 'Calcular reparto',
     personOneResult: 'Tu ración cocinada',
     personTwoResult: 'Ración cocinada de tu pareja',
   },

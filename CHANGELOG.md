@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.9 - 2026-12-01
+
+### Cambiado
+- La calculadora de reparto explica su funcionamiento mediante un botón de
+  información y actualiza las raciones automáticamente al completar o cambiar
+  cualquier cantidad.
+- La calculadora separa visualmente los campos de entrada de los resultados y
+  muestra una indicación mientras faltan datos.
+
 ## 0.40.8 - 2026-12-01
 
 ### Añadido
