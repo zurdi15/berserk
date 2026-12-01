@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.19 - 2026-12-01
+
+### Arreglado
+- Corregido el JSON del paquete Android para que `npm ci` pueda instalar sus
+  dependencias en la CI.
+
 ## 0.40.18 - 2026-12-01
 
 ### Cambiado
