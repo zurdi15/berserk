@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.14 - 2026-12-01
+
+### Cambiado
+- El tooltip de información se coloca automáticamente donde haya espacio,
+  limita su altura y aparece con una animación suave.
+- La tarjeta de la calculadora de reparto queda centrada verticalmente en
+  pantallas móviles.
+
 ## 0.40.13 - 2026-12-01
 
 ### Arreglado

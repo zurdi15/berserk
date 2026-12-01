@@ -8,7 +8,7 @@
 // de tooltip por interacción). Misma pila de capas que BkSheet/BkSelect
 // (layerStack) para que Escape cierre solo el tooltip si hay algo más
 // abierto encima (p.ej. este componente dentro de un sheet).
-import { onBeforeUnmount, ref, useId } from 'vue'
+import { nextTick, onBeforeUnmount, ref, useId } from 'vue'
 import { isTopLayer, popLayer, pushLayer } from './layerStack'
 
 const props = defineProps<{ text: string }>()
@@ -16,6 +16,8 @@ const props = defineProps<{ text: string }>()
 const triggerEl = ref<HTMLButtonElement | null>(null)
 const open = ref(false)
 const style = ref<Record<string, string>>({})
+const tooltipEl = ref<HTMLDivElement | null>(null)
+const placement = ref<'above' | 'below'>('above')
 const tooltipId = useId()
 const layerId = Symbol('tooltip')
 
@@ -31,6 +33,10 @@ function computePosition() {
     Math.max(rect.left + rect.width / 2, halfWidth + 8),
     window.innerWidth - halfWidth - 8,
   )
+  const tooltipHeight = tooltipEl.value?.getBoundingClientRect().height ?? 0
+  const fitsAbove = rect.top - GAP_PX - tooltipHeight >= 8
+  const fitsBelow = rect.bottom + GAP_PX + tooltipHeight <= window.innerHeight - 8
+  placement.value = fitsAbove || !fitsBelow ? 'above' : 'below'
   // centrado horizontalmente sobre el trigger (transform, no medir el ancho
   // del globo: así el primer pintado ya sale bien colocado, sin el salto de
   // una segunda pasada tras medir)
@@ -38,7 +44,10 @@ function computePosition() {
     position: 'fixed',
     left: `${center}px`,
     maxWidth: `${maxWidth}px`,
-    bottom: `${window.innerHeight - rect.top + GAP_PX}px`,
+    maxHeight: 'calc(100vh - 16px)',
+    ...(placement.value === 'above'
+      ? { bottom: `${window.innerHeight - rect.top + GAP_PX}px` }
+      : { top: `${rect.bottom + GAP_PX}px` }),
     transform: 'translateX(-50%)',
   }
 }
@@ -69,6 +78,7 @@ function show() {
   computePosition()
   open.value = true
   pushLayer(layerId)
+  nextTick(computePosition)
   window.addEventListener('keydown', onKeydown)
   window.addEventListener('pointerdown', onPointerDown)
   window.addEventListener('resize', computePosition)
@@ -108,9 +118,10 @@ onBeforeUnmount(close)
   </button>
 
   <Teleport to="body">
-    <Transition name="bk-pop-soft">
+    <Transition name="bk-tooltip">
       <div
         v-if="open"
+        ref="tooltipEl"
         :id="tooltipId"
         role="tooltip"
         :style="style"

@@ -1,6 +1,6 @@
 [project]
 name = "berserk-backend"
-version = "0.40.13"
+version = "0.40.14"
 description = "Backend de berserk: workout tracker self-hosted"
 requires-python = ">=3.13"
 dependencies = [

@@ -278,7 +278,9 @@ async function handleLogout() {
       </Transition>
 
       <Transition name="bk-rise" appear>
-        <FoodCalculator v-if="activeTab === 'food'" />
+        <div v-if="activeTab === 'food'" class="flex min-h-dvh items-center sm:min-h-0 sm:items-start">
+          <FoodCalculator class="w-full" />
+        </div>
       </Transition>
     </template>
   </div>
