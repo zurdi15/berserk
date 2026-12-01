@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.40.16 - 2026-12-01
+
+### Añadido
+- Indicadores visuales de proporción para ver el reparto de cada persona.
+- Redondeo práctico de las raciones a 1, 5, 10 o 25 gramos.
+- Total repartido visible y botón para copiar o compartir el resultado.
+
 ## 0.40.15 - 2026-12-01
 
 ### Arreglado

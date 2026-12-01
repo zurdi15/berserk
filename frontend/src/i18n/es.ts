@@ -376,8 +376,15 @@ export const es = {
     personOneRaw: 'Tu cantidad en crudo (g)',
     personTwoRaw: 'Cantidad de tu pareja en crudo (g)',
     cookedTotal: 'Peso total cocinado (g)',
+    rounding: 'Redondear raciones',
+    personOneShare: 'Tú: {percent}%',
+    personTwoShare: 'Pareja: {percent}%',
     personOneResult: 'Tu ración cocinada',
     personTwoResult: 'Ración cocinada de tu pareja',
+    totalResult: 'Total repartido',
+    share: 'Copiar o compartir',
+    shareSuccess: 'Reparto copiado',
+    shareError: 'No se ha podido copiar o compartir el reparto',
   },
   today: {
     feed: {
