@@ -1,3 +1,4 @@
+import { COLOR_SCHEME_CHANGE } from 'audhumla'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { applyTheme, initTheme, resolveIsLight, setTheme } from '../theme'
@@ -143,10 +144,10 @@ describe('utils/theme: applyTheme (DOM)', () => {
 
   it('dispatches a global bk:theme-change event, for canvas-painted consumers (BkChart) that CSS cascades cannot reach', () => {
     const handler = vi.fn()
-    window.addEventListener('bk:theme-change', handler)
+    window.addEventListener(COLOR_SCHEME_CHANGE, handler)
     applyTheme('dark')
     expect(handler).toHaveBeenCalledTimes(1)
-    window.removeEventListener('bk:theme-change', handler)
+    window.removeEventListener(COLOR_SCHEME_CHANGE, handler)
   })
 })
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuChart } from 'audhumla/chart'
 import { AuCard, AuDialog, AuTabs } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -24,7 +25,6 @@ import StatsGrid from '@/components/progress/StatsGrid.vue'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
 import { useTabHash } from '@/composables/useTabHash'
 import { resetMainScroll } from '@/composables/useMainScroll'
-import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import { useAthleteStore } from '@/stores/athlete'
 import { toastApiError } from '@/utils/apiErrors'
@@ -336,11 +336,11 @@ watch(exerciseId, () => {
              metric NO va en la key, así que cambiar peso/volumen/1RM solo
              actualiza :points sin remontar (el spec de metric-sin-remontar
              fija justo eso) -->
-        <BkChart
+        <AuChart
           v-if="rangedPoints.length"
           :key="exerciseId ?? 0"
           :points="rangedPoints"
-          color="aurora"
+          color="accent"
           :suffix="metricSuffix(metric, units)"
         />
         <BkEmpty v-else :message="t('progress.noSeries')" />

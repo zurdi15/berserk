@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput } from 'audhumla'
+import { AuButton, AuField, AuInput, useAnimatedNumber } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { PersonalRecordOut, WorkoutOut } from '@/api/domain'
 import { updateWorkout } from '@/api/domain'
 import { toastApiError } from '@/utils/apiErrors'
-import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
 import { useAuthStore } from '@/stores/auth'
 import { formatWeight, formatWeightInt } from '@/utils/units'
 import BkRune from '@/lib/BkRune.vue'

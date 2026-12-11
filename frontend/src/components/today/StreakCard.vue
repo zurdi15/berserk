@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { useAnimatedNumber } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
 import BkRune from '@/lib/BkRune.vue'
 
 // facelift: la racha se DEGRADA de card entera a chip junto al saludo — el

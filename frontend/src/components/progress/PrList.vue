@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuTabs } from 'audhumla'
+import { AuAnimatedNumber, AuTabs } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ExerciseOut, PersonalRecordOut } from '@/api/domain'
 import { exerciseName } from '@/components/routines/exerciseName'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
-import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { parseUtc } from '@/utils/datetime'
@@ -101,9 +100,9 @@ function formatAchievedDate(dateStr: string): string {
         <div class="text-right shrink-0">
           <!-- decimals: max_weight es peso real (1 decimal, formatWeight no
                redondea en kg); est_1rm/max_volume son derivados y van a entero -->
-          <BkAnimatedNumber :value="record.value" :decimals="record.kind === 'max_weight' ? 1 : 0" v-slot="{ value }">
+          <AuAnimatedNumber :value="record.value" :decimals="record.kind === 'max_weight' ? 1 : 0" v-slot="{ value }">
             <p class="text-ember font-semibold tabular-nums" data-testid="pr-value">{{ formatRecordValue(value ?? 0, record) }}</p>
-          </BkAnimatedNumber>
+          </AuAnimatedNumber>
           <p class="text-xs text-ink-faint">{{ formatAchievedDate(record.achieved_at) }}</p>
         </div>
       </div>

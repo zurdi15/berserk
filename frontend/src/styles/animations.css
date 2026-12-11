@@ -325,22 +325,6 @@
   animation-delay: calc(var(--bk-stagger-i, 0) * 40ms);
 }
 
-/* barrido celda a celda del heatmap (BkHeatmap.vue): variable propia
-   (--bk-cascade-i/--bk-cascade-step) en vez de reutilizar --bk-stagger-i,
-   porque aquí el índice es la columna GLOBAL acumulada entre bloques de mes
-   (no un hijo directo de un único contenedor bk-stagger) y el paso por
-   columna se calcula en JS para acotar el barrido completo a ~1s sea cual
-   sea el nº de columnas del año. Reutiliza bk-fade tal cual (opacity 0→1) a
-   propósito: el nivel de actividad de cada celda va en el color
-   (bg-aurora/N, ver BkHeatmap.vue), NUNCA en opacity — si el nivel también
-   fuera opacity inline, competiría con la animación y la celda haría un
-   parpadeo/salto visible al terminar el fade (fill-mode no-forwards revierte
-   al valor en cascada, que sería ese opacity inline en vez de 1). */
-.bk-cascade {
-  animation: bk-fade var(--bk-dur-2) var(--bk-ease-out) backwards;
-  animation-delay: calc(var(--bk-cascade-i, 0) * var(--bk-cascade-step, 20ms));
-}
-
 .bk-carve-stroke {
   stroke-dasharray: var(--bk-carve-length, 200);
   animation: bk-carve var(--bk-dur-5) var(--bk-ease-carve) backwards;
@@ -412,24 +396,6 @@
 }
 .bk-press:active {
   transform: scale(0.96);
-}
-
-/* v0.24.3 — entrada letra a letra (BkAnimatedText): el análogo textual del
-   roll numérico; la cascada la pone cada letra con --bk-letter-delay */
-@keyframes bk-letter-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.bk-letter-in {
-  display: inline-block;
-  animation: bk-letter-in var(--bk-dur-3) var(--bk-ease-out) both;
-  animation-delay: var(--bk-letter-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

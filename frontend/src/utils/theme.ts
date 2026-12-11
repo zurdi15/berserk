@@ -1,3 +1,4 @@
+import { COLOR_SCHEME_CHANGE } from 'audhumla'
 // v0.4.0 LIGHT THEME: aplica la preferencia de tema (uiPrefs.ThemeMode) al
 // documento en runtime. El guard contra el flash inicial vive aparte, en el
 // script inline de index.html (tiene que correr ANTES de que este módulo
@@ -44,11 +45,8 @@ export function applyTheme(mode: ThemeMode): void {
   const voidColor = getComputedStyle(document.documentElement).getPropertyValue('--bk-bg-void').trim()
   if (meta && voidColor) meta.setAttribute('content', voidColor)
 
-  // BkChart pinta en <canvas> vía uPlot: un cambio de clase en <html> no lo
-  // repinta solo (CSS no llega a un canvas). Le avisamos con un evento
-  // global en vez de acoplar BkChart a este módulo — cualquier otro
-  // consumidor futuro de colores por canvas puede engancharse igual.
-  window.dispatchEvent(new Event('bk:theme-change'))
+  // AuChart pinta en <canvas>: un cambio de clase en <html> no lo repinta solo, así que se le avisa con el evento de Audhumla.
+  window.dispatchEvent(new Event(COLOR_SCHEME_CHANGE))
 }
 
 let stopWatchingSystem: (() => void) | null = null

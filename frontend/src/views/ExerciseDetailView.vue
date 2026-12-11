@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuChart } from 'audhumla/chart'
 import { AuTabs } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -30,7 +31,6 @@ import {
 import { exerciseName } from '@/components/routines/exerciseName'
 import { formatHistorySetLines } from '@/components/workout/setHistoryFormat'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
-import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
@@ -203,11 +203,11 @@ function goBack() {
       <div v-if="series.length" class="bk-slab p-4 space-y-3" :style="{ '--bk-stagger-i': 2 }">
         <AuTabs v-model="metric" :tabs="metricTabs" :label="t('progress.metric.label')" />
         <RangeChips v-model="chartRange" />
-        <BkChart
+        <AuChart
           v-if="chartPoints.length"
           :key="exerciseId"
           :points="chartPoints"
-          color="aurora"
+          color="accent"
           :suffix="metricSuffix(metric, units)"
         />
         <BkEmpty v-else :message="t('progress.noSeries')" />

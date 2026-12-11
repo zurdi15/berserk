@@ -101,7 +101,7 @@ describe('ExerciseDetailView', () => {
     const tabs = wrapper.findAll('[role="tab"]').map((tab) => tab.text())
     expect(tabs).toEqual(['Peso', 'Volumen', 'Est. 1RM'])
     expect(wrapper.find('[data-testid="chart-range-3m"]').exists()).toBe(true)
-    expect(wrapper.findComponent({ name: 'BkChart' }).props('suffix')).toBe(' kg')
+    expect(wrapper.findComponent({ name: 'AuChart' }).props('suffix')).toBe(' kg')
   })
 
   // el nombre de view-transition del hero no se puede asertar por DOM en

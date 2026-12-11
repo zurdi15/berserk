@@ -18,7 +18,7 @@ describe('animation system', () => {
     // dentro de keyframes solo se permiten transform/opacity y la única
     // excepción puntual documentada: stroke-dashoffset (bk-carve). clip-path
     // ya no es una excepción sancionada (item 2: el barrido bk-reveal se
-    // sustituyó por el revelado progresivo de datos en BkChart.vue)
+    // sustituyó por el revelado progresivo de datos en AuChart)
     const banned = /(width|height|margin|top|left|font-size|clip-path)\s*:/
     for (const block of css.split('@keyframes').slice(1)) {
       expect(block.split('}')[0]).not.toMatch(banned)
@@ -31,7 +31,7 @@ describe('animation system', () => {
     expect(css).toContain('.bk-fade-enter-active')
   })
 
-  it('item 2: the old chart-reveal wipe (bk-reveal/clip-path) is gone — BkChart now reveals its series progressively via setData, not CSS', () => {
+  it('item 2: the old chart-reveal wipe (bk-reveal/clip-path) is gone — AuChart now reveals its series progressively via setData, not CSS', () => {
     expect(css).not.toContain('bk-reveal')
     expect(css).not.toContain('clip-path')
   })
@@ -42,12 +42,6 @@ describe('animation system', () => {
     expect(css).toContain('transform: scaleX(1)')
     expect(css).toContain('.bk-grow-x')
     expect(css).toContain('--bar-dur')
-  })
-
-  it('defines the heatmap cell cascade with its own step/index custom properties', () => {
-    expect(css).toContain('.bk-cascade')
-    expect(css).toContain('--bk-cascade-i')
-    expect(css).toContain('--bk-cascade-step')
   })
 
   it('uses token variables, never raw easings', () => {

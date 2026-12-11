@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuCard, AuTooltip } from 'audhumla'
+import { AuCard, AuTooltip, useAnimatedNumber } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RuneName } from '@/lib/runes'
 import type { WorkoutOut, ExerciseOut, MuscleGroupOut } from '@/api/domain'
 
-import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
 import BkRune from '@/lib/BkRune.vue'
 import { getMondayOfWeek, todayIso } from '@/utils/dates'
 

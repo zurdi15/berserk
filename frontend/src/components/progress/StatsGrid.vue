@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuCard } from 'audhumla'
+import { AuAnimatedNumber, AuCard } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { StatsOut } from '@/api/domain'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
-import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
 import { formatWeightInt } from '@/utils/units'
 
 // null mientras el padre no ha resuelto el fetch (item de round 8): el padre
@@ -17,7 +16,7 @@ const { t } = useI18n()
 const units = useDisplayUnits()
 
 // horas enteras (zurdi: "127 h", nada de desglose de minutos/segundos) — el
-// redondeo va ANTES de entrar en useAnimatedNumber (dentro de BkAnimatedNumber):
+// redondeo va ANTES de entrar en useAnimatedNumber (dentro de AuAnimatedNumber):
 // el frame final del tween pinta el `to` exacto sin pasar por `decimals`
 // (ver composables/useAnimatedNumber.ts), así que si no se redondea aquí el
 // valor final mostraría decimales sueltos de segundos/3600
@@ -53,30 +52,30 @@ function formatMinutes(totalMinutes: number): string {
          ProgressView.vue) -->
     <AuCard>
       <p class="text-ink-muted text-sm">{{ t('progress.stats.workouts') }}</p>
-      <BkAnimatedNumber :value="stats?.total_workouts ?? 0" v-slot="{ value }">
+      <AuAnimatedNumber :value="stats?.total_workouts ?? 0" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-workouts">{{ value ?? 0 }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
       <p class="text-ink-muted text-sm">{{ t('progress.stats.gymTime') }}</p>
-      <BkAnimatedNumber :value="gymHours" v-slot="{ value }">
+      <AuAnimatedNumber :value="gymHours" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-gym-time">{{ value ?? 0 }} h</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
       <p class="text-ink-muted text-sm">{{ t('progress.stats.cardioTime') }}</p>
-      <BkAnimatedNumber :value="cardioHours" v-slot="{ value }">
+      <AuAnimatedNumber :value="cardioHours" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-cardio-time">{{ value ?? 0 }} h</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
       <p class="text-ink-muted text-sm">{{ t('progress.stats.distance') }}</p>
-      <BkAnimatedNumber :value="distanceKm" :decimals="1" v-slot="{ value }">
+      <AuAnimatedNumber :value="distanceKm" :decimals="1" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-distance">{{ (value ?? 0).toFixed(1) }} km</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
@@ -87,9 +86,9 @@ function formatMinutes(totalMinutes: number): string {
       <p class="text-ink-muted text-sm" data-testid="stat-volume-label" :title="t('progress.stats.volumeTitle')">
         {{ t('progress.stats.volume') }}
       </p>
-      <BkAnimatedNumber :value="stats?.total_volume_kg ?? 0" v-slot="{ value }">
+      <AuAnimatedNumber :value="stats?.total_volume_kg ?? 0" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-volume">{{ formatWeightInt(value ?? 0, units) }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
@@ -98,16 +97,16 @@ function formatMinutes(totalMinutes: number): string {
       <p class="text-ink-muted text-sm" data-testid="stat-sets-label" :title="t('progress.stats.setsTitle')">
         {{ t('progress.stats.sets') }}
       </p>
-      <BkAnimatedNumber :value="stats?.total_sets ?? 0" v-slot="{ value }">
+      <AuAnimatedNumber :value="stats?.total_sets ?? 0" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-sets">{{ value ?? 0 }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
       <p class="text-ink-muted text-sm">{{ t('progress.stats.reps') }}</p>
-      <BkAnimatedNumber :value="stats?.total_reps ?? 0" v-slot="{ value }">
+      <AuAnimatedNumber :value="stats?.total_reps ?? 0" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-reps">{{ value ?? 0 }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
@@ -116,16 +115,16 @@ function formatMinutes(totalMinutes: number): string {
       <p class="text-ink-muted text-sm" data-testid="stat-prs-label" :title="t('progress.stats.prsTitle')">
         {{ t('progress.stats.prs') }}
       </p>
-      <BkAnimatedNumber :value="stats?.prs_count ?? 0" v-slot="{ value }">
+      <AuAnimatedNumber :value="stats?.prs_count ?? 0" v-slot="{ value }">
         <p class="bk-metric text-2xl text-ember" data-testid="stat-prs">{{ value ?? 0 }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
       <p class="text-ink-muted text-sm">{{ t('progress.stats.avgSession') }}</p>
-      <BkAnimatedNumber :value="avgMinutesTotal" v-slot="{ value }">
+      <AuAnimatedNumber :value="avgMinutesTotal" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-avg-session">{{ formatMinutes(value ?? 0) }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
 
     <AuCard>
@@ -135,9 +134,9 @@ function formatMinutes(totalMinutes: number): string {
       <p class="text-ink-muted text-sm" data-testid="stat-streak-label" :title="t('progress.stats.streakTitle')">
         {{ t('progress.stats.streak') }}
       </p>
-      <BkAnimatedNumber :value="stats?.longest_streak_weeks ?? 0" v-slot="{ value }">
+      <AuAnimatedNumber :value="stats?.longest_streak_weeks ?? 0" v-slot="{ value }">
         <p class="bk-metric text-3xl text-ink" data-testid="stat-streak">{{ value ?? 0 }} {{ t('progress.stats.streakUnit') }}</p>
-      </BkAnimatedNumber>
+      </AuAnimatedNumber>
     </AuCard>
   </div>
 </template>

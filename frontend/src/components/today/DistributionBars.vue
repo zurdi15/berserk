@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { AuAnimatedNumber } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { DistributionItem, MuscleGroupOut } from '@/api/domain'
-import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { groupRune as resolveGroupRune } from '@/lib/runeResolve'
@@ -76,7 +76,7 @@ function groupRune(muscleGroupId: number): RuneName | null {
             :style="{ width: barWidth(item.sets, max), '--bar-dur': barDuration(item.sets, max) }"
           />
         </div>
-        <BkAnimatedNumber :value="item.sets" v-slot="{ value }">
+        <AuAnimatedNumber :value="item.sets" v-slot="{ value }">
           <!-- title en vez de sufijo visible (item 2 del brief): la fila se
                repite por cada grupo muscular y " series" a cada línea satura
                la lista; el hover/foco da la unidad sin ensuciar el layout -->
@@ -85,7 +85,7 @@ function groupRune(muscleGroupId: number): RuneName | null {
             data-testid="distribution-sets"
             :title="t('progress.distributionSetsTitle', { count: value ?? 0 })"
           >{{ value ?? 0 }}</span>
-        </BkAnimatedNumber>
+        </AuAnimatedNumber>
       </div>
     </div>
   </div>

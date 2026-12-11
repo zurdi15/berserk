@@ -1181,7 +1181,7 @@ describe('CalendarView heatmap empty state', () => {
     await flushPromises()
 
     expect(wrapper.text()).toContain('Actividad del año')
-    expect(wrapper.findComponent({ name: 'BkHeatmap' }).exists()).toBe(true)
+    expect(wrapper.findComponent({ name: 'AuHeatmap' }).exists()).toBe(true)
   })
 
   it('item 3: centers the "Actividad del año" heading', async () => {

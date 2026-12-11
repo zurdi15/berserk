@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuCard } from 'audhumla'
+import { AuAnimatedNumber, AuAnimatedText, AuButton, AuCard } from 'audhumla'
 // facelift — el HERO de Hoy: absorbe RotationNextCard + TodaySessionCard en
 // una sola pieza estilo referencia (foto/runa de fondo, "Hoy toca", nombre
 // grande, CTA dominante). Estados, en orden:
@@ -15,8 +15,6 @@ import { useRouter } from 'vue-router'
 
 import type { ExerciseOut, RotationOut } from '@/api/domain'
 import { getRotation, putRotationNext, routineImageUrl } from '@/api/domain'
-import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
-import BkAnimatedText from '@/lib/BkAnimatedText.vue'
 import BkHero from '@/lib/BkHero.vue'
 import { isValidRuneName } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
@@ -87,7 +85,7 @@ const heroRune = computed<RuneName | null>(() =>
 // v0.24.2 (zurdi: "el blur del min/ejercicios se resetea al cambiar de
 // rutina + quiero los números rotatorios"): la píldora se queda MONTADA
 // (nada de Transition out-in que desmonte el backdrop-blur) y los números
-// ruedan con BkAnimatedNumber, como en el resto de la app
+// ruedan con AuAnimatedNumber, como en el resto de la app
 const heroMinutes = computed(() => {
   const routine = displayRoutine.value
   if (!routine || routine.exercises.length === 0) return null
@@ -184,9 +182,9 @@ function startFree() {
         </button>
         <p class="bk-eyebrow bk-hero-accent">{{ workoutActive ? t('today.heroInProgress') : t('today.heroEyebrow') }}</p>
         <!-- v0.24.3 (zurdi): el título entra letra a letra al cambiar de
-             rutina (BkAnimatedText) — la Transition out-in de antes muere -->
+             rutina (AuAnimatedText) — la Transition out-in de antes muere -->
         <h2 class="min-w-0 bk-display truncate text-center" data-testid="rotation-next-name">
-          <BkAnimatedText :text="displayRoutine.name" />
+          <AuAnimatedText :text="displayRoutine.name" />
         </h2>
         <!-- v0.23.0 (zurdi): un pelín más grande (text-sm → text-base) y,
              sobre foto, con píldora scrim+blur detrás (ver .bk-hero-meta).
@@ -195,7 +193,7 @@ function startFree() {
              ruedan. OJO whitespace: todo en UNA línea — el condense del
              compilador se come los espacios con salto de línea entre nodos. -->
         <p v-if="heroMinutes !== null" class="text-center" data-testid="hero-meta">
-          <span class="text-base bk-hero-muted bk-hero-meta">~<BkAnimatedNumber :value="heroMinutes" v-slot="{ value }">{{ value }}</BkAnimatedNumber> {{ t('today.heroMetaMin') }} · <BkAnimatedNumber :value="heroExerciseCount" v-slot="{ value }">{{ value }}</BkAnimatedNumber> {{ t('today.heroMetaExercises', heroExerciseCount) }}</span>
+          <span class="text-base bk-hero-muted bk-hero-meta">~<AuAnimatedNumber :value="heroMinutes" v-slot="{ value }">{{ value }}</AuAnimatedNumber> {{ t('today.heroMetaMin') }} · <AuAnimatedNumber :value="heroExerciseCount" v-slot="{ value }">{{ value }}</AuAnimatedNumber> {{ t('today.heroMetaExercises', heroExerciseCount) }}</span>
         </p>
         <!-- hueco central: aquí es donde la runa/foto se luce -->
         <div class="flex-1 min-h-10" aria-hidden="true" />

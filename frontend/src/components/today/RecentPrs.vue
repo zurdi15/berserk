@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuCard } from 'audhumla'
+import { AuAnimatedNumber, AuCard } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
 import BkRune from '@/lib/BkRune.vue'
 import type { PersonalRecordOut, ExerciseOut } from '@/api/domain'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
@@ -72,9 +71,9 @@ function formatAchievedDate(dateStr: string): string {
           <!-- decimals: max_weight es peso real (1 decimal, formatWeight no
                redondea en kg y el tween pintaría colas de flotante sin esto);
                est_1rm/max_volume son derivados y van a entero (0) -->
-          <BkAnimatedNumber :value="record.value" :decimals="record.kind === 'max_weight' ? 1 : 0" v-slot="{ value }">
+          <AuAnimatedNumber :value="record.value" :decimals="record.kind === 'max_weight' ? 1 : 0" v-slot="{ value }">
             <p class="bk-metric text-lg text-ember">{{ formatRecordValue(value ?? 0, record) }}</p>
-          </BkAnimatedNumber>
+          </AuAnimatedNumber>
           <p class="text-xs text-ink-muted">{{ formatAchievedDate(record.achieved_at) }}</p>
         </div>
       </div>

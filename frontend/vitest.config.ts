@@ -13,6 +13,7 @@ export default defineConfig({
   },
   test: {
     environment: 'happy-dom',
+    server: { deps: { inline: [/audhumla/] } },
     // storage funcional + limpio por test en CUALQUIER versión de Node —
     // el porqué completo vive en el propio setup (el ci rojo crónico)
     setupFiles: ['./src/test/setup.ts'],

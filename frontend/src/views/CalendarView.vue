@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuHeatmap } from 'audhumla/chart'
 import { AuDialog } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -7,7 +8,6 @@ import { monthLabel } from '@/utils/dates'
 import { getMonth, getHeatmap, listMuscleGroups } from '@/api/domain'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
-import BkHeatmap from '@/lib/BkHeatmap.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkUser from '@/lib/BkUser.vue'
 import MonthGrid from '@/components/calendar/MonthGrid.vue'
@@ -301,12 +301,12 @@ watch(() => athlete.userId, () => {
         </button>
       </div>
 
-      <!-- Heatmap: siempre visible, incluso con datos vacíos (BkHeatmap ya
+      <!-- Heatmap: siempre visible, incluso con datos vacíos (AuHeatmap ya
            tolera [] y dibuja la rejilla del año en blanco). facelift: en su
            propia card con título a la izquierda -->
       <section class="bk-slab p-5 mt-4">
         <h3 class="bk-title text-ink mb-4">{{ $t('calendar.yearActivity') }}</h3>
-        <BkHeatmap :data="heatmapData" :year="year" />
+        <AuHeatmap :data="heatmapData" :year="year" />
       </section>
     </div>
 

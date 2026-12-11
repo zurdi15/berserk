@@ -593,7 +593,7 @@ describe('BodySection', () => {
     build()
     await flushPromises()
 
-    const chart = wrapper!.findComponent({ name: 'BkChart' })
+    const chart = wrapper!.findComponent({ name: 'AuChart' })
     expect(chart.exists()).toBe(true)
     expect(chart.props('points')).toEqual([
       { date: '2026-07-01', value: 84 },
@@ -841,7 +841,7 @@ describe('BodySection', () => {
     expect(wrapper!.find('[data-testid="add-body-entry"]').exists()).toBe(false)
     expect(wrapper!.find('[data-testid="delete-body-2026-07-08"]').exists()).toBe(false)
     expect(wrapper!.find('[data-testid="body-entry-2026-07-08"]').exists()).toBe(true)
-    expect(wrapper!.findComponent({ name: 'BkChart' }).exists()).toBe(true)
+    expect(wrapper!.findComponent({ name: 'AuChart' }).exists()).toBe(true)
     expect(domain.listBody).toHaveBeenCalledWith(7)
   })
 
@@ -976,7 +976,7 @@ describe('ProgressView', () => {
     await mainTablist.findAll('[role="tab"]')[2].trigger('click')
     await flushPromises()
 
-    expect(wrapper.findComponent({ name: 'BkChart' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'AuChart' }).exists()).toBe(false)
     expect(wrapper.findAll('[role="tablist"]')).toHaveLength(1)
   })
 
@@ -1013,7 +1013,7 @@ describe('ProgressView', () => {
     await wrapper.find('[data-testid="exercise-option-1"]').trigger('click')
     await flushPromises()
 
-    expect(wrapper.findComponent({ name: 'BkChart' }).props('points')).toEqual([
+    expect(wrapper.findComponent({ name: 'AuChart' }).props('points')).toEqual([
       { date: '2026-07-01', value: 80 },
       { date: '2026-07-08', value: 85 },
     ])
@@ -1021,7 +1021,7 @@ describe('ProgressView', () => {
     metricTabs()[2].click()
     await flushPromises()
 
-    expect(wrapper.findComponent({ name: 'BkChart' }).props('points')).toEqual([
+    expect(wrapper.findComponent({ name: 'AuChart' }).props('points')).toEqual([
       { date: '2026-07-01', value: 90 },
       { date: '2026-07-08', value: 95 },
     ])
@@ -1039,14 +1039,14 @@ describe('ProgressView', () => {
     await wrapper.find('[data-testid="exercise-option-1"]').trigger('click')
     await flushPromises()
 
-    const chartBefore = wrapper.findComponent({ name: 'BkChart' }).element
+    const chartBefore = wrapper.findComponent({ name: 'AuChart' }).element
 
     metricTabs()[2].click()
     await flushPromises()
 
     // item 2: el metric switch es cambio de DATO — BkChart (:key=exerciseId,
     // sin metric en la key) conserva el mismo nodo, sin re-animación
-    expect(wrapper.findComponent({ name: 'BkChart' }).element).toBe(chartBefore)
+    expect(wrapper.findComponent({ name: 'AuChart' }).element).toBe(chartBefore)
   })
 
   it('item 2: selecting a DIFFERENT exercise DOES remount the chart (key=exerciseId) so the progressive reveal plays again', async () => {
@@ -1059,11 +1059,11 @@ describe('ProgressView', () => {
 
     await wrapper.find('[data-testid="exercise-option-1"]').trigger('click')
     await flushPromises()
-    const chartBefore = wrapper.findComponent({ name: 'BkChart' }).element
+    const chartBefore = wrapper.findComponent({ name: 'AuChart' }).element
 
     await wrapper.find('[data-testid="exercise-option-2"]').trigger('click')
     await flushPromises()
-    const chartAfter = wrapper.findComponent({ name: 'BkChart' }).element
+    const chartAfter = wrapper.findComponent({ name: 'AuChart' }).element
 
     expect(chartAfter).not.toBe(chartBefore)
   })
@@ -1089,7 +1089,7 @@ describe('ProgressView', () => {
     const tabs = metricTabs()
     expect(tabs[3].textContent).toContain('Nivel')
     expect(tabs[3].getAttribute('aria-selected')).toBe('true')
-    expect(wrapper.findComponent({ name: 'BkChart' }).props('points')).toEqual([
+    expect(wrapper.findComponent({ name: 'AuChart' }).props('points')).toEqual([
       { date: '2026-08-01', value: 10 },
       { date: '2026-08-03', value: 12 },
     ])
@@ -1128,7 +1128,7 @@ describe('ProgressView', () => {
     expect(tabs).toHaveLength(1)
     expect(tabs[0].textContent).toContain('Tiempo')
     expect(tabs[0].getAttribute('aria-selected')).toBe('true')
-    const chart = wrapper.findComponent({ name: 'BkChart' })
+    const chart = wrapper.findComponent({ name: 'AuChart' })
     expect(chart.props('points')).toEqual([
       { date: '2026-08-01', value: 15 },
       { date: '2026-08-03', value: 20.5 },

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuChart } from 'audhumla/chart'
 import { AuButton, AuDateField, AuDialog, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -16,7 +17,6 @@ import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
 import { updateSettings } from '@/api/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 
 const { t } = useI18n()
@@ -407,7 +407,7 @@ watch(() => athlete.userId, load, { immediate: true })
 
     <div v-if="chartPoints.length">
       <p class="text-sm text-ink-muted mb-2">{{ t('body.weightOverTime') }}</p>
-      <BkChart :points="chartPoints" color="aurora" :suffix="` ${units}`" />
+      <AuChart :points="chartPoints" color="accent" :suffix="` ${units}`" />
     </div>
 
     <!-- botón persistente: solo con entradas ya cargadas (añadir MÁS). Con la
