@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { AuButton, AuDialog } from 'audhumla'
+import { AuButton, AuDialog, AuListRow } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import { listWorkouts } from '@/api/domain'
+import BkRune from '@/lib/BkRune.vue'
 import { toastApiError } from '@/utils/apiErrors'
 import { getMondayOfWeek, todayIso } from '@/utils/dates'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useTabHash } from '@/composables/useTabHash'
 import { resetMainScroll } from '@/composables/useMainScroll'
-import BkListRow from '@/lib/BkListRow.vue'
 import type { RuneName } from '@/lib/runes'
 import AvatarPicker from '@/components/profile/AvatarPicker.vue'
 import SettingsCard from '@/components/profile/SettingsCard.vue'
@@ -189,15 +189,20 @@ async function handleLogout() {
 
       <!-- filas de sección -->
       <div class="space-y-2" :style="{ '--bk-stagger-i': 2 }">
-        <BkListRow
+        <AuListRow
           v-for="row in hubRows"
           :key="row.tab"
           :label="row.label"
-          :rune="row.rune"
           chevron
           :data-testid="`profile-link-${row.tab}`"
           @click="openSection(row.tab)"
-        />
+        >
+          <template #leading>
+            <span class="grid size-10 shrink-0 place-items-center rounded-ctl bg-surface-sunken">
+              <BkRune :name="row.rune" :size="20" class="text-ink-muted" />
+            </span>
+          </template>
+        </AuListRow>
       </div>
 
       <!-- item 12: fila completa, danger — cerrar sesión es la acción más

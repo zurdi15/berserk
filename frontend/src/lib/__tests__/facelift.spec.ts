@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 
 import BkCheck from '../BkCheck.vue'
 import BkHero from '../BkHero.vue'
-import BkListRow from '../BkListRow.vue'
 import BkMedia from '../BkMedia.vue'
 
 // primitivas nuevas del facelift — ver el plan del rediseño: BkChip extrae
@@ -128,31 +127,6 @@ describe('BkCheck', () => {
     const wrapper = mount(BkCheck, { props: { modelValue: false, disabled: true } })
     await wrapper.trigger('click')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-  })
-})
-
-describe('BkListRow', () => {
-  it('renders a button with label/sublabel and optional chevron', () => {
-    const wrapper = mount(BkListRow, {
-      props: { label: 'Rutinas', sublabel: '3 activas', chevron: true },
-    })
-    expect(wrapper.element.tagName).toBe('BUTTON')
-    expect(wrapper.text()).toContain('Rutinas')
-    expect(wrapper.text()).toContain('3 activas')
-    expect(wrapper.find('svg').exists()).toBe(true)
-  })
-
-  it('renders a RouterLink when `to` is given', () => {
-    const wrapper = mount(BkListRow, {
-      props: { label: 'Perfil', to: '/profile' },
-      global: { stubs: { RouterLink: RouterLinkStub } },
-    })
-    expect(wrapper.findComponent(RouterLinkStub).props('to')).toBe('/profile')
-  })
-
-  it('shows the rune well when a rune is given', () => {
-    const wrapper = mount(BkListRow, { props: { label: 'Pecho', rune: 'chest' } })
-    expect(wrapper.find('svg').exists()).toBe(true)
   })
 })
 

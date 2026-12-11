@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuEmptyState } from 'audhumla'
 import BkRune from './BkRune.vue'
 import type { RuneName } from './runes'
 
@@ -15,20 +15,22 @@ const emit = defineEmits<{ action: [] }>()
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-4 py-10 text-center">
-    <!-- facelift: la runa vive en un pozo circular slab — mismo lenguaje que
-         los leading-wells de BkListRow/BkMedia, en vez de flotar suelta -->
-    <div class="flex items-center justify-center w-20 h-20 rounded-full bg-slab">
-      <BkRune :name="rune" :size="40" carve class="text-ink-faint" />
-    </div>
-    <p class="text-base text-ink-muted max-w-xs">{{ message }}</p>
-    <AuButton variant="primary"
-      v-if="actionLabel"
-      :data-testid="props.actionTestid ?? 'empty-action-btn'"
-      @click="emit('action')"
-    >
-      {{ actionLabel }}
-    </AuButton>
-    <slot />
-  </div>
+  <AuEmptyState :title="message">
+    <template #illustration>
+      <div class="flex h-20 w-20 items-center justify-center rounded-full bg-surface-sunken">
+        <BkRune :name="rune" :size="40" carve class="text-ink-faint" />
+      </div>
+    </template>
+    <template v-if="actionLabel || $slots.default" #actions>
+      <AuButton
+        v-if="actionLabel"
+        variant="primary"
+        :data-testid="props.actionTestid ?? 'empty-action-btn'"
+        @click="emit('action')"
+      >
+        {{ actionLabel }}
+      </AuButton>
+      <slot />
+    </template>
+  </AuEmptyState>
 </template>

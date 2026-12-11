@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { AuMedia } from 'audhumla'
+import { computed } from 'vue'
 
 import { exerciseImageUrl, lqUrl, type ExerciseOut } from '@/api/domain'
 import { imageFramingStyle } from '@/utils/imageFraming'
@@ -30,14 +31,6 @@ const props = withDefaults(
   { size: 'md', alt: '', glow: false },
 )
 
-const errored = ref(false)
-// v0.26.0 blur-up: el LQIP (miniatura borrosa) pinta al instante y la
-// imagen real funde encima al cargar — solo para media de NUESTRA API
-// (una src externa no tiene variante lq)
-const fullLoaded = ref(false)
-// la capa lq también puede fallar (red, 500): se esconde sola — jamás el
-// icono de imagen rota del navegador
-const lqErrored = ref(false)
 
 const url = computed(() => {
   if (props.src) return props.src
@@ -48,15 +41,7 @@ const url = computed(() => {
   return null
 })
 
-// si cambia la fuente (otro ejercicio en la misma celda reciclada), el error
-// anterior no debe condenar a la nueva imagen al fallback
-watch(url, () => {
-  errored.value = false
-  fullLoaded.value = false
-  lqErrored.value = false
-})
 
-const showImage = computed(() => url.value !== null && !errored.value)
 const lqSrc = computed(() => (url.value?.startsWith('/api/') ? lqUrl(url.value) : null))
 const runeName = computed<RuneName>(() => props.rune ?? 'berserk')
 
@@ -83,33 +68,14 @@ const runeSizes = { xs: 18, sm: 22, md: 28, lg: 40, tallSm: 30, tall: 40, fill: 
 </script>
 
 <template>
-  <div class="relative shrink-0 overflow-hidden" :class="sizeClasses[size]">
-    <!-- blur-up (v0.26.0): la miniatura .lq.jpg debajo, borrosa y con el
-         MISMO encuadre; la real funde encima al terminar de cargar. El
-         scale-110 del blur esconde el halo de los bordes del filtro. -->
-    <img
-      v-if="showImage && lqSrc && !fullLoaded && !lqErrored"
-      :src="lqSrc"
-      alt=""
-      aria-hidden="true"
-      class="absolute inset-0 w-full h-full object-cover blur-sm scale-110"
-      :style="framing"
-      decoding="async"
-      @error="lqErrored = true"
-    />
-    <img
-      v-if="showImage"
-      :src="url!"
-      :alt="alt"
-      class="relative w-full h-full object-cover transition-opacity duration-300"
-      :class="lqSrc && !fullLoaded ? 'opacity-0' : 'opacity-100'"
-      :style="framing"
-      loading="lazy"
-      decoding="async"
-      @load="fullLoaded = true"
-      @error="errored = true"
-    />
-    <div v-else class="w-full h-full bg-slab flex items-center justify-center" :aria-hidden="alt ? undefined : 'true'">
+  <AuMedia
+    :src="url"
+    :preview-src="lqSrc"
+    :alt="alt"
+    :image-style="framing"
+    :class="sizeClasses[size]"
+  >
+    <template #fallback>
       <!-- glow (heros sin foto): la runa se talla en aurora dentro de un
            halo suave — el placeholder rúnico como protagonista, no como
            hueco vacío -->
@@ -120,6 +86,6 @@ const runeSizes = { xs: 18, sm: 22, md: 28, lg: 40, tallSm: 30, tall: 40, fill: 
         <BkRune :name="runeName" :size="runeSizes[size]" carve tone="aurora" />
       </div>
       <BkRune v-else :name="runeName" :size="runeSizes[size]" class="text-ink-faint" />
-    </div>
-  </div>
+    </template>
+  </AuMedia>
 </template>
