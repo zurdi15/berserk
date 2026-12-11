@@ -9,16 +9,8 @@ import { finishAppSso, startAppSso } from '@/utils/appSso'
 import { canNativeSso } from '@/utils/nativeShell'
 import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
-import BkRune from '@/lib/BkRune.vue'
 import { useAuthStore } from '@/stores/auth'
 
-// item 6 (post-0.3.0): la causa real del "scroll" que veía zurdi era el html
-// forzando un scrollbar/gutter permanente (ver base.css) — el contenido de
-// por sí cabe con margen de sobra incluso en un móvil bajo (~112px rune+
-// título + 32px de gap + ~254px del form ≈ 400px, frente a los ~640-850px
-// típicos). gap-6 (antes gap-8, ver <template>) es un margen extra de
-// seguridad para viewports realmente cortos (apaisado, teclado abierto), no
-// una respuesta a un desbordamiento real medido.
 const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
@@ -87,43 +79,64 @@ async function submit() {
 </script>
 
 <template>
-  <main class="min-h-dvh flex flex-col items-center justify-center gap-6 px-6 bk-safe-top">
-    <Transition name="bk-pop" appear>
-      <div class="flex flex-col items-center gap-3">
-        <BkRune name="berserk" :size="72" carve tone="aurora" />
-        <h1 class="font-display font-bold text-3xl tracking-widest uppercase">
-          {{ $t('app.name') }}
-        </h1>
-      </div>
-    </Transition>
+  <!-- mismas medidas que AuLoginScreen de Audhumla, para que el login sea igual
+       en todas las apps; se replica con las piezas Bk porque sus tokens
+       chocarían con los de aquí -->
+  <main class="min-h-dvh flex items-center justify-center px-4 bk-safe-top">
     <Transition name="bk-rise" appear>
-      <div class="bk-slab w-full max-w-sm p-6 flex flex-col gap-4">
-        <h2 class="bk-title text-ink-muted">
-          {{ $t('auth.loginTitle') }}
-        </h2>
-        <p v-if="ssoError" role="alert" class="text-sm text-danger">{{ ssoError }}</p>
-        <form v-if="auth.passwordLogin" class="flex flex-col gap-4" @submit.prevent="submit">
-          <BkField v-model="username" :label="$t('auth.username')" autocomplete="username" />
-          <BkField
-            v-model="password"
-            :label="$t('auth.password')"
-            type="password"
-            autocomplete="current-password"
-            :error="error || undefined"
-          />
-          <BkButton type="submit" :loading="loading" block>{{ $t('auth.login') }}</BkButton>
-        </form>
-        <BkButton
-          v-if="auth.sso"
-          data-testid="sso-btn"
-          :variant="auth.passwordLogin ? 'ghost' : 'primary'"
-          :loading="redirecting"
-          block
-          @click="startSso"
-        >
-          {{ $t('auth.sso') }}
-        </BkButton>
+      <div class="bk-slab w-full max-w-sm p-6 text-center">
+        <img src="/icons/berserk.svg" alt="" class="mx-auto size-16" />
+        <h1 class="mt-4 font-display text-base font-semibold">Berserk</h1>
+        <p class="login-tagline mt-1 text-ink-muted">{{ $t('auth.tagline') }}</p>
+        <div class="login-ways mt-6 grid gap-2 text-left">
+          <p v-if="ssoError" role="alert" class="text-sm text-danger">{{ ssoError }}</p>
+          <form v-if="auth.passwordLogin" class="flex flex-col gap-4 mb-2" @submit.prevent="submit">
+            <BkField v-model="username" :label="$t('auth.username')" autocomplete="username" />
+            <BkField
+              v-model="password"
+              :label="$t('auth.password')"
+              type="password"
+              autocomplete="current-password"
+              :error="error || undefined"
+            />
+            <BkButton type="submit" :loading="loading" block>{{ $t('auth.login') }}</BkButton>
+          </form>
+          <BkButton
+            v-if="auth.sso"
+            data-testid="sso-btn"
+            :variant="auth.passwordLogin ? 'ghost' : 'primary'"
+            :loading="redirecting"
+            :aria-label="$t('auth.sso')"
+            block
+            @click="startSso"
+          >
+            <svg
+              class="size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+            </svg>
+            SSO
+          </BkButton>
+        </div>
       </div>
     </Transition>
   </main>
 </template>
+
+<style scoped>
+.login-tagline {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.login-ways :deep(button[type='submit']),
+.login-ways :deep([data-testid='sso-btn']) {
+  height: 2.75rem;
+}
+</style>

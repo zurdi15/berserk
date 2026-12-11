@@ -15,7 +15,7 @@ export const es = {
     },
   },
   auth: {
-    loginTitle: 'Entra al clan',
+    tagline: 'Registro de entrenamientos',
     username: 'Usuario',
     password: 'Contraseña',
     login: 'Entrar',

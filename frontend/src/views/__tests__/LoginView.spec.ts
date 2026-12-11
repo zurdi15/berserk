@@ -33,22 +33,16 @@ describe('LoginView', () => {
     localStorage.clear()
   })
 
-  // item 6 (post-0.3.0): el <main> es el único nodo raíz de la plantilla —
-  // el gutter/scrollbar permanente que hacía "scroll" en un contenido que
-  // cabe de sobra vivía en el html (ver base.css), no aquí; gap-6 (antes
-  // gap-8) es margen extra de seguridad para viewports realmente cortos
-  it('item 6: the root fits one viewport (min-h-dvh) with the tightened gap-6, and never opts out of scroll via overflow-hidden', () => {
-    const wrapper = build()
-    const root = wrapper.get('main')
+  it('fits one viewport and never opts out of scroll', () => {
+    const root = build().get('main')
     expect(root.classes()).toContain('min-h-dvh')
-    expect(root.classes()).toContain('gap-6')
-    expect(root.classes()).not.toContain('gap-8')
     expect(root.classes()).not.toContain('overflow-hidden')
   })
 
-  it('renders the brand rune and the login form', () => {
+  it('renders the app icon, its name and the login form', () => {
     const wrapper = build()
-    expect(wrapper.findComponent({ name: 'BkRune' }).exists()).toBe(true)
+    expect(wrapper.get('img').attributes('src')).toContain('svg')
+    expect(wrapper.get('h1').text()).toBe('Berserk')
     expect(wrapper.find('form').exists()).toBe(true)
     expect(wrapper.findAll('input')).toHaveLength(2)
   })

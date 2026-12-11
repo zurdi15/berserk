@@ -15,7 +15,7 @@ export const en = {
     },
   },
   auth: {
-    loginTitle: 'Enter the clan',
+    tagline: 'Workout tracker',
     username: 'Username',
     password: 'Password',
     login: 'Sign in',
