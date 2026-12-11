@@ -194,6 +194,16 @@ describe('ProfileView', () => {
       expect(wrapper.findComponent({ name: 'PasswordCard' }).exists()).toBe(true)
     })
 
+    it('with SSO as the only way in, Cuenta offers no password change', async () => {
+      wrapper = build()
+      useAuthStore().passwordLogin = false
+      await flushPromises()
+
+      await openSection(wrapper, 'account')
+      expect(wrapper.findComponent({ name: 'AccountCard' }).exists()).toBe(true)
+      expect(wrapper.findComponent({ name: 'PasswordCard' }).exists()).toBe(false)
+    })
+
     it('the settings section no longer carries the password card (that lives in Cuenta now)', async () => {
       wrapper = build()
       await flushPromises()

@@ -233,10 +233,11 @@ async function handleLogout() {
         <SettingsCard v-if="activeTab === 'settings'" />
       </Transition>
 
-      <!-- Cuenta: identidad (foto, nombre, color) + contraseña -->
+      <!-- Cuenta: identidad (foto, nombre, color) + contraseña. Con SSO como
+           única entrada la contraseña no sirve para nada y no se ofrece -->
       <div v-if="activeTab === 'account'" class="space-y-4 bk-stagger">
         <div :style="{ '--bk-stagger-i': 0 }"><AccountCard /></div>
-        <div :style="{ '--bk-stagger-i': 1 }"><PasswordCard /></div>
+        <div v-if="auth.passwordLogin" :style="{ '--bk-stagger-i': 1 }"><PasswordCard /></div>
       </div>
 
       <!-- un único hijo: bk-rise en vez de bk-stagger (nada que escalonar) -->
