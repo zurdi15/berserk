@@ -512,7 +512,7 @@ describe('AdminCard', () => {
       usernameInput.dispatchEvent(new Event('input', { bubbles: true }))
 
       // color: el segundo swatch de la paleta (el primero es el botón "default")
-      const swatchButtons = document.querySelectorAll('[data-testid="color-swatch"]')
+      const swatchButtons = [...document.querySelectorAll('[role="radio"]')].slice(1)
       expect(swatchButtons.length).toBeGreaterThan(0)
       const pickedSwatch = (swatchButtons[0] as HTMLElement).getAttribute('aria-label')
       swatchButtons[0].dispatchEvent(new MouseEvent('click', { bubbles: true }))
@@ -671,7 +671,7 @@ describe('AdminCard', () => {
       await new Promise(resolve => setTimeout(resolve, 0))
 
       // se busca por el botón de cancelar propio del sheet de restore, no por
-      // [role="dialog"] a secas: otros tests de este fichero teletransportan
+      // dialog[open]:has(.bg-surface-raised) a secas: otros tests de este fichero teletransportan
       // sus propios sheets a document.body (Teleport ignora el attachTo del
       // wrapper) y nunca los desmontan, así que un selector genérico picaría
       // diálogos ajenos que quedaron colgando de tests anteriores
@@ -683,7 +683,7 @@ describe('AdminCard', () => {
 
       const cancelBtn = document.querySelector('[data-testid="restore-backup-cancel-btn"]')
       expect(cancelBtn).not.toBeNull()
-      const dialog = cancelBtn!.closest('[role="dialog"]')
+      const dialog = cancelBtn!.closest('dialog[open]:has(.bg-surface-raised)')
       expect(dialog).not.toBeNull()
       expect(dialog!.textContent).toContain('reemplaza todos los datos actuales')
     })

@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuDialog } from 'audhumla'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import BkSheet from '@/lib/BkSheet.vue'
 
 const props = defineProps<{
   exerciseId: number
@@ -39,17 +39,13 @@ const open = ref(false)
       </svg>
     </button>
 
-    <BkSheet
-      :open="open"
-      :title="t('library.exerciseNoteTitle', { name: exerciseName })"
-      @close="open = false"
-    >
+    <AuDialog presentation="sheet" :open="open" :title="t('library.exerciseNoteTitle', { name: exerciseName })" @update:open="$event || (open = false)">
       <p
         class="whitespace-pre-wrap break-words text-sm text-ink"
         :data-testid="`exercise-note-content-${exerciseId}`"
       >
         {{ note }}
       </p>
-    </BkSheet>
+    </AuDialog>
   </template>
 </template>

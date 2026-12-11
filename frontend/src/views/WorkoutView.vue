@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, AuSegmentedProgress, toast } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuInput, AuSegmentedProgress, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -38,7 +38,6 @@ import BkCelebration from '@/components/celebration/BkCelebration.vue'
 import BkSparks from '@/components/celebration/BkSparks.vue'
 import { resetMainScroll } from '@/composables/useMainScroll'
 import BkRune from '@/lib/BkRune.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import type { RuneName } from '@/lib/runes'
 
 // v0.17.0 keep-alive: el include de <KeepAlive> en ShellView casa por ESTE
@@ -1162,7 +1161,7 @@ onBeforeUnmount(() => {
 
       <!-- facelift: sheet kebab del entreno — auto-descanso, grupos derivados,
            y la acción destructiva de descartar (su confirm sheet no cambia) -->
-      <BkSheet :open="workoutMenuOpen" :title="t('workout.menu')" @close="workoutMenuOpen = false">
+      <AuDialog presentation="sheet" :open="workoutMenuOpen" :title="t('workout.menu')" @update:open="$event || (workoutMenuOpen = false)">
         <div class="space-y-4" data-testid="workout-menu-sheet">
           <!-- v0.9.5/item 4 post-0.3.0: el toggle de descanso automático
                (autodescriptivo, aria-pressed) — mudado aquí desde el header -->
@@ -1201,15 +1200,11 @@ onBeforeUnmount(() => {
             {{ t('workout.discard') }}
           </AuButton>
         </div>
-      </BkSheet>
+      </AuDialog>
 
       <!-- v0.18.1: nombre del bloque nuevo pedido desde el picker de una
            card (mismo flujo que el editor de rutinas) -->
-      <BkSheet
-        :open="newBlockForWeid !== null"
-        :title="t('routines.newBlock')"
-        @close="newBlockForWeid = null"
-      >
+      <AuDialog presentation="sheet" :open="newBlockForWeid !== null" :title="t('routines.newBlock')" @update:open="$event || (newBlockForWeid = null)">
         <div class="space-y-4" data-testid="workout-new-block-sheet">
           <AuField :label="t('routines.blockName')" label-inside data-testid="workout-new-block-name">
             <AuInput v-model="newBlockName" />
@@ -1224,13 +1219,9 @@ onBeforeUnmount(() => {
             {{ t('routines.newBlockCreate') }}
           </AuButton>
         </div>
-      </BkSheet>
+      </AuDialog>
 
-      <BkSheet
-        :open="discardConfirmOpen"
-        :title="t('workout.discardTitle')"
-        @close="discardConfirmOpen = false"
-      >
+      <AuDialog presentation="sheet" :open="discardConfirmOpen" :title="t('workout.discardTitle')" @update:open="$event || (discardConfirmOpen = false)">
         <div class="space-y-4 p-4" data-testid="discard-confirm-sheet">
           <p>{{ t('workout.discardHint') }}</p>
           <!-- v0.35.2 (zurdi): mismo patrón que cancelar/confirmar del cajón de
@@ -1252,7 +1243,7 @@ onBeforeUnmount(() => {
             </AuButton>
           </div>
         </div>
-      </BkSheet>
+      </AuDialog>
     </div>
 
     <!-- item 4: sin bk-stagger propio, esta rama entraba desnuda (nunca tuvo

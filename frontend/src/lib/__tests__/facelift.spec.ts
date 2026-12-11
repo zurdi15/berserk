@@ -2,7 +2,6 @@ import { mount, RouterLinkStub } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import BkCheck from '../BkCheck.vue'
-import BkChip from '../BkChip.vue'
 import BkHero from '../BkHero.vue'
 import BkListRow from '../BkListRow.vue'
 import BkMedia from '../BkMedia.vue'
@@ -12,39 +11,6 @@ import BkMedia from '../BkMedia.vue'
 // fallback rúnico, BkCheck el check grande de serie, BkSegmentedProgress la
 // barra por bloques del player, BkListRow la fila de hub/listas y BkHero el
 // hero con scrim.
-
-describe('BkChip', () => {
-  it('renders a span by default and a button when interactive', () => {
-    expect(mount(BkChip, { slots: { default: 'PG' } }).element.tagName).toBe('SPAN')
-    const btn = mount(BkChip, { props: { interactive: true }, slots: { default: 'PG' } })
-    expect(btn.element.tagName).toBe('BUTTON')
-    expect(btn.attributes('type')).toBe('button')
-    expect(btn.classes()).toContain('bk-press')
-  })
-
-  it('active neutral paints the historical aurora trio (border/text/bg)', () => {
-    const wrapper = mount(BkChip, { props: { active: true } })
-    for (const cls of ['border-aurora', 'text-aurora', 'bg-aurora/10']) {
-      expect(wrapper.classes()).toContain(cls)
-    }
-  })
-
-  it('md keeps the literal chip shape other specs assert on (rounded-full border px-2.5 py-1 transition-colors)', () => {
-    const wrapper = mount(BkChip)
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['rounded-full', 'border', 'px-2.5', 'py-1', 'transition-colors']),
-    )
-  })
-
-  it('falls attrs through to the root (testid + aria)', () => {
-    const wrapper = mount(BkChip, {
-      props: { interactive: true },
-      attrs: { 'data-testid': 'mi-chip', 'aria-pressed': 'true' },
-    })
-    expect(wrapper.attributes('data-testid')).toBe('mi-chip')
-    expect(wrapper.attributes('aria-pressed')).toBe('true')
-  })
-})
 
 describe('BkMedia', () => {
   it('renders the exercise image when has_image, via exerciseImageUrl', () => {

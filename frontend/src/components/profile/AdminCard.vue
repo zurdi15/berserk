@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuColorSwatches, AuDialog, AuField, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -21,12 +21,10 @@ import { parseUtc } from '@/utils/datetime'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import { ApiError } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import BkCard from '@/lib/BkCard.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkUser from '@/lib/BkUser.vue'
-import ColorSwatchPicker from '@/lib/ColorSwatchPicker.vue'
+import { USER_COLOR_OPTIONS } from '@/tokens/userColors'
 
 const { t } = useI18n()
 const auth = useAuthStore()
@@ -330,7 +328,7 @@ function redeemUrl(token: string): string {
 <template>
   <div class="space-y-4">
     <!-- Users section -->
-    <BkCard :title="$t('admin.users')">
+    <AuCard :title="$t('admin.users')">
       <div class="space-y-4">
         <!-- Users table: botones icon-only en móvil (aria-label), texto de
              vuelta desde sm — objetivo: sin scroll lateral en 390px. El
@@ -441,10 +439,10 @@ function redeemUrl(token: string): string {
           </AuButton>
         </div>
       </div>
-    </BkCard>
+    </AuCard>
 
     <!-- Invites section -->
-    <BkCard :title="$t('admin.invites')">
+    <AuCard :title="$t('admin.invites')">
       <div class="space-y-4">
         <!-- item 2/3 (v0.4.3, zurdi): mismo esqueleto shimmer que la tabla de
              usuarios (gateada en el mismo `ready`, ver arriba) -->
@@ -535,10 +533,10 @@ function redeemUrl(token: string): string {
           </div>
         </div>
       </div>
-    </BkCard>
+    </AuCard>
 
     <!-- Backup section -->
-    <BkCard :title="$t('admin.backup.title')">
+    <AuCard :title="$t('admin.backup.title')">
       <div class="flex flex-wrap gap-2">
         <!-- anchor real (no fetch+blob): mismas clases que BkButton variant
              primary/md para que se vea igual, pero navega de verdad — un
@@ -567,14 +565,10 @@ function redeemUrl(token: string): string {
           @change="onRestoreFileSelected"
         />
       </div>
-    </BkCard>
+    </AuCard>
 
     <!-- Create user sheet -->
-    <BkSheet
-      :open="createUserOpen"
-      :title="$t('admin.createUser')"
-      @close="createUserOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="createUserOpen" :title="$t('admin.createUser')" @update:open="$event || (createUserOpen = false)">
       <div class="space-y-4 p-4">
         <AuField :label="$t('admin.username')" :error="createError" label-inside data-testid="create-username-field">
           <AuInput v-model="createUsername" />
@@ -608,20 +602,22 @@ function redeemUrl(token: string): string {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- Edit user sheet (item, v0.4.0 → v0.24.0): username/color/is_admin
          + contraseña opcional (zurdi pidió unificar el reset aquí) -->
-    <BkSheet
-      :open="editUserOpen"
-      :title="$t('admin.editUser')"
-      @close="editUserOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="editUserOpen" :title="$t('admin.editUser')" @update:open="$event || (editUserOpen = false)">
       <div class="space-y-4 p-4">
         <AuField :label="$t('admin.username')" :error="editError" label-inside data-testid="edit-username-field">
           <AuInput v-model="editUsername" />
         </AuField>
-        <ColorSwatchPicker v-model="editColor" :label="$t('profile.color')" />
+        <AuColorSwatches
+          :model-value="editColor ?? ''"
+          :label="$t('profile.color')"
+          :swatches="USER_COLOR_OPTIONS"
+          :custom="false"
+          @update:model-value="editColor = $event || null"
+        />
         <!-- v0.24.0 (zurdi): la contraseña se cambia AQUÍ, no en un sheet
              aparte — vacía = no tocarla. Solo filas ajenas: la propia se
              cambia desde Ajustes, como siempre -->
@@ -661,15 +657,10 @@ function redeemUrl(token: string): string {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- Delete user confirmation sheet -->
-    <BkSheet
-      :open="deleteUserConfirmOpen"
-      :title="$t('admin.confirmDeleteUser')"
-      @close="deleteUserConfirmOpen = false"
-      data-testid="delete-user-confirm-sheet"
-    >
+    <AuDialog presentation="sheet" :open="deleteUserConfirmOpen" :title="$t('admin.confirmDeleteUser')" data-testid="delete-user-confirm-sheet" @update:open="$event || (deleteUserConfirmOpen = false)">
       <div class="space-y-4 p-4">
         <p>{{ $t('admin.confirmDeleteUserMessage') }}</p>
         <div class="flex gap-2">
@@ -687,15 +678,10 @@ function redeemUrl(token: string): string {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- Delete invite confirmation sheet -->
-    <BkSheet
-      :open="deleteInviteConfirmOpen"
-      :title="$t('admin.confirmDeleteInvite')"
-      @close="deleteInviteConfirmOpen = false"
-      data-testid="delete-invite-confirm-sheet"
-    >
+    <AuDialog presentation="sheet" :open="deleteInviteConfirmOpen" :title="$t('admin.confirmDeleteInvite')" data-testid="delete-invite-confirm-sheet" @update:open="$event || (deleteInviteConfirmOpen = false)">
       <div class="space-y-4 p-4">
         <p>{{ $t('admin.confirmDeleteInviteMessage') }}</p>
         <div class="flex gap-2">
@@ -713,15 +699,10 @@ function redeemUrl(token: string): string {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- Restore backup confirmation sheet -->
-    <BkSheet
-      :open="restoreConfirmOpen"
-      :title="$t('admin.backup.confirmTitle')"
-      @close="cancelRestore"
-      data-testid="restore-backup-confirm-sheet"
-    >
+    <AuDialog presentation="sheet" :open="restoreConfirmOpen" :title="$t('admin.backup.confirmTitle')" data-testid="restore-backup-confirm-sheet" @update:open="$event || (cancelRestore())">
       <div class="space-y-4 p-4">
         <p>{{ $t('admin.backup.confirmHint') }}</p>
         <div class="flex gap-2">
@@ -740,6 +721,6 @@ function redeemUrl(token: string): string {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

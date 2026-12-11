@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuColorSwatches, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,8 +7,7 @@ import { updateSettings } from '@/api/auth'
 import { ApiError } from '@/api/client'
 import { toastApiError } from '@/utils/apiErrors'
 import { isUsernameValid, usernameErrorKey } from '@/utils/usernameValidation'
-import BkCard from '@/lib/BkCard.vue'
-import ColorSwatchPicker from '@/lib/ColorSwatchPicker.vue'
+import { USER_COLOR_OPTIONS } from '@/tokens/userColors'
 import AvatarPicker from './AvatarPicker.vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -75,7 +74,7 @@ async function pickColor(value: string | null) {
 <template>
   <!-- sin título: la sección ya se titula "Cuenta" (misma razón que
        SettingsCard); la tarjeta de contraseña sí lo lleva, para separarlas -->
-  <BkCard>
+  <AuCard>
     <div class="space-y-5">
       <!-- la foto también se cambia tocando el avatar del hub; aquí además
            se puede quitar (removable) -->
@@ -101,11 +100,13 @@ async function pickColor(value: string | null) {
         </AuButton>
       </div>
 
-      <ColorSwatchPicker
-        :model-value="color"
+      <AuColorSwatches
+        :model-value="color ?? ''"
         :label="$t('profile.color')"
-        @update:model-value="pickColor"
+        :swatches="USER_COLOR_OPTIONS"
+        :custom="false"
+        @update:model-value="pickColor($event || null)"
       />
     </div>
-  </BkCard>
+  </AuCard>
 </template>

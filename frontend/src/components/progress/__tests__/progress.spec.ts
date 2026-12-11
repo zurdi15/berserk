@@ -860,7 +860,7 @@ describe('BodySection', () => {
     await actionBtn.trigger('click')
     await flushPromises()
 
-    const sheetTitle = document.querySelector('[role="dialog"] h2') as HTMLElement
+    const sheetTitle = document.querySelector('dialog[open]:has(.bg-surface-raised) h2') as HTMLElement
     expect(sheetTitle).not.toBeNull()
     expect(sheetTitle.textContent).toBe('Nueva entrada')
   })

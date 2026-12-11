@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDateField, AuField, AuInput, toast } from 'audhumla'
+import { AuButton, AuDateField, AuDialog, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -18,7 +18,6 @@ import { updateSettings } from '@/api/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 
 const { t } = useI18n()
 const athlete = useAthleteStore()
@@ -560,7 +559,7 @@ watch(() => athlete.userId, load, { immediate: true })
     </div>
 
     <!-- comparador antes/después: las dos seleccionadas, la más antigua a la izquierda -->
-    <BkSheet :open="compareOpen" :title="t('body.photos.compareTitle')" @close="compareOpen = false">
+    <AuDialog presentation="sheet" :open="compareOpen" :title="t('body.photos.compareTitle')" @update:open="$event || (compareOpen = false)">
       <div class="grid grid-cols-2 gap-2" data-testid="body-photo-comparison">
         <div v-for="photo in comparePair" :key="photo.id" class="space-y-1">
           <!-- v0.26.0: marco 9:16 uniforme — ambos lados del comparador
@@ -571,9 +570,9 @@ watch(() => athlete.userId, load, { immediate: true })
           <p class="bk-metric text-xs text-ink-faint text-center">{{ photo.date }}</p>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
-    <BkSheet :open="sheetOpen" :title="editingEntry ? t('body.editEntry') : t('body.newEntry')" @close="closeSheet">
+    <AuDialog presentation="sheet" :open="sheetOpen" :title="editingEntry ? t('body.editEntry') : t('body.newEntry')" @update:open="$event || (closeSheet())">
       <div class="space-y-3">
         <AuField :label="t('body.date')">
         <AuDateField v-model="date" />
@@ -601,6 +600,6 @@ watch(() => athlete.userId, load, { immediate: true })
           {{ t('common.save') }}
         </AuButton>
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

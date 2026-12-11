@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuCard, AuDialog, AuField, AuSelect, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -9,11 +9,8 @@ import type { UserDirectoryEntry } from '@/api/domain'
 import type { UserOut } from '@/api/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { ApiError } from '@/api/client'
-import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
-import BkSelect from '@/lib/BkSelect.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { useAthleteStore } from '@/stores/athlete'
 
@@ -130,7 +127,7 @@ function handleViewUser(user: UserOut) {
 </script>
 
 <template>
-  <BkCard :title="$t('profile.sharing')">
+  <AuCard :title="$t('profile.sharing')">
     <div class="space-y-6">
       <!-- Given sharing -->
       <div>
@@ -187,13 +184,9 @@ function handleViewUser(user: UserOut) {
         </p>
         <div v-else class="space-y-2">
           <div class="flex gap-2">
-            <BkSelect
-              v-model="selectedUsername"
-              :label="$t('profile.username')"
-              :options="grantOptions"
-              data-testid="grant-user-select"
-              class="flex-1"
-            />
+            <AuField :label="$t('profile.username')" data-testid="grant-user-select" class="flex-1">
+              <AuSelect v-model="selectedUsername" :items="grantOptions" :searchable="(grantOptions).length > 15" />
+            </AuField>
             <div class="flex items-end">
               <AuButton variant="primary" size="lg"
                 :loading="isLoading"
@@ -210,11 +203,7 @@ function handleViewUser(user: UserOut) {
     </div>
 
     <!-- Revoke confirmation sheet -->
-    <BkSheet
-      :open="revokeConfirmOpen"
-      :title="$t('profile.confirmRevoke')"
-      @close="revokeConfirmOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="revokeConfirmOpen" :title="$t('profile.confirmRevoke')" @update:open="$event || (revokeConfirmOpen = false)">
       <div class="space-y-4 p-4">
         <p>{{ $t('profile.confirmRevokeMessage') }}</p>
         <div class="flex gap-2">
@@ -230,6 +219,6 @@ function handleViewUser(user: UserOut) {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
-  </BkCard>
+    </AuDialog>
+  </AuCard>
 </template>

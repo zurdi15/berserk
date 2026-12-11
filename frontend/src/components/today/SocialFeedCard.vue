@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuCard } from 'audhumla'
 // v0.12.0 (backlog social): feed de actividad de los usuarios que comparten
 // su registro conmigo + comparativa amistosa de la semana. Si nadie comparte
 // conmigo, la card entera desaparece (visible) — cero ruido para cuentas sin
@@ -12,7 +13,6 @@ import { getSocialFeed } from '@/api/domain'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
 import { formatDateShort, todayIso } from '@/utils/dates'
 import { formatWeight, kgToDisplay } from '@/utils/units'
-import BkCard from '@/lib/BkCard.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 
@@ -67,7 +67,7 @@ function volumeLabel(volumeKg: number): string {
 </script>
 
 <template>
-  <BkCard v-if="ready && visible" :title="t('today.feed.title')" data-testid="social-feed">
+  <AuCard v-if="ready && visible" :title="t('today.feed.title')" data-testid="social-feed">
     <div class="space-y-3">
       <div
         v-for="(event, i) in feed!.events"
@@ -119,5 +119,5 @@ function volumeLabel(volumeKg: number): string {
         </table>
       </div>
     </div>
-  </BkCard>
+  </AuCard>
 </template>

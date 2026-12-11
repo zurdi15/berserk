@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuTooltip } from 'audhumla'
+import { AuCard, AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RuneName } from '@/lib/runes'
 import type { WorkoutOut, ExerciseOut, MuscleGroupOut } from '@/api/domain'
 
 import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
-import BkCard from '@/lib/BkCard.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { getMondayOfWeek, todayIso } from '@/utils/dates'
 
@@ -119,7 +118,7 @@ const weekDots = computed(() => {
 </script>
 
 <template>
-  <BkCard :title="$t('today.weekSummary')">
+  <AuCard :title="$t('today.weekSummary')">
     <div class="space-y-4">
       <!-- facelift: fila de 7 puntos de la semana (estilo referencia) -->
       <div class="flex justify-between gap-1" :aria-label="t('today.weekDots')" data-testid="week-dots">
@@ -163,5 +162,5 @@ const weekDots = computed(() => {
         </div>
       </div>
     </div>
-  </BkCard>
+  </AuCard>
 </template>

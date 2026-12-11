@@ -236,11 +236,11 @@ describe('WorkoutExerciseCard', () => {
   describe('item 1: drawer logging', () => {
     it('"+ Serie" opens a real dialog with SetForm inside, teleported to body', async () => {
       mountCard()
-      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
 
       await openDrawer(20)
 
-      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
       expect(drawerForm()).not.toBeNull()
     })
 
@@ -256,7 +256,7 @@ describe('WorkoutExerciseCard', () => {
         20,
         expect.objectContaining({ is_warmup: false, reps: expect.any(Number), weight_kg: expect.any(Number) }),
       )
-      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
     })
 
     it('"Registrar y otra" logs through actions.logSet and KEEPS the drawer open with values kept', async () => {
@@ -268,7 +268,7 @@ describe('WorkoutExerciseCard', () => {
       await flushPromises()
 
       expect(actions.logSet).toHaveBeenCalledTimes(1)
-      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
       // el form sigue montado (misma instancia): un segundo envío reutiliza los valores
       await drawerForm().trigger('submit')
       await flushPromises()
@@ -291,7 +291,7 @@ describe('WorkoutExerciseCard', () => {
       await flushPromises()
 
       expect(actions.updateSet).toHaveBeenCalledWith(20, 1, { is_warmup: false, reps: 5, weight_kg: 100, load_mode: 'weight' })
-      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
     })
 
     // fix I2 (revisión): la prueba de arriba envía el payload SIN tocar nada,
@@ -340,10 +340,10 @@ describe('WorkoutExerciseCard', () => {
       mountCard({ actions })
       await openDrawer(20)
 
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       await flushPromises()
 
-      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
       expect(actions.logSet).not.toHaveBeenCalled()
       expect(actions.updateSet).not.toHaveBeenCalled()
     })
@@ -358,7 +358,7 @@ describe('WorkoutExerciseCard', () => {
       await flushPromises()
 
       expect(toast.toasts.length).toBeGreaterThan(0)
-      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
 
       actions.logSet = vi.fn(async () => ({ set: pushExercise.sets[0], new_records: [] }))
       await drawerForm().trigger('submit')

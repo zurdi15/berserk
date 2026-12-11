@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuCard } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +10,6 @@ import { todayIso, getMondayOfWeek } from '@/utils/dates'
 import { useAthleteStore } from '@/stores/athlete'
 import { useAuthStore } from '@/stores/auth'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
-import BkCard from '@/lib/BkCard.vue'
 import StreakCard from '@/components/today/StreakCard.vue'
 import TodayHero from '@/components/today/TodayHero.vue'
 import WeekSummaryCard from '@/components/today/WeekSummaryCard.vue'
@@ -186,12 +186,12 @@ watch(
          semana" (mismo bloque de ritmo reciente). Título vía BkCard con la
          key progress.distribution ya existente — se reusa, no se duplica -->
     <div :style="{ '--bk-stagger-i': 4 }">
-      <BkCard :title="t('progress.distribution')">
+      <AuCard :title="t('progress.distribution')">
         <!-- v0.24.0: mapa muscular — la lectura de un vistazo encima de
              las barras (que siguen siendo el listado completo) -->
         <BkBodyMap :items="distribution" :groups="muscleGroups" />
         <DistributionBars :items="distribution" :groups="muscleGroups" class="mt-3" />
-      </BkCard>
+      </AuCard>
     </div>
     <div :style="{ '--bk-stagger-i': 5 }">
       <RecentPrs :records="records" :exercises="exercises" />

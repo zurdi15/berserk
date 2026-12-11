@@ -312,7 +312,7 @@ describe('ProfileView', () => {
 
       // BkSelect v2 (round 7): ya no es un <select> nativo, sino un botón
       // role=combobox que abre un listbox propio — mismo test-id en la raíz
-      const localeTrigger = wrapper.find('[data-testid="locale-select"] [role="combobox"]')
+      const localeTrigger = wrapper.find('[data-testid="locale-select"] button[aria-haspopup="dialog"]')
       expect(localeTrigger.exists()).toBe(true)
       await localeTrigger.trigger('click')
       const options = document.querySelectorAll('[role="option"]')

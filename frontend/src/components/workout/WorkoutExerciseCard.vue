@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuStepper } from 'audhumla'
+import { AuButton, AuCard, AuDialog, AuStepper } from 'audhumla'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -41,11 +41,9 @@ import {
   type PersistedCardioCountdown,
 } from '@/utils/uiPrefs'
 import { displayToKg, formatLoad, kgToDisplay } from '@/utils/units'
-import BkCard from '@/lib/BkCard.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import type { RuneName } from '@/lib/runes'
 import { cancelWebPushTimer, scheduleWebPushTimer } from '@/utils/webPush'
 
@@ -990,7 +988,7 @@ async function moveDown() {
   <!-- v0.38.0: id estable por WorkoutExercise — WorkoutView hace scroll al
        ejercicio actual buscándolo por aquí. v0.38.1: hecho = borde aurora
        (la utilidad gana a la capa de .bk-slab, ver base.css) -->
-  <BkCard
+  <AuCard
     :id="`workout-exercise-${workoutExercise.id}`"
     :class="[completed && 'bk-done', justCompleted && 'bk-done-pulse']"
     :data-completed="completed ? 'true' : undefined"
@@ -1307,7 +1305,7 @@ async function moveDown() {
     <!-- facelift: sheet kebab del ejercicio — la gestión que antes se apilaba
          en el cuerpo de la card (reordenar, descanso con presets+stepper,
          bloque, quitar), con los mismos testids/aria de siempre -->
-    <BkSheet :open="menuOpen" :title="t('workout.exerciseMenu')" @close="menuOpen = false">
+    <AuDialog presentation="sheet" :open="menuOpen" :title="t('workout.exerciseMenu')" @update:open="$event || (menuOpen = false)">
       <div class="space-y-4" :data-testid="`exercise-menu-sheet-${workoutExercise.id}`">
         <!-- reordenar: mismos move-up/move-down, ahora como filas del sheet -->
         <div v-if="!isFirst || !isLast" class="flex gap-2">
@@ -1450,11 +1448,11 @@ async function moveDown() {
           </div>
         </Transition>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- v0.12.0: edición de la nota del ejercicio (sheets al FINAL del
          template, la regla de siempre) -->
-    <BkSheet :open="noteSheetOpen" :title="t('workout.noteTitle')" @close="noteSheetOpen = false">
+    <AuDialog presentation="sheet" :open="noteSheetOpen" :title="t('workout.noteTitle')" @update:open="$event || (noteSheetOpen = false)">
       <div class="space-y-3">
         <textarea
           v-model="noteDraft"
@@ -1468,9 +1466,9 @@ async function moveDown() {
           {{ t('common.save') }}
         </AuButton>
       </div>
-    </BkSheet>
+    </AuDialog>
 
-    <BkSheet :open="drawerOpen" :title="name" @close="closeDrawer">
+    <AuDialog presentation="sheet" :open="drawerOpen" :title="name" @update:open="$event || (closeDrawer())">
       <div v-if="exercise" class="space-y-3">
         <SetForm
           :measurement="exercise.measurement"
@@ -1521,6 +1519,6 @@ async function moveDown() {
           </Transition>
         </div>
       </div>
-    </BkSheet>
-  </BkCard>
+    </AuDialog>
+  </AuCard>
 </template>

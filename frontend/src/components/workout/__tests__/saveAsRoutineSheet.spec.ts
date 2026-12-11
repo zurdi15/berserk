@@ -60,8 +60,9 @@ describe('SaveAsRoutineSheet (item 5)', () => {
     })
   }
 
-  it('defaults the name field to "Entreno {date}" when opened', () => {
+  it('defaults the name field to "Entreno {date}" when opened', async () => {
     wrapper = build()
+    await flushPromises()
     const input = byTestId('save-as-routine-sheet').querySelector('input') as HTMLInputElement
     expect(input.value).toBe('Entreno 2026-08-06')
   })
@@ -72,6 +73,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
     const toast = shownToasts()
 
     wrapper = build()
+    await flushPromises()
     const input = byTestId('save-as-routine-sheet').querySelector('input') as HTMLInputElement
     input.value = 'Mi rutina'
     input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -94,6 +96,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
     const toast = shownToasts()
 
     wrapper = build()
+    await flushPromises()
     await byTestId('save-as-routine-confirm').click()
     await flushPromises()
 
@@ -105,6 +108,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
     vi.mocked(domain.createRoutine).mockRejectedValueOnce(new Error('boom'))
 
     wrapper = build()
+    await flushPromises()
     await byTestId('save-as-routine-confirm').click()
     await flushPromises()
 
@@ -119,6 +123,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
       const toast = shownToasts()
 
       wrapper = build()
+    await flushPromises()
       await byTestId('save-as-routine-confirm').click()
       await flushPromises()
 
@@ -134,6 +139,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
       const toast = shownToasts()
 
       wrapper = build()
+    await flushPromises()
       await byTestId('save-as-routine-confirm').click()
       await flushPromises()
 

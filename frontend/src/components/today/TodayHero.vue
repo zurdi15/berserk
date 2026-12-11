@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuCard } from 'audhumla'
 // facelift — el HERO de Hoy: absorbe RotationNextCard + TodaySessionCard en
 // una sola pieza estilo referencia (foto/runa de fondo, "Hoy toca", nombre
 // grande, CTA dominante). Estados, en orden:
@@ -17,7 +17,6 @@ import type { ExerciseOut, RotationOut } from '@/api/domain'
 import { getRotation, putRotationNext, routineImageUrl } from '@/api/domain'
 import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
 import BkAnimatedText from '@/lib/BkAnimatedText.vue'
-import BkCard from '@/lib/BkCard.vue'
 import BkHero from '@/lib/BkHero.vue'
 import { isValidRuneName } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
@@ -219,14 +218,14 @@ function startFree() {
     </BkHero>
 
     <!-- (c) sin plan: entreno libre a secas (v0.25.0: "programar" murió) -->
-    <BkCard v-else key="empty" :title="t('today.todaySession')">
+    <AuCard v-else key="empty" :title="t('today.todaySession')">
       <div class="space-y-3">
         <p class="text-ink-muted">{{ t('today.noSession') }}</p>
         <AuButton variant="primary" size="lg" block @click="startFree">
           {{ workoutActive ? t('rotation.continue') : t('today.heroFree') }}
         </AuButton>
       </div>
-    </BkCard>
+    </AuCard>
     </Transition>
   </template>
 </template>

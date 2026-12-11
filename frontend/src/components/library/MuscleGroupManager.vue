@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuDialog, AuField, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,10 +9,8 @@ import { toastApiError } from '@/utils/apiErrors'
 import { groupRune } from '@/lib/runeResolve'
 import { useAuthStore } from '@/stores/auth'
 import BkCheck from '@/lib/BkCheck.vue'
-import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import type { RuneName } from '@/lib/runes'
 import GroupRunePicker from './GroupRunePicker.vue'
@@ -191,7 +189,7 @@ async function confirmDelete() {
 <template>
   <div class="space-y-4">
     <component
-      :is="frameless ? 'div' : BkCard"
+      :is="frameless ? 'div' : AuCard"
       v-bind="frameless ? {} : { title: $t('library.muscleGroups') }"
     >
       <div class="space-y-4">
@@ -283,11 +281,7 @@ async function confirmDelete() {
       </div>
     </component>
 
-    <BkSheet
-      :open="createGroupOpen"
-      :title="$t('library.newGroup')"
-      @close="createGroupOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="createGroupOpen" :title="$t('library.newGroup')" @update:open="$event || (createGroupOpen = false)">
       <div class="space-y-4 p-4">
         <AuField :label="$t('library.slug')" label-inside data-testid="group-slug-field">
           <AuInput v-model="slug" />
@@ -331,15 +325,11 @@ async function confirmDelete() {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- item 14: edición — slug de solo lectura (identidad estable), runa
          en su propia columna vía el MISMO picker que la creación -->
-    <BkSheet
-      :open="editGroupOpen"
-      :title="$t('common.edit')"
-      @close="editGroupOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="editGroupOpen" :title="$t('common.edit')" @update:open="$event || (editGroupOpen = false)">
       <div class="space-y-4 p-4">
         <div class="space-y-1">
           <span class="block text-sm text-ink-muted">{{ $t('library.slug') }}</span>
@@ -371,13 +361,9 @@ async function confirmDelete() {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
-    <BkSheet
-      :open="deleteConfirmOpen"
-      :title="$t('library.confirmDeleteGroup')"
-      @close="deleteConfirmOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="deleteConfirmOpen" :title="$t('library.confirmDeleteGroup')" @update:open="$event || (deleteConfirmOpen = false)">
       <div class="space-y-4 p-4" data-testid="delete-group-confirm-sheet">
         <p>{{ $t('library.confirmDeleteGroupMessage') }}</p>
         <div class="flex gap-2">
@@ -395,6 +381,6 @@ async function confirmDelete() {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

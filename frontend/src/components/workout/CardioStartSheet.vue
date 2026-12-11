@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuButton, AuStepper } from 'audhumla'
+import { AuButton, AuDialog, AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import BkSheet from '@/lib/BkSheet.vue'
 import {
   CARDIO_DURATION_MAX_SECONDS,
   CARDIO_DURATION_MIN_SECONDS,
@@ -40,7 +39,7 @@ const label = computed(() => formatDuration(seconds.value))
 </script>
 
 <template>
-  <BkSheet :open="open" :title="t('workout.cardio.howLong')" @close="emit('close')">
+  <AuDialog presentation="sheet" :open="open" :title="t('workout.cardio.howLong')" @update:open="$event || (emit('close'))">
     <div class="flex flex-col items-center gap-4 p-4" data-testid="cardio-duration-picker">
       <div class="w-full max-w-64">
         <AuStepper
@@ -73,5 +72,5 @@ const label = computed(() => formatDuration(seconds.value))
         {{ t('workout.cardioStart', { duration: label }) }}
       </AuButton>
     </div>
-  </BkSheet>
+  </AuDialog>
 </template>

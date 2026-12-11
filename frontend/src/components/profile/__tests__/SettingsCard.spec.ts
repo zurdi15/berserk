@@ -62,7 +62,7 @@ describe('SettingsCard', () => {
 
     // BkSelect v2 (round 7): ya no es un <select> nativo — abrir el listbox
     // y hacer click real sobre la opción "lb"
-    const unitsTrigger = wrapper!.get('[data-testid="units-select"] [role="combobox"]')
+    const unitsTrigger = wrapper!.get('[data-testid="units-select"] button[aria-haspopup="dialog"]')
     await unitsTrigger.trigger('click')
 
     const lbOption = Array.from(document.querySelectorAll('[role="option"]'))
@@ -82,7 +82,7 @@ describe('SettingsCard', () => {
     vi.mocked(updateSettings).mockClear()
     build()
 
-    const localeTrigger = wrapper!.get('[data-testid="locale-select"] [role="combobox"]')
+    const localeTrigger = wrapper!.get('[data-testid="locale-select"] button[aria-haspopup="dialog"]')
     await localeTrigger.trigger('click')
 
     const englishOption = Array.from(document.querySelectorAll('[role="option"]'))
@@ -97,7 +97,7 @@ describe('SettingsCard', () => {
   it('the timezone select renders the filter input automatically (its catalog has well over 15 entries)', async () => {
     build()
 
-    const tzTrigger = wrapper!.get('[data-testid="timezone-select"] [role="combobox"]')
+    const tzTrigger = wrapper!.get('[data-testid="timezone-select"] button[aria-haspopup="dialog"]')
     await tzTrigger.trigger('click')
 
     expect(document.querySelector('input[type="text"]')).not.toBeNull()
@@ -111,7 +111,7 @@ describe('SettingsCard', () => {
     vi.mocked(updateSettings).mockClear()
     build()
 
-    const tzTrigger = wrapper!.get('[data-testid="timezone-select"] [role="combobox"]')
+    const tzTrigger = wrapper!.get('[data-testid="timezone-select"] button[aria-haspopup="dialog"]')
     await tzTrigger.trigger('click')
 
     const filterInput = document.querySelector('input[type="text"]') as HTMLInputElement
@@ -133,14 +133,13 @@ describe('SettingsCard', () => {
   it('no longer owns the user-color picker (moved to AccountCard)', () => {
     build()
 
-    expect(wrapper!.find('[data-testid="color-swatch-default"]').exists()).toBe(false)
-    expect(wrapper!.findAll('[data-testid="color-swatch"]')).toHaveLength(0)
+    expect(wrapper!.findAll('[role="radio"]')).toHaveLength(0)
   })
 
   describe('v0.4.0: theme picker (Oscuro / Claro / Sistema)', () => {
     it('defaults to "Sistema" (the select shows the system option) when nothing was persisted yet', () => {
       build()
-      const themeSelect = wrapper!.get('[data-testid="theme-select"] [role="combobox"]')
+      const themeSelect = wrapper!.get('[data-testid="theme-select"] button[aria-haspopup="dialog"]')
       expect(themeSelect.text()).toContain('Sistema')
     })
 
@@ -151,7 +150,7 @@ describe('SettingsCard', () => {
       vi.mocked(setTheme).mockClear()
       build()
 
-      const themeTrigger = wrapper!.get('[data-testid="theme-select"] [role="combobox"]')
+      const themeTrigger = wrapper!.get('[data-testid="theme-select"] button[aria-haspopup="dialog"]')
       await themeTrigger.trigger('click')
 
       const lightOption = Array.from(document.querySelectorAll('[role="option"]'))
@@ -169,7 +168,7 @@ describe('SettingsCard', () => {
       vi.mocked(setTheme).mockClear()
       build()
 
-      const themeTrigger = wrapper!.get('[data-testid="theme-select"] [role="combobox"]')
+      const themeTrigger = wrapper!.get('[data-testid="theme-select"] button[aria-haspopup="dialog"]')
       await themeTrigger.trigger('click')
 
       const darkOption = Array.from(document.querySelectorAll('[role="option"]'))

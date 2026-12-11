@@ -765,7 +765,7 @@ describe('WorkoutView', () => {
       await byTestId('discard-workout').trigger('click')
       await flushPromises()
 
-      expect(document.body.querySelector('[data-testid="discard-confirm-sheet"]')?.closest('[role="dialog"]')?.textContent).toContain('¿Descartar el entreno?')
+      expect(document.body.querySelector('[data-testid="discard-confirm-sheet"]')?.closest('dialog[open]:has(.bg-surface-raised)')?.textContent).toContain('¿Descartar el entreno?')
 
       await byTestId('discard-confirm-btn').trigger('click')
       await flushPromises()
@@ -881,7 +881,7 @@ describe('WorkoutView', () => {
       wrapper = mountLive()
       await flushPromises()
 
-      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
     })
 
     it('opens the drawer via "+ Serie", logs the set on submit, closes the drawer and fires the neon pulse', async () => {
@@ -895,7 +895,7 @@ describe('WorkoutView', () => {
 
       await wrapper.find('[data-testid="add-set-20"]').trigger('click')
       await flushPromises()
-      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
 
       const form = new DOMWrapper(document.body.querySelector('form') as Element)
       await form.trigger('submit')
@@ -906,7 +906,7 @@ describe('WorkoutView', () => {
         20,
         expect.objectContaining({ is_warmup: false, reps: expect.any(Number), weight_kg: expect.any(Number) }),
       )
-      expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
       expect(document.body.querySelector('[data-testid="neon-pulse"]')).not.toBeNull()
     })
 
@@ -983,7 +983,7 @@ describe('WorkoutView', () => {
       await flushPromises()
 
       expect(domain.logSet).toHaveBeenCalledTimes(1)
-      expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+      expect(document.body.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
     })
   })
 

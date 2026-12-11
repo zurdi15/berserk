@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuStepper } from 'audhumla'
+import { AuButton, AuField, AuSelect, AuStepper } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { LoadMode, Measurement, SetIn, SetOut } from '@/api/domain'
 import { displayToKg, kgToDisplay } from '@/utils/units'
-import BkSelect from '@/lib/BkSelect.vue'
 import { CARDIO_DURATION_MAX_SECONDS, CARDIO_DURATION_STEP_SECONDS, formatDuration } from './duration'
 import { LEVEL_UI, WEIGHT_UI } from './loadSteps'
 import PlateCalculatorSheet from './PlateCalculatorSheet.vue'
@@ -318,7 +317,9 @@ function submit(keepOpen: boolean) {
     </button>
 
     <div class="w-full max-w-32">
-      <BkSelect v-model="rpe" :label="t('workout.rpe')" :options="rpeOptions" />
+      <AuField :label="t('workout.rpe')">
+        <AuSelect v-model="rpe" :items="rpeOptions" :searchable="(rpeOptions).length > 15" />
+      </AuField>
     </div>
 
     <PlateCalculatorSheet

@@ -63,15 +63,14 @@ describe('AccountCard', () => {
     it('renders the default swatch plus one per curated color', () => {
       build()
 
-      expect(wrapper!.find('[data-testid="color-swatch-default"]').exists()).toBe(true)
-      expect(wrapper!.findAll('[data-testid="color-swatch"]')).toHaveLength(USER_COLOR_SWATCHES.length)
+      expect(wrapper!.findAll('[role="radio"]')).toHaveLength(USER_COLOR_SWATCHES.length + 1)
     })
 
     it('picking a preset swatch calls updateSettings with that hex', async () => {
       const { updateSettings } = await import('@/api/auth')
       build()
 
-      await wrapper!.findAll('[data-testid="color-swatch"]')[0].trigger('click')
+      await wrapper!.findAll('[role="radio"]')[1].trigger('click')
       await flushPromises()
 
       expect(updateSettings).toHaveBeenCalledWith({ color: USER_COLOR_SWATCHES[0] })
@@ -81,7 +80,8 @@ describe('AccountCard', () => {
       const { updateSettings } = await import('@/api/auth')
       build()
 
-      await wrapper!.get('[data-testid="color-swatch-default"]').trigger('click')
+      await wrapper!.findAll('[role="radio"]')[1].trigger('click')
+      await wrapper!.findAll('[role="radio"]')[0].trigger('click')
       await flushPromises()
 
       expect(updateSettings).toHaveBeenCalledWith({ color: null })

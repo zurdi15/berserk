@@ -2,7 +2,6 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '../../i18n'
-import BkRing from '../BkRing.vue'
 import BkRune from '../BkRune.vue'
 import { FUTHARK_RUNE_NAMES, RUNES, RUNE_SEQUENCES } from '../runes'
 
@@ -94,12 +93,3 @@ describe('BkRune', () => {
   })
 })
 
-describe('BkRing', () => {
-  it('computes dashoffset from value', () => {
-    const wrapper = mount(BkRing, { props: { value: 0.25, size: 48, stroke: 4 } })
-    const circle = wrapper.findAll('circle')[1]
-    const radius = (48 - 4) / 2
-    const circumference = 2 * Math.PI * radius
-    expect(Number(circle.attributes('stroke-dashoffset'))).toBeCloseTo(circumference * 0.75, 1)
-  })
-})

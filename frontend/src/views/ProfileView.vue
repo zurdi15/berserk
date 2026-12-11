@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuDialog } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -11,7 +11,6 @@ import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useTabHash } from '@/composables/useTabHash'
 import { resetMainScroll } from '@/composables/useMainScroll'
 import BkListRow from '@/lib/BkListRow.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import type { RuneName } from '@/lib/runes'
 import AvatarPicker from '@/components/profile/AvatarPicker.vue'
 import SettingsCard from '@/components/profile/SettingsCard.vue'
@@ -261,11 +260,11 @@ async function handleLogout() {
           </AuButton>
         </div>
         <div :style="{ '--bk-stagger-i': 1 }"><ExerciseManager /></div>
-        <BkSheet :open="groupsSheetOpen" :title="$t('library.muscleGroups')" @close="groupsSheetOpen = false">
+        <AuDialog presentation="sheet" :open="groupsSheetOpen" :title="$t('library.muscleGroups')" @update:open="$event || (groupsSheetOpen = false)">
           <div v-if="groupsSheetOpen" class="p-4">
             <MuscleGroupManager frameless />
           </div>
-        </BkSheet>
+        </AuDialog>
       </div>
 
       <Transition name="bk-rise" appear>

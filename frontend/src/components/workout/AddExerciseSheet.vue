@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuDialog } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +12,6 @@ import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSearchList from '@/lib/BkSearchList.vue'
 import BkCheck from '@/lib/BkCheck.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
 import { groupRune, primaryMuscleGroup, primaryRune } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
@@ -168,7 +168,7 @@ watch(
 <template>
   <!-- facelift v2 (zurdi: doble scroll): el panel NO scrollea (scroll=false),
        solo la lista — el sheet reparte con flex y la lista toma el resto -->
-  <BkSheet :open="open" :title="t('workout.addExercise')" :scroll="false" @close="emit('close')">
+  <AuDialog presentation="sheet" :open="open" :title="t('workout.addExercise')" body-class="flex flex-col overflow-hidden" @update:open="$event || (emit('close'))">
     <!-- v0.8.0: check de superserie sobre la lista (solo si el store de esta
          superficie sabe añadir pares — el editor retroactivo no lo enseña) -->
     <div v-if="actions.addSupersetPair" class="px-1 pb-2 space-y-1">
@@ -252,5 +252,5 @@ watch(
         </div>
       </template>
     </BkSearchList>
-  </BkSheet>
+  </AuDialog>
 </template>

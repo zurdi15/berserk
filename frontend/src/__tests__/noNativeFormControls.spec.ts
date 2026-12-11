@@ -3,17 +3,14 @@
 // Round 7: en Android, <select>/<input type="date|time|..."> abren el picker
 // nativo del SO — fuera de la estética del sistema de diseño. Este test
 // recorre TODO src/ y falla si algún consumidor reintroduce uno de estos
-// controles en vez de usar BkSelect/BkDateField/BkTimeField.
+// controles en vez de usar AuSelect/AuDateField/AuTimeField.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const SRC_DIR = fileURLToPath(new URL('..', import.meta.url))
 
-// las propias primitivas están exentas: son el reemplazo sancionado, y sus
-// comentarios explicativos mencionan literalmente lo que sustituyen
-// ("Reemplaza <input type=\"time\">...") — no son un uso real del control
-const EXEMPT = ['/lib/BkSelect.vue', '/lib/BkDateField.vue', '/lib/BkTimeField.vue']
+const EXEMPT: string[] = []
 
 function isExempt(path: string): boolean {
   return EXEMPT.some((suffix) => path.endsWith(suffix))
@@ -48,12 +45,12 @@ const NATIVE_TYPE_RE = /type\s*=\s*["']*(date|time|datetime-local|month|week|col
 describe('no native OS form pickers left in src/ (round 7: form primitives)', () => {
   const files = walkVueFiles(SRC_DIR).filter((f) => !isExempt(f))
 
-  it('no literal <select> element anywhere outside BkSelect.vue itself', () => {
+  it('no literal <select> element anywhere anywhere in src/', () => {
     const offenders = files.filter((f) => SELECT_RE.test(readFileSync(f, 'utf-8')))
     expect(offenders).toEqual([])
   })
 
-  it('no native-picker input type (date/time/datetime-local/month/week/color), static or bound, outside the primitive files themselves', () => {
+  it('no native-picker input type (date/time/datetime-local/month/week/color), static or bound', () => {
     const offenders = files.filter((f) => NATIVE_TYPE_RE.test(readFileSync(f, 'utf-8')))
     expect(offenders).toEqual([])
   })

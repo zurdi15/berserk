@@ -201,7 +201,7 @@ describe('ExerciseManager', () => {
     await byTestId('exercise-name-en-field').find('input').setValue('Arnold press')
 
     // BkSelect v2 (round 7): listbox propio, no <select> nativo
-    await byTestId('exercise-measurement-select').find('[role="combobox"]').trigger('click')
+    await byTestId('exercise-measurement-select').find('button[aria-haspopup="dialog"]').trigger('click')
     const strengthOption = Array.from(document.querySelectorAll('[role="option"]'))
       .find((o) => o.textContent?.trim() === 'Fuerza') as HTMLElement
     expect(strengthOption).not.toBeUndefined()
@@ -620,7 +620,7 @@ describe('ExerciseManager', () => {
 
     it('the group filter narrows to exercises linked to that muscle group', async () => {
       const wrapper = await mountFiltered()
-      await wrapper.get('[data-testid="exercise-group-filter"]').find('[role="combobox"]').trigger('click')
+      await wrapper.get('[data-testid="exercise-group-filter"]').find('button[aria-haspopup="dialog"]').trigger('click')
       const legsOption = Array.from(document.querySelectorAll('[role="option"]'))
         .find((o) => o.textContent?.trim() === 'Piernas') as HTMLElement
       expect(legsOption).not.toBeUndefined()

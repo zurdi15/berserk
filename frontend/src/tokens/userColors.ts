@@ -17,3 +17,6 @@ export const USER_COLOR_SWATCHES = [
 ] as const
 
 export type UserColorSwatch = (typeof USER_COLOR_SWATCHES)[number]
+
+/** The palette as swatch options for the colour picker: the hex doubles as the accessible name. */
+export const USER_COLOR_OPTIONS = USER_COLOR_SWATCHES.map((value) => ({ value, label: value }))

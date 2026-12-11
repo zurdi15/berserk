@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuStepper } from 'audhumla'
+import { AuButton, AuField, AuSelect, AuStepper } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,7 +7,6 @@ import type { ExerciseOut, MuscleGroupOut } from '@/api/domain'
 import BkMedia from '@/lib/BkMedia.vue'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import BkRune from '@/lib/BkRune.vue'
-import BkSelect from '@/lib/BkSelect.vue'
 import { primaryRune } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
 import {
@@ -211,13 +210,9 @@ const restOptions = computed(() => {
           />
         </div>
 
-        <BkSelect
-          v-if="!isCardio"
-          :model-value="row.rest_seconds || '60'"
-          :label="t('routines.restSeconds')"
-          :options="restOptions"
-          @update:model-value="row.rest_seconds = $event"
-        />
+        <AuField v-if="!isCardio" :label="t('routines.restSeconds')">
+          <AuSelect :model-value="row.rest_seconds || '60'" @update:model-value="row.rest_seconds = $event ?? '60'" :items="restOptions" :searchable="(restOptions).length > 15" />
+        </AuField>
 
         <!-- v0.17.2 (zurdi): mover el ejercicio a un bloque existente o
              estrenar uno nuevo desde la propia fila — clave para rutinas
@@ -225,12 +220,9 @@ const restOptions = computed(() => {
         <!-- testid SIN el prefijo routine-row-: los specs de secciones
              cuentan filas por ese prefijo y este wrapper no es una fila -->
         <div :data-testid="`row-block-select-${index}`">
-          <BkSelect
-            :model-value="row.block_label ?? ''"
-            :label="t('routines.blockField')"
-            :options="blockOptions"
-            @update:model-value="onBlockPick"
-          />
+          <AuField :label="t('routines.blockField')">
+            <AuSelect :model-value="row.block_label ?? ''" @update:model-value="onBlockPick($event ?? '')" :items="blockOptions" :searchable="(blockOptions).length > 15" />
+          </AuField>
         </div>
       </div>
     </div>

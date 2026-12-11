@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { AuField, AuSelect } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { MuscleGroupOut } from '@/api/domain'
-import BkSelect from '@/lib/BkSelect.vue'
 
 // v0.11.0 (zurdi: "ese selector debería ser un componente"): el filtro de
 // grupo muscular que vivía duplicado en la biblioteca, el sheet de añadir
@@ -26,13 +26,7 @@ const options = computed(() => [
 
 <template>
   <!-- v0.21.4 (zurdi): pocos grupos — el panel se ve SIEMPRE entero -->
-  <BkSelect
-    :model-value="modelValue"
-    :label="t('library.muscleGroups')"
-    :options="options"
-    full-panel
-    :hide-label="hideLabel"
-    data-testid="group-filter-select"
-    @update:model-value="emit('update:modelValue', $event)"
-  />
+  <AuField :label="t('library.muscleGroups')" :hide-label="hideLabel" data-testid="group-filter-select">
+    <AuSelect :model-value="modelValue" @update:model-value="emit('update:modelValue', $event ?? '')" :items="options" :searchable="(options).length > 15" />
+  </AuField>
 </template>

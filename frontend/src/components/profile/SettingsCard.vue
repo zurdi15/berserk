@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuCard, AuField, AuSelect, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { updateSettings } from '@/api/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { applyLocale } from '@/i18n'
-import BkCard from '@/lib/BkCard.vue'
-import BkSelect from '@/lib/BkSelect.vue'
 import { useAuthStore } from '@/stores/auth'
 import { checkNativeShellUpdate, getWearStatus, isNativeShell, openNativeShellDownload, type WearStatus } from '@/utils/nativeShell'
 import { setTheme } from '@/utils/theme'
@@ -117,63 +115,55 @@ function pickTheme(mode: ThemeMode) {
 <template>
   <!-- v0.27.0: sin título propio — la sección ya se titula "Ajustes" en la
        fila de vuelta, y repetirlo dentro solo añadía ruido -->
-  <BkCard>
+  <AuCard>
     <div class="space-y-4">
-      <BkSelect
-        v-model="theme"
-        :label="$t('profile.theme')"
-        :options="[
+      <AuField :label="$t('profile.theme')" data-testid="theme-select">
+<AuSelect v-model="theme" @update:model-value="(val) => pickTheme(val as ThemeMode)" :items="[
           { value: 'system', label: $t('profile.themeSystem') },
           { value: 'dark', label: $t('profile.themeDark') },
           { value: 'light', label: $t('profile.themeLight') },
-        ]"
-        data-testid="theme-select"
-        @update:model-value="(val) => pickTheme(val as ThemeMode)"
-      />
+        ]" :searchable="([
+          { value: 'system', label: $t('profile.themeSystem') },
+          { value: 'dark', label: $t('profile.themeDark') },
+          { value: 'light', label: $t('profile.themeLight') },
+        ]).length > 15" />
+</AuField>
 
-      <BkSelect
-        v-model="locale"
-        :label="$t('profile.locale')"
-        :options="[
+      <AuField :label="$t('profile.locale')" data-testid="locale-select">
+<AuSelect v-model="locale" @update:model-value="(val) => save({ locale: val as 'es' | 'en' })" :items="[
           { value: 'es', label: 'Español' },
           { value: 'en', label: 'English' },
-        ]"
-        data-testid="locale-select"
-        @update:model-value="(val) => save({ locale: val as 'es' | 'en' })"
-      />
+        ]" :searchable="([
+          { value: 'es', label: 'Español' },
+          { value: 'en', label: 'English' },
+        ]).length > 15" />
+</AuField>
 
-      <BkSelect
-        v-model="units"
-        :label="$t('profile.units')"
-        :options="[
+      <AuField :label="$t('profile.units')" data-testid="units-select">
+<AuSelect v-model="units" @update:model-value="(val) => save({ units: val as 'kg' | 'lb' })" :items="[
           { value: 'kg', label: 'kg' },
           { value: 'lb', label: 'lb' },
-        ]"
-        data-testid="units-select"
-        @update:model-value="(val) => save({ units: val as 'kg' | 'lb' })"
-      />
+        ]" :searchable="([
+          { value: 'kg', label: 'kg' },
+          { value: 'lb', label: 'lb' },
+        ]).length > 15" />
+</AuField>
 
-      <BkSelect
-        v-model="timezone"
-        :label="$t('profile.timezone')"
-        :options="timezones.map(tz => ({ value: tz, label: tz }))"
-        data-testid="timezone-select"
-        @update:model-value="(val) => save({ timezone: val })"
-      />
+      <AuField :label="$t('profile.timezone')" data-testid="timezone-select">
+        <AuSelect v-model="timezone" @update:model-value="(val) => save({ timezone: val })" :items="timezones.map(tz => ({ value: tz, label: tz }))" :searchable="(timezones.map(tz => ({ value: tz, label: tz }))).length > 15" />
+      </AuField>
 
       <!-- v0.33.0: solo en la shell — cómo se pinta el cronómetro en la barra
            de Android (chip en vivo / tarjeta grande); aplica al siguiente timer -->
-      <BkSelect
-        v-if="isNativeShell()"
-        v-model="timerNotificationStyle"
-        :label="$t('profile.timerNotification')"
-        :options="[
+      <AuField v-if="isNativeShell()" :label="$t('profile.timerNotification')" data-testid="timer-notification-select">
+<AuSelect v-model="timerNotificationStyle" @update:model-value="(val) => setTimerNotificationStyle(val as TimerNotificationStyle)" :items="[
           { value: 'live', label: $t('profile.timerNotificationLive') },
           { value: 'card', label: $t('profile.timerNotificationCard') },
-        ]"
-        data-testid="timer-notification-select"
-        @update:model-value="(val) => setTimerNotificationStyle(val as TimerNotificationStyle)"
-      />
+        ]" :searchable="([
+          { value: 'live', label: $t('profile.timerNotificationLive') },
+          { value: 'card', label: $t('profile.timerNotificationCard') },
+        ]).length > 15" />
+</AuField>
 
       <!-- v0.36.0 Web Push: avisos de fin de descanso/cardio en la PWA (iPhone
            incluido, instalada en la pantalla de inicio). Oculta en la shell. -->
@@ -220,5 +210,5 @@ function pickTheme(mode: ThemeMode) {
         {{ t('profile.updateShell', { version: appVersion }) }}
       </AuButton>
     </div>
-  </BkCard>
+  </AuCard>
 </template>

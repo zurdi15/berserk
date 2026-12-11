@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuDialog } from 'audhumla'
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +11,6 @@ import { useAuthStore } from '@/stores/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSearchList from '@/lib/BkSearchList.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import { isValidRuneName, primaryMuscleGroup } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
 
@@ -83,11 +82,7 @@ watch(
 </script>
 
 <template>
-  <BkSheet
-    :open="open"
-    :title="t('workout.superset', { label: label ?? '' })"
-    @close="emit('close')"
-  >
+  <AuDialog presentation="sheet" :open="open" :title="t('workout.superset', { label: label ?? '' })" @update:open="$event || (emit('close'))">
     <div class="space-y-4 p-4">
       <template v-if="swappingWeid === null">
         <ul class="space-y-2" data-testid="superset-member-list">
@@ -151,5 +146,5 @@ watch(
         </BkSearchList>
       </template>
     </div>
-  </BkSheet>
+  </AuDialog>
 </template>

@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuTimeField } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuTimeField } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import BkSheet from '@/lib/BkSheet.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkUser from '@/lib/BkUser.vue'
 import WorkoutDayInfo from './WorkoutDayInfo.vue'
@@ -385,11 +384,7 @@ loadDayInfo()
       <!-- item 3 (v0.4.0): picker de "Registrar entreno" — Entreno libre +
            rutinas propias (rune + nombre), mismo idiom que el idle de
            WorkoutView.vue. El título dobla como el del botón que lo abre. -->
-      <BkSheet
-        :open="pastWorkoutPickerOpen"
-        :title="$t('calendar.logPastWorkout')"
-        @close="pastWorkoutPickerOpen = false"
-      >
+      <AuDialog presentation="sheet" :open="pastWorkoutPickerOpen" :title="$t('calendar.logPastWorkout')" @update:open="$event || (pastWorkoutPickerOpen = false)">
         <div class="space-y-3 p-4">
           <!-- v0.11.0: hora de inicio opcional del retro, elegible YA al crear -->
           <AuField :label="$t('workout.startTime')" :hint="$t('calendar.optional')" data-testid="past-workout-time">
@@ -423,7 +418,7 @@ loadDayInfo()
             </AuButton>
           </div>
         </div>
-      </BkSheet>
+      </AuDialog>
 
     </template>
 
@@ -461,11 +456,7 @@ loadDayInfo()
     </template>
 
     <!-- Confirmar borrado de un entreno del día -->
-    <BkSheet
-      :open="confirmAction !== null"
-      :title="$t('workout.discardTitle')"
-      @close="confirmAction = null"
-    >
+    <AuDialog presentation="sheet" :open="confirmAction !== null" :title="$t('workout.discardTitle')" @update:open="$event || (confirmAction = null)">
       <div v-if="confirmAction" class="space-y-4">
         <p class="text-ink-muted">{{ $t('workout.discardHint') }}</p>
         <div class="flex gap-2">
@@ -485,6 +476,6 @@ loadDayInfo()
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

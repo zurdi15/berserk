@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuDialog } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -8,7 +9,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import BkHeatmap from '@/lib/BkHeatmap.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkUser from '@/lib/BkUser.vue'
 import MonthGrid from '@/components/calendar/MonthGrid.vue'
 import DaySheet from '@/components/calendar/DaySheet.vue'
@@ -314,18 +314,18 @@ watch(() => athlete.userId, () => {
          el contenido mixto (tarjetas de entreno, sesiones planificadas,
          formulario) ya no encaja bajo un único "Sesiones Programadas";
          cada sección se etiqueta a su propia altura si hace falta -->
-    <BkSheet :open="selectedDate !== null" @close="closeScheduleSheet">
+    <AuDialog presentation="sheet" :open="selectedDate !== null" :title="$t('calendar.date')" hide-title @update:open="$event || (closeScheduleSheet())">
       <DaySheet
         v-if="selectedDate"
         :date="selectedDate"
         :shared="monthData.shared"
         @updated="reloadCalendar"
       />
-    </BkSheet>
+    </AuDialog>
 
     <!-- Rune legend sheet: solo la lista runa+nombre (item 13, se quita el
          párrafo explicativo) -->
-    <BkSheet :open="runeLegendOpen" :title="$t('calendar.runeLegend')" @close="runeLegendOpen = false">
+    <AuDialog presentation="sheet" :open="runeLegendOpen" :title="$t('calendar.runeLegend')" @update:open="$event || (runeLegendOpen = false)">
       <div class="space-y-3 p-4">
         <ul class="space-y-2">
           <li v-for="group in legendGroups" :key="group.id" class="flex items-center gap-3">
@@ -334,6 +334,6 @@ watch(() => athlete.userId, () => {
           </li>
         </ul>
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

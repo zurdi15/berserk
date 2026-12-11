@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, toast } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +9,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import { useAuthStore } from '@/stores/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { FUTHARK_RUNE_NAMES, type RuneName } from '@/lib/runes'
@@ -520,7 +519,7 @@ watch(
 </script>
 
 <template>
-  <BkSheet :open="open" :title="routine ? $t('routines.editRoutine') : $t('routines.newRoutine')" @close="emit('close')">
+  <AuDialog presentation="sheet" :open="open" :title="routine ? $t('routines.editRoutine') : $t('routines.newRoutine')" @update:open="$event || (emit('close'))">
     <div class="space-y-4">
       <!-- Name Field -->
       <AuField :label="$t('routines.name')" label-inside>
@@ -765,7 +764,7 @@ watch(
         <!-- v0.17.0: crear bloque — nombre y de ahí al AddExerciseSheet.
              v0.17.2: si se abrió desde el select de una fila (modo
              asignación), al confirmar esa fila se MUEVE al bloque nuevo -->
-        <BkSheet :open="newBlockOpen" :title="$t('routines.newBlock')" @close="closeNewBlock">
+        <AuDialog presentation="sheet" :open="newBlockOpen" :title="$t('routines.newBlock')" @update:open="$event || (closeNewBlock())">
           <div class="space-y-4" data-testid="new-block-sheet">
             <AuField :label="$t('routines.blockName')" label-inside data-testid="new-block-name-field">
               <AuInput v-model="newBlockName" />
@@ -782,14 +781,10 @@ watch(
               {{ $t(newBlockForRowId !== null ? 'routines.newBlockCreate' : 'routines.newBlockConfirm') }}
             </AuButton>
           </div>
-        </BkSheet>
+        </AuDialog>
 
         <!-- v0.17.0: editar bloque — renombrar o disolver -->
-        <BkSheet
-          :open="blockEditFor !== null"
-          :title="$t('routines.blockEdit')"
-          @close="blockEditFor = null"
-        >
+        <AuDialog presentation="sheet" :open="blockEditFor !== null" :title="$t('routines.blockEdit')" @update:open="$event || (blockEditFor = null)">
           <div class="space-y-4" data-testid="block-edit-sheet">
             <AuField :label="$t('routines.blockName')" label-inside data-testid="block-rename-field">
               <AuInput v-model="blockNameDraft" />
@@ -813,7 +808,7 @@ watch(
               </AuButton>
             </div>
           </div>
-        </BkSheet>
+        </AuDialog>
       </div>
 
       <!-- v0.23.0 (zurdi: "unificar cancelar/guardar entre rutina y
@@ -835,5 +830,5 @@ watch(
         </AuButton>
       </div>
     </div>
-  </BkSheet>
+  </AuDialog>
 </template>

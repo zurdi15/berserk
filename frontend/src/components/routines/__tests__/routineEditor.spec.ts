@@ -173,7 +173,7 @@ describe('RoutineEditorSheet', () => {
     // BkSheet teletransporta su contenido a document.body: hay que buscarlo
     // ahí (no en wrapper), y tomar el diálogo más reciente por si algún test
     // previo del archivo dejó el suyo montado
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
 
     // Sube el segundo ejercicio vía el botón "↑" real (solo la fila con
@@ -227,7 +227,7 @@ describe('RoutineEditorSheet', () => {
     await new Promise(resolve => setTimeout(resolve, 100))
     await wrapper.vm.$nextTick()
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
 
     const cardioRow = dialog.querySelector('[data-testid="routine-row-0"]') as HTMLElement
@@ -276,7 +276,7 @@ describe('RoutineEditorSheet', () => {
     await new Promise(resolve => setTimeout(resolve, 100))
     await wrapper.vm.$nextTick()
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
     const row = dialog.querySelector('[data-testid="routine-row-0"]') as HTMLElement
     expect(row.textContent).toContain('5 s')
@@ -306,7 +306,7 @@ describe('RoutineEditorSheet', () => {
 
     const vm = wrapper.vm as any
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
 
     // Elimina el único ejercicio vía el botón "Quitar" real
@@ -352,7 +352,7 @@ describe('RoutineEditorSheet', () => {
     // Verify weight is loaded
     expect(vm.exercises[0].target_weight_kg).toBe(50)
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
 
     // Guarda vía el botón real "Guardar"
@@ -401,7 +401,7 @@ describe('RoutineEditorSheet', () => {
     // BkSheet teletransporta su contenido a document.body: hay que buscarlo
     // ahí (no en wrapper), y tomar el diálogo más reciente por si algún test
     // previo del archivo dejó el suyo montado
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
     expect(dialog).not.toBeUndefined()
 
@@ -434,7 +434,7 @@ describe('RoutineEditorSheet', () => {
     const wrapper = build()
     await wrapper.vm.$nextTick()
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
 
     // Intenta guardar con nombre vacío vía el botón real "Guardar"
@@ -477,7 +477,7 @@ describe('RoutineEditorSheet', () => {
     const wrapper = build()
     await flushPromises()
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
     expect(dialog.querySelector('[data-testid="exercise-search"]')).toBeNull()
 
@@ -510,7 +510,7 @@ describe('RoutineEditorSheet', () => {
     const vm = wrapper.vm as any
     const newExerciseName = exerciseName(vm.allExercises[1], 'es')
 
-    const dialogs = document.querySelectorAll('[role="dialog"]')
+    const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
     const dialog = dialogs[dialogs.length - 1] as HTMLElement
     ;(dialog.querySelector('[data-testid="routine-add-exercise-btn"]') as HTMLElement).click()
     await flushPromises()
@@ -536,7 +536,7 @@ describe('RoutineEditorSheet', () => {
       const wrapper = build()
       await wrapper.vm.$nextTick()
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
       expect(checkbox.getAttribute('aria-checked')).toBe('true')
@@ -553,7 +553,7 @@ describe('RoutineEditorSheet', () => {
       await new Promise(resolve => setTimeout(resolve, 100))
       await wrapper.vm.$nextTick()
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
       expect(checkbox.getAttribute('aria-checked')).toBe('true')
@@ -569,7 +569,7 @@ describe('RoutineEditorSheet', () => {
       const vm = wrapper.vm as any
       vm.name = 'Full body'
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       // sin tocar el checkbox: ya nace marcado (item 10)
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
@@ -594,7 +594,7 @@ describe('RoutineEditorSheet', () => {
       const vm = wrapper.vm as any
       vm.name = 'Private routine'
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
       checkbox.click()
@@ -622,7 +622,7 @@ describe('RoutineEditorSheet', () => {
       await new Promise(resolve => setTimeout(resolve, 100))
       await wrapper.vm.$nextTick()
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
       expect(checkbox.getAttribute('aria-checked')).toBe('true')
@@ -647,7 +647,7 @@ describe('RoutineEditorSheet', () => {
       // renderiza directo, checkeable de inmediato — sin un botón previo que
       // abra un sheet de confirmación anidado (a diferencia del extinto
       // flujo globalize)
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       // facelift v4: control PROPIO (BkCheck, role=checkbox) — nunca nativo
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
@@ -679,7 +679,7 @@ describe('RoutineEditorSheet', () => {
       const wrapper = build(routineWithBlocks())
       await flushPromises()
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       expect(dialog.querySelector('[data-testid="routine-block-Empuje"]')).not.toBeNull()
       expect(dialog.querySelector('[data-testid="routine-block-Tirón"]')).not.toBeNull()
@@ -808,9 +808,9 @@ describe('RoutineEditorSheet', () => {
       const wrapper = build(routineWithBlocks())
       await flushPromises()
 
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
-      const rowSelect = dialog.querySelector('[data-testid="row-block-select-0"] [role="combobox"]') as HTMLElement
+      const rowSelect = dialog.querySelector('[data-testid="row-block-select-0"] button[aria-haspopup="dialog"]') as HTMLElement
       expect(rowSelect).not.toBeNull()
       rowSelect.click()
       await flushPromises()
@@ -838,7 +838,7 @@ describe('RoutineEditorSheet', () => {
   // etiquetas A/B/C presentacionales, normalización y particiones por reorden
   describe('v0.5.0 superseries', () => {
     function lastDialog(): HTMLElement {
-      const dialogs = document.querySelectorAll('[role="dialog"]')
+      const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       return dialogs[dialogs.length - 1] as HTMLElement
     }
 

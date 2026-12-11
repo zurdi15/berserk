@@ -880,7 +880,7 @@ describe('DaySheet (antes ScheduleSheet — v0.25.0: sin planificación)', () =>
       await wrapper.find('[data-testid="delete-workout-42"]').trigger('click')
       await flushPromises()
 
-      const dialogTitle = document.querySelector('[role="dialog"] h2') as HTMLElement
+      const dialogTitle = document.querySelector('dialog[open]:has(.bg-surface-raised) h2') as HTMLElement
       expect(dialogTitle).not.toBeNull()
       expect(dialogTitle.textContent).toContain('¿Descartar el entreno?')
 
@@ -1133,9 +1133,9 @@ describe('CalendarView day sheet (amendment D, round 10)', () => {
     await dayCell.trigger('click')
     await flushPromises()
 
-    const dialog = document.querySelector('[role="dialog"]') as HTMLElement
+    const dialog = document.querySelector('dialog[open]:has(.bg-surface-raised)') as HTMLElement
     expect(dialog).not.toBeNull()
-    expect(dialog.querySelector('h2')).toBeNull()
+    expect(dialog.querySelector('h2')?.closest('header')?.classList.contains('sr-only') ?? true).toBe(true)
 
     wrapper.unmount()
   })
@@ -1368,7 +1368,7 @@ describe('CalendarView rune legend (item 7)', () => {
     // BkSheet teletransporta con <Teleport to="body">: wrapper.find() no ve
     // ese contenido (VTU no lo resuelve de vuelta al árbol del wrapper), así
     // que la aserción va sobre el document real, como en el resto del fichero
-    const sheet = document.querySelector('[role="dialog"]') as HTMLElement
+    const sheet = document.querySelector('dialog[open]:has(.bg-surface-raised)') as HTMLElement
     expect(sheet).not.toBeNull()
     expect(sheet.textContent).toContain('Pecho')
     expect(sheet.querySelector('svg')).not.toBeNull()
@@ -1385,7 +1385,7 @@ describe('CalendarView rune legend (item 7)', () => {
     infoButton.click()
     await flushPromises()
 
-    const sheet = document.querySelector('[role="dialog"]') as HTMLElement
+    const sheet = document.querySelector('dialog[open]:has(.bg-surface-raised)') as HTMLElement
     expect(sheet).not.toBeNull()
     expect(sheet.textContent).not.toContain('Cada runa marca el grupo muscular principal trabajado ese día.')
     expect(sheet.querySelectorAll('li').length).toBeGreaterThan(0)
@@ -1408,7 +1408,7 @@ describe('CalendarView item 8: opens today\'s day sheet from a ?day= query', () 
     })
     await flushPromises()
 
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+    expect(document.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
     expect(replace).toHaveBeenCalledWith({ query: {} })
 
     wrapper.unmount()
@@ -1423,7 +1423,7 @@ describe('CalendarView item 8: opens today\'s day sheet from a ?day= query', () 
     })
     await flushPromises()
 
-    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(document.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
     expect(replace).not.toHaveBeenCalled()
 
     wrapper.unmount()
@@ -1435,12 +1435,12 @@ describe('CalendarView item 8: opens today\'s day sheet from a ?day= query', () 
       attachTo: document.body,
     })
     await flushPromises()
-    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(document.querySelector('dialog[open]:has(.bg-surface-raised)')).toBeNull()
 
     currentRoute.query = { day: '2026-08-02' }
     await flushPromises()
 
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+    expect(document.querySelector('dialog[open]:has(.bg-surface-raised)')).not.toBeNull()
     expect(replace).toHaveBeenCalledWith({ query: {} })
 
     wrapper.unmount()

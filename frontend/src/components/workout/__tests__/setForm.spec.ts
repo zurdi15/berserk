@@ -197,7 +197,7 @@ describe('SetForm', () => {
     // BkSelect v2 (round 7): listbox propio, no <select> nativo — abrir y
     // hacer click real sobre la opción "8"
     wrapper = build('strength')
-    await wrapper.find('[role="combobox"]').trigger('click')
+    await wrapper.find('button[aria-haspopup="dialog"]').trigger('click')
     const option8 = Array.from(document.querySelectorAll('[role="option"]'))
       .find((o) => o.textContent?.trim() === '8') as HTMLElement
     expect(option8).not.toBeUndefined()

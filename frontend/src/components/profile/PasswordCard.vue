@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,7 +7,6 @@ import { changePassword } from '@/api/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { ApiError } from '@/api/client'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
-import BkCard from '@/lib/BkCard.vue'
 
 const { t } = useI18n()
 
@@ -67,7 +66,7 @@ async function handleChangePassword() {
 </script>
 
 <template>
-  <BkCard :title="$t('profile.password')">
+  <AuCard :title="$t('profile.password')">
     <div class="space-y-4">
       <AuField :label="$t('profile.currentPassword')" :error="passwordError" label-inside data-testid="current-password-field">
         <AuInput v-model="currentPassword" type="password" autocomplete="current-password" />
@@ -90,5 +89,5 @@ async function handleChangePassword() {
         {{ $t('common.save') }}
       </AuButton>
     </div>
-  </BkCard>
+  </AuCard>
 </template>

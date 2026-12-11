@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuCard, AuDialog } from 'audhumla'
 // v0.14.0 (zurdi: "rutina semanal rotatoria — siempre te sugiere el
 // siguiente entrenamiento que te toca, en orden"): editor del plan. Lista
 // ORDENADA de rutinas; cada mutación manda la lista completa (PUT, contrato
@@ -14,9 +14,7 @@ import { useAuthStore } from '@/stores/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkCard from '@/lib/BkCard.vue'
 import BkMedia from '@/lib/BkMedia.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { isValidRuneName } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
@@ -121,14 +119,14 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
 <template>
   <!-- v0.25.1: skeleton shimmer mientras no hay ni caché ni fetch — antes
        la card entera aparecía de golpe al resolver (salto de layout) -->
-  <BkCard v-if="!ready" :title="t('rotation.title')" data-testid="rotation-plan-skeleton">
+  <AuCard v-if="!ready" :title="t('rotation.title')" data-testid="rotation-plan-skeleton">
     <div class="space-y-2" aria-hidden="true">
       <div class="h-4 w-1/2 rounded-sm bk-shimmer" />
       <div class="h-10 rounded-lg bk-shimmer" />
       <div class="h-10 rounded-lg bk-shimmer" />
     </div>
-  </BkCard>
-  <BkCard v-else :title="t('rotation.title')" data-testid="rotation-plan">
+  </AuCard>
+  <AuCard v-else :title="t('rotation.title')" data-testid="rotation-plan">
     <div class="space-y-3">
       <p v-if="!entries.length" class="text-sm text-ink-faint">{{ t('rotation.empty') }}</p>
       <template v-else>
@@ -208,7 +206,7 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
       </AuButton>
     </div>
 
-    <BkSheet :open="addOpen" :title="t('rotation.add')" @close="addOpen = false">
+    <AuDialog presentation="sheet" :open="addOpen" :title="t('rotation.add')" @update:open="$event || (addOpen = false)">
       <div class="space-y-1">
         <button
           v-for="routine in addable"
@@ -247,6 +245,6 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
           </div>
         </button>
       </div>
-    </BkSheet>
-  </BkCard>
+    </AuDialog>
+  </AuCard>
 </template>

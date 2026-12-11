@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { AuCard } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
-import BkCard from '@/lib/BkCard.vue'
 import BkRune from '@/lib/BkRune.vue'
 import type { PersonalRecordOut, ExerciseOut } from '@/api/domain'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
@@ -56,7 +56,7 @@ function formatAchievedDate(dateStr: string): string {
 </script>
 
 <template>
-  <BkCard v-if="recentRecords.length > 0" :title="$t('today.recentPrs')">
+  <AuCard v-if="recentRecords.length > 0" :title="$t('today.recentPrs')">
     <div class="space-y-2">
       <!-- facelift: filas estilo BkListRow (pozo de runa PR + nombre grande),
            valor ember protagonista a la derecha -->
@@ -79,5 +79,5 @@ function formatAchievedDate(dateStr: string): string {
         </div>
       </div>
     </div>
-  </BkCard>
+  </AuCard>
 </template>

@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, AuTooltip, toast } from 'audhumla'
+import { AuButton, AuCard, AuField, AuInput, AuSelect, AuTooltip, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import BkCard from '@/lib/BkCard.vue'
-import BkSelect from '@/lib/BkSelect.vue'
 
 const { t } = useI18n()
 const personOneRaw = ref('')
@@ -80,8 +78,8 @@ async function shareOrCopy() {
 </script>
 
 <template>
-  <BkCard>
-    <template #header>
+  <AuCard>
+    <template #actions>
       <div class="flex min-w-0 items-center gap-1.5">
         <h2 class="bk-title text-ink truncate">{{ $t('foodCalculator.title') }}</h2>
         <AuTooltip :content="$t('foodCalculator.info')" tap>
@@ -103,12 +101,9 @@ async function shareOrCopy() {
       <AuField :label="$t('foodCalculator.cookedTotal')" data-testid="food-cooked-total">
         <AuInput v-model="cookedTotal" inputmode="decimal" />
       </AuField>
-      <BkSelect
-        v-model="rounding"
-        :label="$t('foodCalculator.rounding')"
-        :options="roundingOptions"
-        data-testid="food-rounding"
-      />
+      <AuField :label="$t('foodCalculator.rounding')" data-testid="food-rounding">
+        <AuSelect v-model="rounding" :items="roundingOptions" :searchable="(roundingOptions).length > 15" />
+      </AuField>
       <div class="border-t border-line pt-4">
         <div class="grid gap-2 sm:grid-cols-2" data-testid="food-results">
           <div
@@ -147,5 +142,5 @@ async function shareOrCopy() {
         </div>
       </div>
     </div>
-  </BkCard>
+  </AuCard>
 </template>

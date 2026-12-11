@@ -176,7 +176,7 @@ describe('SharingCard', () => {
     await wrapper.vm.$nextTick()
 
     // Verify sheet exists
-    const sheet = wrapper.findComponent({ name: 'BkSheet' })
+    const sheet = wrapper.findComponent({ name: 'AuDialog' })
     expect(sheet.exists()).toBe(true)
   })
 
@@ -186,7 +186,7 @@ describe('SharingCard', () => {
       await flushPromises()
 
       expect(wrapper.find('[data-testid="grant-username-field"]').exists()).toBe(false)
-      await wrapper.get('[data-testid="grant-user-select"] [role="combobox"]').trigger('click')
+      await wrapper.get('[data-testid="grant-user-select"] button[aria-haspopup="dialog"]').trigger('click')
 
       const options = Array.from(document.querySelectorAll('[role="option"]')).map((o) => o.textContent?.trim())
       expect(options).toEqual(['loki', 'sif'])
@@ -197,7 +197,7 @@ describe('SharingCard', () => {
       const wrapper = build()
       await flushPromises()
 
-      await wrapper.get('[data-testid="grant-user-select"] [role="combobox"]').trigger('click')
+      await wrapper.get('[data-testid="grant-user-select"] button[aria-haspopup="dialog"]').trigger('click')
       const lokiOption = Array.from(document.querySelectorAll('[role="option"]'))
         .find((o) => o.textContent?.trim() === 'loki') as HTMLElement
       expect(lokiOption).not.toBeUndefined()

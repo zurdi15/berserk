@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuTabs } from 'audhumla'
+import { AuCard, AuDialog, AuTabs } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -24,10 +24,8 @@ import StatsGrid from '@/components/progress/StatsGrid.vue'
 import { useDisplayUnits } from '@/composables/useDisplayUnits'
 import { useTabHash } from '@/composables/useTabHash'
 import { resetMainScroll } from '@/composables/useMainScroll'
-import BkCard from '@/lib/BkCard.vue'
 import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import { useAthleteStore } from '@/stores/athlete'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
@@ -280,9 +278,9 @@ watch(exerciseId, () => {
          propio), la card crece con su contenido -->
     <div v-else-if="tab === 'records'" class="bk-stagger">
       <div :style="{ '--bk-stagger-i': 0 }">
-        <BkCard :title="t('progress.records')">
+        <AuCard :title="t('progress.records')">
           <PrList :records="records" :exercises="exercises" />
-        </BkCard>
+        </AuCard>
       </div>
     </div>
 
@@ -304,11 +302,7 @@ watch(exerciseId, () => {
     <!-- v0.9.3 (zurdi): drawer de la gráfica — se abre al elegir ejercicio,
          titulado con su nombre; cerrarlo deselecciona (la lista vuelve
          completa y los récords pierden el filtro) -->
-    <BkSheet
-      :open="tab === 'training' && exerciseId !== null"
-      :title="selectedExerciseName"
-      @close="exerciseId = null"
-    >
+    <AuDialog presentation="sheet" :open="tab === 'training' && exerciseId !== null" :title="selectedExerciseName" @update:open="$event || (exerciseId = null)">
       <div class="space-y-3 p-4" data-testid="chart-sheet-body">
         <AuTabs v-model="metric" :tabs="metricTabs" :label="t('progress.metric.label')" />
         <!-- v0.24.0: rango temporal — filtra los puntos, no remonta el chart -->
@@ -351,6 +345,6 @@ watch(exerciseId, () => {
         />
         <BkEmpty v-else :message="t('progress.noSeries')" />
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

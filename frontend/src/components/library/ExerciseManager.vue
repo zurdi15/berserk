@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, AuStepper, toast } from 'audhumla'
+import { AuButton, AuCard, AuDialog, AuField, AuInput, AuSelect, AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -13,15 +13,12 @@ import { imageFramingStyle } from '@/utils/imageFraming'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { foldSearchText } from '@/utils/searchFold'
 import { useAuthStore } from '@/stores/auth'
-import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRadio from '@/lib/BkRadio.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkSelect from '@/lib/BkSelect.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { groupRune, primaryMuscleGroup } from '@/lib/runeResolve'
@@ -482,8 +479,8 @@ async function confirmDelete() {
          vivía así. -->
     <!-- facelift v4 (zurdi: "el botón añadir está abajo del todo y hay que
          hacer mucho scroll"): el alta vive ARRIBA, en la fila del título -->
-    <BkCard :title="$t('library.exercises')">
-      <template #header>
+    <AuCard :title="$t('library.exercises')">
+      <template #actions>
         <AuButton variant="primary" data-testid="new-exercise-btn" @click="openCreate">
           {{ $t('library.newExercise') }}
         </AuButton>
@@ -675,13 +672,9 @@ async function confirmDelete() {
              título — duplicar el testid rompería los selectores -->
         <BkEmpty v-else :message="$t('library.noExercises')" />
       </div>
-    </BkCard>
+    </AuCard>
 
-    <BkSheet
-      :open="formOpen"
-      :title="editingId !== null ? $t('common.edit') : $t('library.newExercise')"
-      @close="formOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="formOpen" :title="editingId !== null ? $t('common.edit') : $t('library.newExercise')" @update:open="$event || (formOpen = false)">
       <div class="space-y-4 p-4">
         <AuField :label="$t('library.nameEs')" label-inside data-testid="exercise-name-es-field">
           <AuInput v-model="nameEs" />
@@ -689,13 +682,9 @@ async function confirmDelete() {
         <AuField :label="$t('library.nameEn')" label-inside data-testid="exercise-name-en-field">
           <AuInput v-model="nameEn" />
         </AuField>
-        <BkSelect
-          v-if="editingId === null"
-          v-model="measurement"
-          :label="$t('library.measurement')"
-          :options="measurementOptions"
-          data-testid="exercise-measurement-select"
-        />
+        <AuField v-if="editingId === null" :label="$t('library.measurement')" data-testid="exercise-measurement-select">
+          <AuSelect v-model="measurement" :items="measurementOptions" :searchable="(measurementOptions).length > 15" />
+        </AuField>
 
         <div class="space-y-2">
           <span class="block text-sm text-ink-muted">{{ $t('library.muscleGroups') }}</span>
@@ -823,14 +812,10 @@ async function confirmDelete() {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
 
     <!-- v0.24.0: buscador de imágenes (free-exercise-db vía backend) -->
-    <BkSheet
-      :open="imageSearchOpen"
-      :title="$t('library.imageSearch')"
-      @close="imageSearchOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="imageSearchOpen" :title="$t('library.imageSearch')" @update:open="$event || (imageSearchOpen = false)">
       <div class="space-y-3 p-4" data-testid="image-search-sheet">
         <form class="flex items-end gap-2" @submit.prevent="runImageSearch">
           <AuField :label="$t('library.imageSearchQuery')" label-inside data-testid="image-search-field">
@@ -869,13 +854,9 @@ async function confirmDelete() {
           :message="$t('common.noResults')"
         />
       </div>
-    </BkSheet>
+    </AuDialog>
 
-    <BkSheet
-      :open="deleteConfirmOpen"
-      :title="$t('library.confirmDeleteExercise')"
-      @close="deleteConfirmOpen = false"
-    >
+    <AuDialog presentation="sheet" :open="deleteConfirmOpen" :title="$t('library.confirmDeleteExercise')" @update:open="$event || (deleteConfirmOpen = false)">
       <div class="space-y-4 p-4" data-testid="delete-exercise-confirm-sheet">
         <p>{{ $t('library.confirmDeleteExerciseMessage') }}</p>
         <div class="flex gap-2">
@@ -893,6 +874,6 @@ async function confirmDelete() {
           </AuButton>
         </div>
       </div>
-    </BkSheet>
+    </AuDialog>
   </div>
 </template>

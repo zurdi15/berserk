@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuStepper } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuSelect, AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { getPlateConfig, setPlateConfig } from '@/utils/uiPrefs'
-import BkSelect from '@/lib/BkSelect.vue'
-import BkSheet from '@/lib/BkSheet.vue'
 import {
   BAR_OPTIONS,
   defaultPlateConfig,
@@ -70,19 +68,16 @@ function formatPlate(weight: number): string {
 </script>
 
 <template>
-  <BkSheet :open="open" :title="t('workout.plates.title')" @close="emit('close')">
+  <AuDialog presentation="sheet" :open="open" :title="t('workout.plates.title')" @update:open="$event || (emit('close'))">
     <div class="space-y-4" data-testid="plate-calculator">
       <div>
         <span class="block text-xs text-ink-muted mb-2 text-center">{{ t('workout.plates.target') }}</span>
         <AuStepper v-model="target" :step="units === 'kg' ? 2.5 : 5" :min="0" :max="units === 'kg' ? 500 : 1100" :suffix="units" />
       </div>
 
-      <BkSelect
-        :model-value="String(config.barWeight)"
-        :label="t('workout.plates.bar')"
-        :options="barOptions"
-        @update:model-value="config.barWeight = Number($event); persist()"
-      />
+      <AuField :label="t('workout.plates.bar')">
+        <AuSelect :model-value="String(config.barWeight)" @update:model-value="config.barWeight = Number($event); persist()" :items="barOptions" :searchable="(barOptions).length > 15" />
+      </AuField>
 
       <!-- resultado: discos POR LADO, de mayor a menor -->
       <div class="bk-slab p-3 space-y-2" data-testid="plate-result">
@@ -138,5 +133,5 @@ function formatPlate(weight: number): string {
         </div>
       </div>
     </div>
-  </BkSheet>
+  </AuDialog>
 </template>
