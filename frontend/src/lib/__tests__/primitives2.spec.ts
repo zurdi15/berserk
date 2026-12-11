@@ -170,18 +170,18 @@ describe('BkStepper', () => {
 
     it('renders the value as a button that opens a decimal input on click', async () => {
       const wrapper = buildEditable()
-      const valueBtn = wrapper.get('[data-testid="stepper-edit"]')
+      const valueBtn = wrapper.get('button[aria-label^="Editar"]')
       expect(valueBtn.text()).toContain('20')
       await valueBtn.trigger('click')
-      const input = wrapper.get('[data-testid="stepper-edit-input"]')
+      const input = wrapper.get('input[inputmode="decimal"]')
       expect(input.attributes('inputmode')).toBe('decimal')
       expect((input.element as HTMLInputElement).value).toBe('20')
     })
 
     it('accepts a comma as decimal separator (82,5 → 82.5)', async () => {
       const wrapper = buildEditable()
-      await wrapper.get('[data-testid="stepper-edit"]').trigger('click')
-      const input = wrapper.get('[data-testid="stepper-edit-input"]')
+      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('82,5')
       await input.trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([82.5])
@@ -189,8 +189,8 @@ describe('BkStepper', () => {
 
     it('accepts a dot too, and values off the step grid (43.7)', async () => {
       const wrapper = buildEditable()
-      await wrapper.get('[data-testid="stepper-edit"]').trigger('click')
-      const input = wrapper.get('[data-testid="stepper-edit-input"]')
+      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('43.7')
       await input.trigger('blur')
       expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([43.7])
@@ -198,8 +198,8 @@ describe('BkStepper', () => {
 
     it('clamps typed values to min/max like the +/- taps', async () => {
       const wrapper = buildEditable()
-      await wrapper.get('[data-testid="stepper-edit"]').trigger('click')
-      const input = wrapper.get('[data-testid="stepper-edit-input"]')
+      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('9999')
       await input.trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual([500])
@@ -207,25 +207,25 @@ describe('BkStepper', () => {
 
     it('ignores garbage and empty input (no emit), and Escape cancels', async () => {
       const wrapper = buildEditable()
-      await wrapper.get('[data-testid="stepper-edit"]').trigger('click')
-      const input = wrapper.get('[data-testid="stepper-edit-input"]')
+      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('8kg2')
       await input.trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 
-      await wrapper.get('[data-testid="stepper-edit"]').trigger('click')
-      const input2 = wrapper.get('[data-testid="stepper-edit-input"]')
+      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      const input2 = wrapper.get('input[inputmode="decimal"]')
       await input2.setValue('90')
       await input2.trigger('keydown', { key: 'Escape' })
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       // el botón vuelve con el valor original
-      expect(wrapper.get('[data-testid="stepper-edit"]').text()).toContain('20')
+      expect(wrapper.get('button[aria-label^="Editar"]').text()).toContain('20')
     })
 
     it('Enter commits once even though the input blur fires right after (guard)', async () => {
       const wrapper = buildEditable()
-      await wrapper.get('[data-testid="stepper-edit"]').trigger('click')
-      const input = wrapper.get('[data-testid="stepper-edit-input"]')
+      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('100')
       await input.trigger('keydown', { key: 'Enter' })
       await input.trigger('blur')
@@ -237,7 +237,7 @@ describe('BkStepper', () => {
         props: { modelValue: 20 },
         global: { plugins: [createI18nInstance()] },
       })
-      expect(wrapper.find('[data-testid="stepper-edit"]').exists()).toBe(false)
+      expect(wrapper.find('button[aria-label^="Editar"]').exists()).toBe(false)
       expect(wrapper.findAll('button')).toHaveLength(2)
     })
   })
@@ -258,7 +258,7 @@ describe('BkStepper', () => {
       global: { plugins: [createI18nInstance()] },
     })
     const [minus] = wrapper.findAll('button')
-    expect(minus.classes()).toEqual(expect.arrayContaining(['w-12', 'h-12']))
+    expect(minus.classes()).toEqual(expect.arrayContaining(['size-12']))
   })
 
   it('item 2 (post-0.3.0): size="compact" shrinks the buttons (fits two steppers side by side in the set drawer)', () => {
@@ -267,9 +267,9 @@ describe('BkStepper', () => {
       global: { plugins: [createI18nInstance()] },
     })
     const [minus, plus] = wrapper.findAll('button')
-    expect(minus.classes()).toEqual(expect.arrayContaining(['w-8', 'h-8']))
-    expect(plus.classes()).toEqual(expect.arrayContaining(['w-8', 'h-8']))
-    expect(minus.classes()).not.toContain('w-12')
+    expect(minus.classes()).toEqual(expect.arrayContaining(['size-8']))
+    expect(plus.classes()).toEqual(expect.arrayContaining(['size-8']))
+    expect(minus.classes()).not.toContain('size-12')
   })
 
   // item 11 (v0.4.3, zurdi): "−"/"+" pinned a los bordes del contenedor

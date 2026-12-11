@@ -6,6 +6,7 @@ import { useAnimatedNumber } from '../useAnimatedNumber'
 let callbacks: FrameRequestCallback[]
 let now: number
 let scope: EffectScope
+let reducedMotion: { matches: boolean; listeners: Array<() => void> }
 
 function pump(ms: number) {
   now += ms
@@ -25,7 +26,16 @@ beforeEach(() => {
   vi.stubGlobal('performance', { now: () => now })
   // reduced-motion desactivado por defecto: la mayoría de tests quiere ver el
   // tween real, no el salto directo
-  vi.stubGlobal('matchMedia', () => ({ matches: false }))
+  // Audhumla lee reduced-motion con una media query compartida: el stub registra sus
+  // listeners para poder cambiar la preferencia en marcha, como haría el sistema.
+  reducedMotion = { matches: false, listeners: [] }
+  vi.stubGlobal('matchMedia', () => ({
+    get matches() {
+      return reducedMotion.matches
+    },
+    addEventListener: (_: string, listener: () => void) => reducedMotion.listeners.push(listener),
+    removeEventListener: () => undefined,
+  }))
   scope = effectScope()
 })
 
@@ -89,7 +99,8 @@ describe('useAnimatedNumber', () => {
   })
 
   it('con reduced-motion activo salta directo al objetivo sin pasar por frames intermedios', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    reducedMotion.matches = true
+    reducedMotion.listeners.forEach((listener) => listener())
     const display = scope.run(() => useAnimatedNumber(() => 77, { duration: 500 }))!
     expect(display.value).toBe(77)
     expect(callbacks.length).toBe(0) // nunca se programó un frame

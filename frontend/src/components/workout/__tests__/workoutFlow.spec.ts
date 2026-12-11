@@ -565,7 +565,7 @@ describe('WorkoutExerciseCard', () => {
       await chip.trigger('click')
       await flushPromises()
       // el cajón abre con el peso sugerido ya puesto (valor del stepper)
-      const stepperValues = [...document.body.querySelectorAll('[data-testid="stepper-edit"]')].map((el) => el.textContent)
+      const stepperValues = [...document.body.querySelectorAll('button[aria-label^="Editar"]')].map((el) => el.textContent)
       expect(stepperValues.some((v) => v?.includes('62.5'))).toBe(true)
     })
 
