@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +10,6 @@ import BkButton from '@/lib/BkButton.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import { checkNativeShellUpdate, getWearStatus, isNativeShell, openNativeShellDownload, type WearStatus } from '@/utils/nativeShell'
 import { setTheme } from '@/utils/theme'
 import { disableWebPush, enableWebPush, getWebPushState, sendWebPushTest, type WebPushState } from '@/utils/webPush'
@@ -27,7 +27,6 @@ import { getThemeMode, getTimerNotificationStyle, setTimerNotificationStyle, typ
 // es donde vive la identidad.
 const { t } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 const locale = ref(auth.user!.locale)
 const units = ref(auth.user!.units)
@@ -64,7 +63,7 @@ async function togglePush() {
   pushBusy.value = true
   try {
     pushState.value = pushState.value === 'on' ? await disableWebPush() : await enableWebPush()
-    if (pushState.value === 'off') toast.push('error', t('profile.push.failed'))
+    if (pushState.value === 'off') toast.danger( t('profile.push.failed'))
   } catch (error) {
     pushState.value = getWebPushState()
     toastApiError(error)
@@ -76,7 +75,7 @@ async function testPush() {
   pushBusy.value = true
   try {
     const count = await sendWebPushTest()
-    toast.push('info', count ? t('profile.push.testSent', { count }) : t('profile.push.testNone'))
+    toast.info( count ? t('profile.push.testSent', { count }) : t('profile.push.testNone'))
   } catch (error) {
     toastApiError(error)
   } finally {
@@ -104,7 +103,7 @@ async function save(partial: Parameters<typeof updateSettings>[0]) {
     // aplicar locale al instante para feedback inmediato; la persistencia viene después
     if (partial.locale) applyLocale(partial.locale)
     auth.user = await updateSettings(partial)
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }

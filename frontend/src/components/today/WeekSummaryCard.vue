@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RuneName } from '@/lib/runes'
@@ -7,7 +8,6 @@ import type { WorkoutOut, ExerciseOut, MuscleGroupOut } from '@/api/domain'
 import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
 import BkCard from '@/lib/BkCard.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkTooltip from '@/lib/BkTooltip.vue'
 import { getMondayOfWeek, todayIso } from '@/utils/dates'
 
 const props = withDefaults(
@@ -150,13 +150,16 @@ const weekDots = computed(() => {
                grupo — las runas no se autoexplican fuera del contexto del
                catálogo (mismo problema que ya resolvió la leyenda del
                calendario, aquí a nivel de icono individual en vez de sheet) -->
-          <BkTooltip
+          <AuTooltip
             v-for="mg in muscleGroupsInWeek"
             :key="mg.id"
-            :text="muscleGroupName(mg)"
+            :content="muscleGroupName(mg)"
+            tap
           >
-            <BkRune :name="(mg.slug as RuneName)" :size="24" />
-          </BkTooltip>
+            <button type="button" class="bk-press rounded-sm" :aria-label="muscleGroupName(mg)">
+              <BkRune :name="(mg.slug as RuneName)" :size="24" />
+            </button>
+          </AuTooltip>
         </div>
       </div>
     </div>

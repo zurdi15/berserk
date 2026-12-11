@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTabs } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -27,7 +28,6 @@ import BkCard from '@/lib/BkCard.vue'
 import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkSheet from '@/lib/BkSheet.vue'
-import BkTabs from '@/lib/BkTabs.vue'
 import { useAthleteStore } from '@/stores/athlete'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
@@ -243,7 +243,7 @@ watch(exerciseId, () => {
          Sin padding lateral propio (item 4): <main> del shell ya pone px-4,
          duplicarlo aquí desalineaba el gutter frente a Hoy. -->
     <div class="bk-sticky-chrome" data-testid="progress-tabs-sticky">
-      <BkTabs v-model="tab" :tabs="mainTabs" />
+      <AuTabs v-model="tab" :tabs="mainTabs" :label="t('progress.tabs.label')" />
     </div>
 
     <!-- Entrenos (v0.5.0): la lista del picker es una caja HOJA con su propia
@@ -310,7 +310,7 @@ watch(exerciseId, () => {
       @close="exerciseId = null"
     >
       <div class="space-y-3 p-4" data-testid="chart-sheet-body">
-        <BkTabs v-model="metric" :tabs="metricTabs" />
+        <AuTabs v-model="metric" :tabs="metricTabs" :label="t('progress.metric.label')" />
         <!-- v0.24.0: rango temporal — filtra los puntos, no remonta el chart -->
         <div class="flex items-center justify-between gap-2">
           <RangeChips v-model="chartRange" />

@@ -20,10 +20,14 @@
 // ci rojo) aunque los 1148 tests pasaran.
 import { afterEach, beforeEach } from 'vitest'
 import { enableAutoUnmount } from '@vue/test-utils'
+import { toasts } from 'audhumla'
 
 import { clearViewCache } from '@/utils/viewCache'
 
 enableAutoUnmount(afterEach)
+afterEach(() => {
+  toasts.value = []
+})
 
 function storageWorks(): boolean {
   try {

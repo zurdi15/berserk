@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuSegmentedProgress, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -10,7 +11,6 @@ import { getViewCache } from '@/utils/viewCache'
 import { resolveNewSetDefaults } from '@/components/workout/setDefaults'
 import { estimateRoutineMinutes } from '@/components/workout/routineEstimate'
 import BkMedia from '@/lib/BkMedia.vue'
-import BkSegmentedProgress from '@/lib/BkSegmentedProgress.vue'
 import { isValidRuneName, primaryRune } from '@/lib/runeResolve'
 import { isLastOfSuperset, nextSupersetIndex, normalizeSupersets, supersetLabels } from '@/lib/supersets'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
@@ -18,7 +18,6 @@ import { parseUtc } from '@/utils/datetime'
 import { toastApiError } from '@/utils/apiErrors'
 import { useActiveWorkoutStore } from '@/stores/activeWorkout'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import { cancelNativeCardioEndAlarm, stopNativeCardioCountdown, syncWearExercise, syncWearTimer, type WearStopReason } from '@/utils/nativeShell'
 import { cancelWebPushTimer } from '@/utils/webPush'
 import {
@@ -54,7 +53,6 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const activeWorkout = useActiveWorkoutStore()
-const toast = useToastStore()
 
 // item 4 (post-0.3.0): opt-out de descanso automático, pref de cliente
 // (localStorage, ver uiPrefs.ts) — WorkoutExerciseCard.restEnabled combina
@@ -653,7 +651,7 @@ async function checkPersistedCardioCountdown() {
     const body: { duration_seconds: number; distance_m?: number } = { duration_seconds: persisted.targetSeconds }
     if (persisted.distanceM) body.distance_m = persisted.distanceM
     await activeWorkout.logSet(persisted.workoutExerciseId, body)
-    toast.push('info', t('workout.cardio.loggedWhileAway', { duration: formatCardioDuration(persisted.targetSeconds) }))
+    toast.info( t('workout.cardio.loggedWhileAway', { duration: formatCardioDuration(persisted.targetSeconds) }))
   } catch (error) {
     // el backend SÍ permite loguear contra un entreno ya terminado (mismo
     // workout_id, solo ended_at relleno) — pero uno DESCARTADO ya no existe
@@ -985,10 +983,9 @@ onBeforeUnmount(() => {
         data-testid="block-stepper"
         :style="{ '--bk-stagger-i': 1 }"
       >
-        <BkSegmentedProgress
+        <AuSegmentedProgress
           :segments="stepSegments"
           :current="currentStepSafe"
-          testid-prefix="block-step"
           @select="currentStep = $event"
         />
       </div>

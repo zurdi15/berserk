@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTooltip, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -6,15 +7,12 @@ import BkCard from '@/lib/BkCard.vue'
 import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkSelect from '@/lib/BkSelect.vue'
-import BkTooltip from '@/lib/BkTooltip.vue'
-import { useToastStore } from '@/stores/toast'
 
 const { t } = useI18n()
 const personOneRaw = ref('')
 const personTwoRaw = ref('')
 const cookedTotal = ref('')
 const rounding = ref('5')
-const toast = useToastStore()
 
 const roundingOptions = [
   { value: '1', label: '1 g' },
@@ -75,10 +73,10 @@ async function shareOrCopy() {
       return
     }
     await navigator.clipboard.writeText(text)
-    toast.push('info', t('foodCalculator.shareSuccess'))
+    toast.info( t('foodCalculator.shareSuccess'))
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return
-    toast.push('error', t('foodCalculator.shareError'))
+    toast.danger( t('foodCalculator.shareError'))
   }
 }
 </script>
@@ -88,9 +86,11 @@ async function shareOrCopy() {
     <template #header>
       <div class="flex min-w-0 items-center gap-1.5">
         <h2 class="bk-title text-ink truncate">{{ $t('foodCalculator.title') }}</h2>
-        <BkTooltip :text="$t('foodCalculator.info')">
-          <span class="text-lg leading-none text-ink-muted" aria-hidden="true">ⓘ</span>
-        </BkTooltip>
+        <AuTooltip :content="$t('foodCalculator.info')" tap>
+          <button type="button" class="bk-press rounded-sm" :aria-label="$t('foodCalculator.info')">
+            <span class="text-lg leading-none text-ink-muted" aria-hidden="true">ⓘ</span>
+          </button>
+        </AuTooltip>
       </div>
     </template>
     <div class="space-y-4">

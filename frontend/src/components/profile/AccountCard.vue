@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -12,7 +13,6 @@ import BkField from '@/lib/BkField.vue'
 import ColorSwatchPicker from '@/lib/ColorSwatchPicker.vue'
 import AvatarPicker from './AvatarPicker.vue'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 
 // v0.27.0 (zurdi: "el tema del perfil y los ajustes está descolocado"): la
 // identidad se separa de la configuración de la app. Aquí vive TODO lo que
@@ -22,7 +22,6 @@ import { useToastStore } from '@/stores/toast'
 // AdminCard ya usaba (ver el TODO de su cabecera).
 const { t } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 const username = ref(auth.user!.username)
 // null = sin color propio, cae al aurora del tema (ver USER_COLOR_SWATCHES)
@@ -50,7 +49,7 @@ async function saveUsername() {
   try {
     auth.user = await updateSettings({ username: username.value.trim() })
     username.value = auth.user.username
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     // el 409 se pinta EN el campo (es ese valor el que no vale), no en un
     // toast que se va y deja el formulario sin explicación
@@ -68,7 +67,7 @@ async function pickColor(value: string | null) {
   color.value = value
   try {
     auth.user = await updateSettings({ color: value })
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import type { RoutineOut } from '@/api/domain'
 import RoutineEditorSheet from '../RoutineEditorSheet.vue'
@@ -431,8 +431,7 @@ describe('RoutineEditorSheet', () => {
   })
 
   it('shows validation error when name is empty', async () => {
-    const toast = useToastStore()
-    toast.toasts = []
+    const toast = shownToasts()
 
     const wrapper = build()
     await wrapper.vm.$nextTick()

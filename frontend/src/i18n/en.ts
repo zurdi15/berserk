@@ -468,10 +468,12 @@ export const en = {
       max_volume: 'Max Volume',
     },
     tabs: {
+      label: 'Progress sections',
       training: 'Training',
       body: 'Body',
     },
     metric: {
+      label: 'Chart metric',
       weight: 'Weight',
       volume: 'Volume',
       est1rm: 'Est. 1RM',
@@ -497,6 +499,7 @@ export const en = {
     hasData: 'Has data',
     noSeries: 'No data for this exercise yet',
     records: 'Records',
+    kindFilterLabel: 'Record type',
     noRecords: 'No records yet',
     distribution: 'Muscle distribution',
     distributionSubtitle: 'Effective sets by primary group, last 4 weeks',

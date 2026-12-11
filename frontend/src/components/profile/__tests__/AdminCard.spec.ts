@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import { ApiError } from '@/api/client'
 import BkUser from '@/lib/BkUser.vue'
 import AdminCard from '../AdminCard.vue'
@@ -714,7 +714,7 @@ describe('AdminCard', () => {
     it('confirming restore calls restoreBackup with the selected file, toasts success and reloads the page', async () => {
       const { restoreBackup } = await import('@/api/backup')
       const reloadSpy = vi.spyOn(window.location, 'reload').mockImplementation(() => {})
-      const toastStore = useToastStore()
+      const toastStore = shownToasts()
 
       wrapper = mount(AdminCard, {
         global: { plugins: [createI18nInstance()] },
@@ -745,7 +745,7 @@ describe('AdminCard', () => {
       const { restoreBackup } = await import('@/api/backup')
       vi.mocked(restoreBackup).mockImplementationOnce(() => Promise.reject(new ApiError(400, 'backup_invalid')))
       const reloadSpy = vi.spyOn(window.location, 'reload').mockImplementation(() => {})
-      const toastStore = useToastStore()
+      const toastStore = shownToasts()
 
       wrapper = mount(AdminCard, {
         global: { plugins: [createI18nInstance()] },

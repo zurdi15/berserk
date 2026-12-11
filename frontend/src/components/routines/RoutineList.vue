@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -16,7 +17,6 @@ import RotationPlanCard from './RotationPlanCard.vue'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import { formatWeight } from '@/utils/units'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkButton from '@/lib/BkButton.vue'
@@ -29,7 +29,6 @@ import RoutineEditorSheet from './RoutineEditorSheet.vue'
 
 const { t, locale } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 const routines = ref<RoutineOut[]>([])
 // mías + plantillas globales/públicas de otros, fusionadas en displayRoutines
@@ -163,7 +162,7 @@ async function duplicateRoutine(id: number) {
   try {
     await copyRoutine(id)
     await loadRoutines()
-    toast.push('info', t('routines.duplicated'))
+    toast.info( t('routines.duplicated'))
   } catch (error) {
     toastApiError(error)
   }

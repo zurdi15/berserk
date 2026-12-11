@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuDateField, AuField, AuStepper, AuTimeField } from 'audhumla'
+import { AuDateField, AuField, AuStepper, AuTimeField, toast } from 'audhumla'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -10,7 +10,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { formatDateTimeShort, isoDate } from '@/utils/dates'
 import { parseUtc } from '@/utils/datetime'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import { useWorkoutEditorStore } from '@/stores/workoutEditor'
 import AddExerciseSheet from '@/components/workout/AddExerciseSheet.vue'
 import NeonPulse from '@/components/workout/NeonPulse.vue'
@@ -24,7 +23,6 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
-const toast = useToastStore()
 const workoutEditor = useWorkoutEditorStore()
 
 const exercises = ref<ExerciseOut[]>([])
@@ -171,7 +169,7 @@ const derivedMuscleGroups = computed(() =>
 // nuevo que contar
 function onRecorded(records: PersonalRecordOut[]) {
   if (!records.length) return
-  toast.push('ember', t('workout.retroPrs', { n: records.length }))
+  toast.warning( t('workout.retroPrs', { n: records.length }))
 }
 
 // item 9: aquí SIEMPRE dispara (nunca hay celebración de PR con la que

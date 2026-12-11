@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,7 +8,6 @@ import { createMuscleGroup, deleteMuscleGroup, listMuscleGroups, updateMuscleGro
 import { toastApiError } from '@/utils/apiErrors'
 import { groupRune } from '@/lib/runeResolve'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
@@ -28,7 +28,6 @@ withDefaults(defineProps<{ frameless?: boolean }>(), { frameless: false })
 
 const { t } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 const groups = ref<MuscleGroupOut[]>([])
 
@@ -132,7 +131,7 @@ async function submitGroup() {
     })
     createGroupOpen.value = false
     await loadGroups()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   } finally {
@@ -164,7 +163,7 @@ async function submitEditGroup() {
     })
     editGroupOpen.value = false
     await loadGroups()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   } finally {
@@ -184,7 +183,7 @@ async function confirmDelete() {
   try {
     await deleteMuscleGroup(deleteId.value)
     await loadGroups()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }

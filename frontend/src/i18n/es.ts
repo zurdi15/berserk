@@ -478,10 +478,12 @@ export const es = {
       max_volume: 'Volumen Máx',
     },
     tabs: {
+      label: 'Secciones de progreso',
       training: 'Entrenos',
       body: 'Cuerpo',
     },
     metric: {
+      label: 'Métrica del gráfico',
       weight: 'Peso',
       volume: 'Volumen',
       est1rm: 'Est. 1RM',
@@ -507,6 +509,7 @@ export const es = {
     hasData: 'Con datos',
     noSeries: 'Aún no hay datos de este ejercicio',
     records: 'Récords',
+    kindFilterLabel: 'Tipo de récord',
     noRecords: 'Sin récords aún',
     distribution: 'Distribución muscular',
     // STATS-CLARITY: la fuente real (services/progress.py muscle_distribution,

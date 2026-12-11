@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,7 +8,6 @@ import { createRoutine, deleteRoutineImage, listExercises, listMuscleGroups, rep
 import { toastApiError } from '@/utils/apiErrors'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkButton from '@/lib/BkButton.vue'
@@ -27,7 +27,6 @@ const emit = defineEmits<{ close: [] }>()
 
 const { t } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 // kg es el canónico en el store/API; el stepper de peso objetivo se muestra y
 // edita en la unidad del usuario (ver frontend/src/utils/units.ts)
@@ -451,7 +450,7 @@ function swapEditingMember(index: number, newExerciseId: number) {
 
 async function saveRoutine() {
   if (!name.value.trim()) {
-    toast.push('error', t('routines.nameRequired'))
+    toast.danger( t('routines.nameRequired'))
     return
   }
 

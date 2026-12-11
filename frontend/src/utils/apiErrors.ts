@@ -1,6 +1,6 @@
+import { toast } from 'audhumla'
 import { ApiError, OfflineError } from '@/api/client'
 import { i18n } from '@/i18n'
-import { useToastStore } from '@/stores/toast'
 
 // item (v0.4.0): tres niveles de fallback, nunca directo a "Algo ha
 // fallado" — 1) el slug específico (ya sea uno del backend o uno reconstruido
@@ -14,7 +14,7 @@ import { useToastStore } from '@/stores/toast'
 // "habría que mejorar mucho los toast de error").
 export function toastApiError(error: unknown) {
   const message = resolveApiErrorMessage(error)
-  useToastStore().push('error', message)
+  toast.danger( message)
 }
 
 // v0.40.2: mensajes por código HTTP para respuestas SIN slug del backend —

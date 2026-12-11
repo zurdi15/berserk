@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -16,12 +17,10 @@ import BkSelect from '@/lib/BkSelect.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { useAthleteStore } from '@/stores/athlete'
-import { useToastStore } from '@/stores/toast'
 
 const { t } = useI18n()
 const router = useRouter()
 const athlete = useAthleteStore()
-const toast = useToastStore()
 
 const givenUsers = ref<UserOut[]>([])
 const receivedUsers = ref<UserOut[]>([])
@@ -89,7 +88,7 @@ async function handleGrant() {
     const sharing = await getSharing()
     givenUsers.value = sharing.given
     receivedUsers.value = sharing.received
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     if (error instanceof ApiError) {
       if (error.slug === 'user_not_found' || error.slug === 'cannot_share_self' || error.slug === 'already_shared') {
@@ -119,7 +118,7 @@ async function confirmRevoke() {
     const sharing = await getSharing()
     givenUsers.value = sharing.given
     receivedUsers.value = sharing.received
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }

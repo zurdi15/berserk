@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTabs } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +9,6 @@ import { useDisplayUnits } from '@/composables/useDisplayUnits'
 import BkAnimatedNumber from '@/lib/BkAnimatedNumber.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkTabs from '@/lib/BkTabs.vue'
 import { parseUtc } from '@/utils/datetime'
 import { formatWeight, formatWeightInt } from '@/utils/units'
 
@@ -80,7 +80,7 @@ function formatAchievedDate(dateStr: string): string {
          (kinds mezclados). item 3 (v0.4.2): con un kind concreto activo el
          selector YA lo dice, así que la etiqueta de kind por fila (debajo)
          se oculta para no repetirlo; solo en Todos se muestra -->
-    <BkTabs class="shrink-0" v-model="kindFilter" :tabs="kindTabs" />
+    <AuTabs class="shrink-0" v-model="kindFilter" :tabs="kindTabs" :label="t('progress.kindFilterLabel')" />
 
     <BkEmpty v-if="!filteredRecords.length" :message="t('progress.noRecords')" />
     <div v-else class="space-y-2" data-testid="pr-list">

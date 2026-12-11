@@ -13,7 +13,7 @@ vi.mock('@/api/auth', () => ({
 import * as authApi from '@/api/auth'
 import { ApiError, setUnauthorizedHandler } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import { router } from '../index'
 
 describe('cold-boot race with 401 handler', () => {
@@ -46,7 +46,7 @@ describe('cold-boot race with 401 handler', () => {
   })
 
   it('does not double toast when init fails navigating to login', async () => {
-    const toastStore = useToastStore()
+    const toastStore = shownToasts()
     const initialToastCount = toastStore.toasts.length
 
     vi.mocked(authApi.getStatus).mockRejectedValue(new ApiError(500, 'generic'))

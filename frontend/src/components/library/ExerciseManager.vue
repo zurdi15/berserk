@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuStepper } from 'audhumla'
+import { AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -13,7 +13,6 @@ import { imageFramingStyle } from '@/utils/imageFraming'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { foldSearchText } from '@/utils/searchFold'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkButton from '@/lib/BkButton.vue'
@@ -34,7 +33,6 @@ import { useExerciseNotes } from '@/composables/useExerciseNotes'
 
 const { t } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 const exercises = ref<ExerciseOut[]>([])
 const muscleGroups = ref<MuscleGroupOut[]>([])
@@ -451,7 +449,7 @@ async function submitForm() {
     imagePreviewUrl.value = null
     formOpen.value = false
     await loadAll()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   } finally {
@@ -471,7 +469,7 @@ async function confirmDelete() {
   try {
     await deleteExercise(deleteId.value)
     await loadAll()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }

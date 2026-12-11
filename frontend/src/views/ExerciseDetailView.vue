@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuTabs } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -33,7 +34,6 @@ import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkTabs from '@/lib/BkTabs.vue'
 import { groupRune, primaryMuscleGroup, primaryRune } from '@/lib/runeResolve'
 import { useAthleteStore } from '@/stores/athlete'
 import { toastApiError } from '@/utils/apiErrors'
@@ -201,7 +201,7 @@ function goBack() {
       </div>
 
       <div v-if="series.length" class="bk-slab p-4 space-y-3" :style="{ '--bk-stagger-i': 2 }">
-        <BkTabs v-model="metric" :tabs="metricTabs" />
+        <AuTabs v-model="metric" :tabs="metricTabs" :label="t('progress.metric.label')" />
         <RangeChips v-model="chartRange" />
         <BkChart
           v-if="chartPoints.length"

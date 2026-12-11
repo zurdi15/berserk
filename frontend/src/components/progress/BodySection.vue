@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuDateField, AuField } from 'audhumla'
+import { AuDateField, AuField, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -14,7 +14,6 @@ import { displayToKg, formatWeight, kgToDisplay } from '@/utils/units'
 import { useAthleteStore } from '@/stores/athlete'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import { updateSettings } from '@/api/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkButton from '@/lib/BkButton.vue'
@@ -26,7 +25,6 @@ import BkSheet from '@/lib/BkSheet.vue'
 const { t } = useI18n()
 const athlete = useAthleteStore()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 // v0.11.0 (zurdi: "objetivos de peso — pantalla de bienvenida de gordito, de
 // cuánto te queda para tu objetivo al añadir un peso"): objetivo de peso
@@ -80,9 +78,9 @@ function goalProgressToast(weightKg: number) {
   if (goalKg.value == null) return
   const remaining = Math.round((weightKg - goalKg.value) * 10) / 10
   if (Math.abs(remaining) <= 0.1) {
-    toast.push('ember', t('body.goalReached'))
+    toast.warning( t('body.goalReached'))
   } else {
-    toast.push('info', t('body.goalRemaining', { amount: formatWeight(Math.abs(remaining), units.value) }))
+    toast.info( t('body.goalRemaining', { amount: formatWeight(Math.abs(remaining), units.value) }))
   }
 }
 

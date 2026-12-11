@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -13,7 +14,6 @@ import * as outbox from '@/offline/outbox'
 import { useActiveWorkoutStore } from '@/stores/activeWorkout'
 import { useAuthStore } from '@/stores/auth'
 import { useRestTimerStore } from '@/stores/restTimer'
-import { useToastStore } from '@/stores/toast'
 import NativeAlarmOverlay from '@/components/shell/NativeAlarmOverlay.vue'
 import { bootSplashActive, runBootSplash } from '@/utils/bootSplash'
 import { checkNativeShellUpdate, ensureNativeNotificationPermission, isNativeShell } from '@/utils/nativeShell'
@@ -231,13 +231,13 @@ onMounted(() => {
   // aviso de fin de descanso
   if (isNativeShell()) {
     void ensureNativeNotificationPermission().then((granted) => {
-      if (!granted) useToastStore().push('error', t('app.notificationsDenied'))
+      if (!granted) toast.danger( t('app.notificationsDenied'))
     })
     // v0.16.0 (zurdi: "que la propia apk te avise para actualizarse"): el
     // bundle (siempre al día, viene del servidor) detecta un shell viejo y
     // avisa; la descarga vive en Perfil → Sistema (SettingsCard)
     void checkNativeShellUpdate(appVersion).then(({ available }) => {
-      if (available) useToastStore().push('info', t('app.shellUpdateAvailable'))
+      if (available) toast.info( t('app.shellUpdateAvailable'))
     })
   }
 
@@ -248,9 +248,9 @@ onMounted(() => {
   })
   disposeDrained = outbox.onDrained(async ({ synced, conflicts }) => {
     if (conflicts > 0) {
-      useToastStore().push('error', t('offline.syncConflicts', { n: conflicts }))
+      toast.danger( t('offline.syncConflicts', { n: conflicts }))
     } else if (synced > 0) {
-      useToastStore().push('info', t('offline.synced'))
+      toast.info( t('offline.synced'))
     }
     // el snapshot local puede tener ids temporales: con la cola vacía, el
     // servidor ya es la verdad completa

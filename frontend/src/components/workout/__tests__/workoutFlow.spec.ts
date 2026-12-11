@@ -20,7 +20,7 @@ vi.mock('@/utils/timerNotification', () => ({
 
 import { createI18nInstance } from '@/i18n'
 import { useRestTimerStore } from '@/stores/restTimer'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import { restFor } from '../rest'
 import WorkoutExerciseCard from '../WorkoutExerciseCard.vue'
 
@@ -349,7 +349,7 @@ describe('WorkoutExerciseCard', () => {
     })
 
     it('a rejected logSet surfaces a toast and leaves the drawer open and usable', async () => {
-      const toast = useToastStore()
+      const toast = shownToasts()
       const actions = makeActions({ logSet: vi.fn().mockRejectedValueOnce(new Error('network down')) })
       mountCard({ actions })
       await openDrawer(20)
@@ -1424,7 +1424,7 @@ describe('WorkoutExerciseCard', () => {
   })
 
   it('a rejected reorder (move-down) surfaces a toast instead of failing silently', async () => {
-    const toast = useToastStore()
+    const toast = shownToasts()
     const actions = makeActions({ reorder: vi.fn().mockRejectedValueOnce(new Error('conflict')) })
 
     mountCard({ actions, exerciseIds: [20, 30] })

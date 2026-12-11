@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { WorkoutOut } from '@/api/domain'
 import { createRoutine, deleteRoutine, replaceRoutineExercises } from '@/api/domain'
 import { toastApiError } from '@/utils/apiErrors'
-import { useToastStore } from '@/stores/toast'
 import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -18,7 +18,6 @@ const props = defineProps<{ open: boolean; workout: WorkoutOut }>()
 const emit = defineEmits<{ close: [] }>()
 
 const { t } = useI18n()
-const toast = useToastStore()
 
 const name = ref('')
 const saving = ref(false)
@@ -49,7 +48,7 @@ async function save() {
     // rutina sin ejercicios (entreno vacío): createRoutine ya basta, un PUT
     // con lista vacía sería un no-op redundante
     if (items.length) await replaceRoutineExercises(routine.id, items)
-    toast.push('info', t('workout.savedAsRoutine'))
+    toast.info( t('workout.savedAsRoutine'))
     emit('close')
   } catch (error) {
     if (createdRoutineId != null) {

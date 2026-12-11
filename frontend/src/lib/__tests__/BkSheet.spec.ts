@@ -4,9 +4,7 @@ import { nextTick } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '../../i18n'
-import { useToastStore } from '../../stores/toast'
 import BkSheet from '../BkSheet.vue'
-import BkToast from '../BkToast.vue'
 
 describe('BkSheet', () => {
   let trigger: HTMLButtonElement | null = null
@@ -183,70 +181,6 @@ describe('BkSheet', () => {
     )
 
     wrapper.unmount()
-  })
-})
-
-describe('BkToast', () => {
-  let wrapper: VueWrapper | null = null
-
-  beforeEach(() => {
-    setActivePinia(createPinia())
-  })
-
-  afterEach(() => {
-    wrapper?.unmount()
-    wrapper = null
-    vi.useRealTimers()
-  })
-
-  it('pauses auto-dismiss on hover and resumes it on mouse leave', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-    const store = useToastStore()
-    wrapper = mount(BkToast, {
-      attachTo: document.body,
-      global: { plugins: [createI18nInstance()] },
-    })
-
-    store.push('info', 'hola')
-    await nextTick()
-    expect(document.querySelector('output')).not.toBeNull()
-
-    const toastEl = document.querySelector('output') as HTMLElement
-    toastEl.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
-    await nextTick()
-
-    vi.advanceTimersByTime(5000)
-    await nextTick()
-    expect(document.querySelector('output')).not.toBeNull()
-
-    toastEl.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
-    await nextTick()
-
-    vi.advanceTimersByTime(4000)
-    await nextTick()
-    expect(document.querySelector('output')).toBeNull()
-  })
-
-  it('renders a focusable dismiss button that dismisses the toast on click', async () => {
-    const store = useToastStore()
-    const dismissSpy = vi.spyOn(store, 'dismiss')
-    wrapper = mount(BkToast, {
-      attachTo: document.body,
-      global: { plugins: [createI18nInstance()] },
-    })
-
-    store.push('error', 'boom')
-    await nextTick()
-    const toastId = store.toasts[0].id
-
-    const dismissButton = document.querySelector('button[aria-label="Cerrar aviso"]') as HTMLButtonElement
-    expect(dismissButton).not.toBeNull()
-
-    dismissButton.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-    await nextTick()
-
-    expect(dismissSpy).toHaveBeenCalledWith(toastId)
-    expect(document.querySelector('output')).toBeNull()
   })
 })
 

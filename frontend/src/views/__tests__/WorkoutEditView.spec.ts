@@ -41,7 +41,7 @@ vi.mock('@/api/domain', () => ({
 
 import * as domain from '@/api/domain'
 import { createI18nInstance } from '@/i18n'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import { useWorkoutEditorStore } from '@/stores/workoutEditor'
 import WorkoutEditView from '../WorkoutEditView.vue'
 
@@ -138,7 +138,7 @@ describe('WorkoutEditView', () => {
         { id: 10, exercise_id: 5, kind: 'est_1rm', value: 100, achieved_at: '2026-07-20T12:00:00' },
       ],
     } as never)
-    const toast = useToastStore()
+    const toast = shownToasts()
 
     wrapper = build()
     await flushPromises()
@@ -157,7 +157,7 @@ describe('WorkoutEditView', () => {
       set: { id: 101, set_number: 1, reps: 8, weight_kg: 20, duration_seconds: null, distance_m: null, is_warmup: false, rpe: null, completed_at: 'x' },
       new_records: [],
     } as never)
-    const toast = useToastStore()
+    const toast = shownToasts()
 
     wrapper = build()
     await flushPromises()

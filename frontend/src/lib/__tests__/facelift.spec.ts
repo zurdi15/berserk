@@ -6,7 +6,6 @@ import BkChip from '../BkChip.vue'
 import BkHero from '../BkHero.vue'
 import BkListRow from '../BkListRow.vue'
 import BkMedia from '../BkMedia.vue'
-import BkSegmentedProgress from '../BkSegmentedProgress.vue'
 
 // primitivas nuevas del facelift — ver el plan del rediseño: BkChip extrae
 // el chip inline repetido, BkMedia es la pieza "fotos protagonistas" con
@@ -135,39 +134,6 @@ describe('BkHero', () => {
     expect(wrapper.classes()).toContain('bk-hero-backdrop')
     expect(wrapper.classes()).not.toContain('bk-hero-island')
     expect(wrapper.html()).toContain('from-scrim')
-  })
-})
-
-describe('BkSegmentedProgress', () => {
-  const segments = [
-    { done: 2, total: 2, label: 'Calentamiento' },
-    { done: 1, total: 4, label: 'Fuerza' },
-  ]
-
-  it('is a progressbar over the summed totals', () => {
-    const wrapper = mount(BkSegmentedProgress, { props: { segments, current: 1 } })
-    expect(wrapper.attributes('role')).toBe('progressbar')
-    expect(wrapper.attributes('aria-valuenow')).toBe('3')
-    expect(wrapper.attributes('aria-valuemax')).toBe('6')
-  })
-
-  it('renders one button per segment with the configurable testid prefix and emits select', async () => {
-    const wrapper = mount(BkSegmentedProgress, {
-      props: { segments, current: 0, testidPrefix: 'block-step' },
-    })
-    const second = wrapper.find('[data-testid="block-step-1"]')
-    expect(second.exists()).toBe(true)
-    await second.trigger('click')
-    expect(wrapper.emitted('select')![0]).toEqual([1])
-  })
-
-  it('marks only the current segment as pressed and fills fractions', () => {
-    const wrapper = mount(BkSegmentedProgress, { props: { segments, current: 1 } })
-    const buttons = wrapper.findAll('button')
-    expect(buttons[0].attributes('aria-pressed')).toBe('false')
-    expect(buttons[1].attributes('aria-pressed')).toBe('true')
-    expect(buttons[0].html()).toContain('width: 100%')
-    expect(buttons[1].html()).toContain('width: 25%')
   })
 })
 

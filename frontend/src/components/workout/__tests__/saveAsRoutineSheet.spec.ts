@@ -10,7 +10,7 @@ vi.mock('@/api/domain', () => ({
 
 import * as domain from '@/api/domain'
 import { createI18nInstance } from '@/i18n'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import SaveAsRoutineSheet from '../SaveAsRoutineSheet.vue'
 
 const workout = {
@@ -69,7 +69,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
   it('creates the routine and replaces its exercises with the mapped payload, then closes', async () => {
     vi.mocked(domain.createRoutine).mockResolvedValue({ id: 42, name: 'x', description: null, rune: null, color: null, exercises: [] } as never)
     vi.mocked(domain.replaceRoutineExercises).mockResolvedValue({} as never)
-    const toast = useToastStore()
+    const toast = shownToasts()
 
     wrapper = build()
     const input = byTestId('save-as-routine-sheet').querySelector('input') as HTMLInputElement
@@ -91,7 +91,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
 
   it('a rejected createRoutine surfaces a toast and does not close the sheet', async () => {
     vi.mocked(domain.createRoutine).mockRejectedValueOnce(new Error('boom'))
-    const toast = useToastStore()
+    const toast = shownToasts()
 
     wrapper = build()
     await byTestId('save-as-routine-confirm').click()
@@ -116,7 +116,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
       vi.mocked(domain.createRoutine).mockResolvedValue({ id: 42, name: 'x', description: null, rune: null, color: null, exercises: [] } as never)
       vi.mocked(domain.replaceRoutineExercises).mockRejectedValueOnce(new Error('422 invalid'))
       vi.mocked(domain.deleteRoutine).mockResolvedValue(undefined as never)
-      const toast = useToastStore()
+      const toast = shownToasts()
 
       wrapper = build()
       await byTestId('save-as-routine-confirm').click()
@@ -131,7 +131,7 @@ describe('SaveAsRoutineSheet (item 5)', () => {
       vi.mocked(domain.createRoutine).mockResolvedValue({ id: 42, name: 'x', description: null, rune: null, color: null, exercises: [] } as never)
       vi.mocked(domain.replaceRoutineExercises).mockRejectedValueOnce(new Error('422 invalid'))
       vi.mocked(domain.deleteRoutine).mockRejectedValueOnce(new Error('delete also failed'))
-      const toast = useToastStore()
+      const toast = shownToasts()
 
       wrapper = build()
       await byTestId('save-as-routine-confirm').click()

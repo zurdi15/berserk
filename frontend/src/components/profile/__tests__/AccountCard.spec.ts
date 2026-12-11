@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import { USER_COLOR_SWATCHES } from '@/tokens/userColors'
 import AccountCard from '../AccountCard.vue'
 
@@ -109,7 +109,7 @@ describe('AccountCard', () => {
 
       expect(updateSettings).toHaveBeenCalledWith({ username: 'berserker' })
       expect(useAuthStore().user?.username).toBe('berserker')
-      expect(useToastStore().toasts.length).toBeGreaterThan(0)
+      expect(shownToasts().toasts.length).toBeGreaterThan(0)
     })
 
     it('trims surrounding whitespace before sending', async () => {

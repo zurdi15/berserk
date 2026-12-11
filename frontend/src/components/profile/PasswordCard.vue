@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,10 +10,8 @@ import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import BkCard from '@/lib/BkCard.vue'
 import BkField from '@/lib/BkField.vue'
 import BkButton from '@/lib/BkButton.vue'
-import { useToastStore } from '@/stores/toast'
 
 const { t } = useI18n()
-const toast = useToastStore()
 
 const currentPassword = ref('')
 const newPassword = ref('')
@@ -56,7 +55,7 @@ async function handleChangePassword() {
     currentPassword.value = ''
     newPassword.value = ''
     repeatPassword.value = ''
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     if (error instanceof ApiError && error.slug === 'wrong_password') {
       passwordError.value = t('errors.wrong_password')

@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '@/i18n'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import PasswordCard from '../PasswordCard.vue'
 
 vi.mock('@/api/auth', () => ({
@@ -52,7 +52,7 @@ describe('PasswordCard', () => {
     expect(changePassword).toHaveBeenCalledWith('oldpass', 'newpass1')
 
     // Verify toast was pushed
-    const toast = useToastStore()
+    const toast = shownToasts()
     expect(toast.toasts.length).toBeGreaterThan(0)
   })
 

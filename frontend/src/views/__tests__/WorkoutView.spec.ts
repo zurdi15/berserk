@@ -37,7 +37,7 @@ import { createI18nInstance } from '@/i18n'
 import { useActiveWorkoutStore } from '@/stores/activeWorkout'
 import { useAuthStore } from '@/stores/auth'
 import { useRestTimerStore } from '@/stores/restTimer'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import WorkoutExerciseCard from '@/components/workout/WorkoutExerciseCard.vue'
 import WorkoutView from '../WorkoutView.vue'
 
@@ -118,7 +118,7 @@ describe('WorkoutView', () => {
       await flushPromises()
 
       expect(wrapper.find('[data-testid="block-stepper"]').exists()).toBe(true)
-      expect(wrapper.findAll('[data-testid^="block-step-"]')).toHaveLength(2)
+      expect(wrapper.findAll('[data-segment]')).toHaveLength(2)
       // step 0 (Empuje): 2 cards visibles, la de Tirón no
       expect(wrapper.findAllComponents(WorkoutExerciseCard)).toHaveLength(2)
 
@@ -258,7 +258,7 @@ describe('WorkoutView', () => {
       const wrapper = build()
       await flushPromises()
 
-      const chips = wrapper.findAll('[data-testid^="block-step-"]')
+      const chips = wrapper.findAll('[data-segment]')
       expect(chips).toHaveLength(3)
       // facelift: los steps son segmentos de progreso — el nombre del bloque
       // viaja en aria-label, no como texto visible
@@ -1214,7 +1214,7 @@ describe('WorkoutView', () => {
         set: { id: 1, set_number: 1, reps: null, weight_kg: null, duration_seconds: 1800, distance_m: 5000, is_warmup: false, rpe: null, completed_at: 'x' },
         new_records: [],
       } as never)
-      const toast = useToastStore()
+      const toast = shownToasts()
 
       wrapper = mountLiveWithStorage(storage)
       await flushPromises()
@@ -1280,7 +1280,7 @@ describe('WorkoutView', () => {
         JSON.stringify({ endsAt: Date.now() - 5_000, workoutId: 1, workoutExerciseId: 20, targetSeconds: 1800 }),
       )
       vi.mocked(domain.logSet).mockRejectedValue(new ApiError(404, 'not_found'))
-      const toast = useToastStore()
+      const toast = shownToasts()
 
       wrapper = mountLiveWithStorage(storage)
       await flushPromises()
@@ -1296,7 +1296,7 @@ describe('WorkoutView', () => {
         JSON.stringify({ endsAt: Date.now() - 5_000, workoutId: 1, workoutExerciseId: 20, targetSeconds: 1800 }),
       )
       vi.mocked(domain.logSet).mockRejectedValue(new ApiError(500, 'generic'))
-      const toast = useToastStore()
+      const toast = shownToasts()
 
       wrapper = mountLiveWithStorage(storage)
       await flushPromises()
@@ -1559,8 +1559,8 @@ describe('WorkoutView v0.38.0: ejercicio actual', () => {
 
     expect(wrapper.get('[data-testid="block-title"]').text()).toContain('1/2 ejercicios')
     expect(wrapper.get('[role="progressbar"]').attributes('aria-valuenow')).toBe('1')
-    // y el fill del segmento se anima hasta su ancho (bk-fill-animate)
-    expect(wrapper.find('[role="progressbar"] .bk-fill-animate').exists()).toBe(true)
+    // y el fill del segmento se anima hasta su escala (transition-transform)
+    expect(wrapper.find('[role="progressbar"] .transition-transform').exists()).toBe(true)
     wrapper.unmount()
   })
 

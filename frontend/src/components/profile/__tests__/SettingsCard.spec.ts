@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createI18nInstance } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
+import { shownToasts } from '@/test/toasts'
 import SettingsCard from '../SettingsCard.vue'
 
 vi.mock('@/api/auth', () => ({
@@ -73,7 +73,7 @@ describe('SettingsCard', () => {
 
     expect(updateSettings).toHaveBeenCalledWith({ units: 'lb' })
 
-    const toast = useToastStore()
+    const toast = shownToasts()
     expect(toast.toasts.length).toBeGreaterThan(0)
   })
 

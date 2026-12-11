@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -20,7 +21,6 @@ import { parseUtc } from '@/utils/datetime'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import { ApiError } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import { useToastStore } from '@/stores/toast'
 import BkCard from '@/lib/BkCard.vue'
 import BkField from '@/lib/BkField.vue'
 import BkCheck from '@/lib/BkCheck.vue'
@@ -32,7 +32,6 @@ import ColorSwatchPicker from '@/lib/ColorSwatchPicker.vue'
 
 const { t } = useI18n()
 const auth = useAuthStore()
-const toast = useToastStore()
 
 // Users section
 const users = ref<UserOut[]>([])
@@ -146,7 +145,7 @@ async function handleCreateUser() {
     createIsAdmin.value = false
     createUserOpen.value = false
     await loadUsers()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     if (error instanceof ApiError && error.slug === 'username_taken') {
       createError.value = t(`errors.${error.slug}`)
@@ -194,7 +193,7 @@ async function confirmEditUser() {
     })
     editUserOpen.value = false
     await loadUsers()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     if (error instanceof ApiError && error.slug === 'username_taken') {
       editError.value = t(`errors.${error.slug}`)
@@ -218,7 +217,7 @@ async function confirmDeleteUser() {
   try {
     await adminDeleteUser(deleteUserId.value)
     await loadUsers()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }
@@ -242,7 +241,7 @@ async function handleCopyToken() {
 
   try {
     await navigator.clipboard.writeText(redeemUrl(newToken.value))
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch {
     // Silently fail if clipboard is not available
   }
@@ -260,7 +259,7 @@ async function confirmDeleteInvite() {
   try {
     await adminDeleteInvite(deleteInviteId.value)
     await loadInvites()
-    toast.push('info', t('common.saved'))
+    toast.info( t('common.saved'))
   } catch (error) {
     toastApiError(error)
   }
@@ -291,7 +290,7 @@ async function confirmRestore() {
   try {
     await restoreBackup(restoreFile.value)
     restoreConfirmOpen.value = false
-    toast.push('info', t('admin.backup.restoreSuccess'))
+    toast.info( t('admin.backup.restoreSuccess'))
     // la DB restaurada decide quién sigue con sesión: recargar es la única
     // forma fiable de que el resto de la app vea el estado nuevo de golpe
     window.location.reload()

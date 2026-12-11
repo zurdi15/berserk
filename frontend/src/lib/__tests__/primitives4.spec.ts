@@ -5,101 +5,12 @@ import { createI18nInstance } from '@/i18n'
 import { core } from '@/tokens'
 import BkChart from '../BkChart.vue'
 import BkHeatmap from '../BkHeatmap.vue'
-import BkTabs from '../BkTabs.vue'
 
 // Mock uPlot module
 vi.mock('uplot', () => ({
   default: vi.fn(),
   tzDate: vi.fn((date: Date) => date),
 }))
-
-describe('BkTabs', () => {
-  const tabs = [
-    { value: 'a', label: 'A' },
-    { value: 'b', label: 'B' },
-  ]
-
-  it('selects by click and arrows', async () => {
-    const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-    await wrapper.findAll('[role="tab"]')[1].trigger('click')
-    expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual(['b'])
-    await wrapper.find('[role="tablist"]').trigger('keydown', { key: 'ArrowRight' })
-    expect(wrapper.emitted('update:modelValue')!.at(-1)).toEqual(['b'])
-  })
-
-  it('marks aria-selected', () => {
-    const wrapper = mount(BkTabs, { props: { modelValue: 'b', tabs } })
-    expect(wrapper.findAll('[role="tab"]')[1].attributes('aria-selected')).toBe('true')
-  })
-
-  describe('item 2 (v0.3.2): compact at phone widths, no elastic scroll feel', () => {
-    it('tabs are compact below sm (px-2, text-2xs) and normal from sm (px-3, text-sm) — see the fit arithmetic comment in BkTabs.vue', () => {
-      const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-      for (const tabEl of wrapper.findAll('[role="tab"]')) {
-        expect(tabEl.classes()).toEqual(
-          expect.arrayContaining(['px-2', 'sm:px-3', 'text-2xs', 'sm:text-sm']),
-        )
-      }
-    })
-
-    it('the tablist kills the elastic overscroll feel (overscroll-x-contain) without dropping the overflow-x-auto safety valve', () => {
-      const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-      const tablist = wrapper.get('[role="tablist"]')
-      expect(tablist.classes()).toContain('overscroll-x-contain')
-      expect(tablist.classes()).toContain('overflow-x-auto')
-    })
-
-    it('never risks page-widening: the tablist itself absorbs any overflow (overflow-x-auto) and each tab stays non-shrinking/non-wrapping inside it — the same containment that fixed the original phase-4 bug (c111487)', () => {
-      const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-      const tablist = wrapper.get('[role="tablist"]')
-      expect(tablist.classes()).toContain('overflow-x-auto')
-      for (const tabEl of wrapper.findAll('[role="tab"]')) {
-        expect(tabEl.classes()).toEqual(expect.arrayContaining(['shrink-0', 'whitespace-nowrap']))
-      }
-    })
-  })
-
-  // item 3c: jsdom/happy-dom no hace layout real, así que scrollIntoView no
-  // mueve nada de verdad — se espía el prototipo y se comprueba que SE LLAMA
-  // con los argumentos correctos, incondicional (sin guardas)
-  describe('auto-scroll on tab activation (item 3c)', () => {
-    let scrollSpy: ReturnType<typeof vi.spyOn>
-
-    beforeEach(() => {
-      scrollSpy = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
-      vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
-    })
-
-    afterEach(() => vi.restoreAllMocks())
-
-    it('click: scrolls the clicked tab into view smoothly', async () => {
-      const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-      const tabButtons = wrapper.findAll('[role="tab"]')
-      await tabButtons[1].trigger('click')
-
-      expect(scrollSpy).toHaveBeenCalledWith({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
-      expect(scrollSpy.mock.instances[0]).toBe(tabButtons[1].element)
-    })
-
-    it('keyboard move: scrolls the newly-active tab into view smoothly', async () => {
-      const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-      const tabButtons = wrapper.findAll('[role="tab"]')
-      await wrapper.find('[role="tablist"]').trigger('keydown', { key: 'ArrowRight' })
-      await wrapper.vm.$nextTick()
-
-      expect(scrollSpy).toHaveBeenCalledWith({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
-      expect(scrollSpy.mock.instances[0]).toBe(tabButtons[1].element)
-    })
-
-    it('respects reduced-motion: uses behavior "auto" instead of "smooth" when matchMedia matches', async () => {
-      vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
-      const wrapper = mount(BkTabs, { props: { modelValue: 'a', tabs } })
-      await wrapper.findAll('[role="tab"]')[1].trigger('click')
-
-      expect(scrollSpy).toHaveBeenCalledWith({ inline: 'nearest', block: 'nearest', behavior: 'auto' })
-    })
-  })
-})
 
 describe('BkHeatmap', () => {
   it('renders correct cell count', () => {
