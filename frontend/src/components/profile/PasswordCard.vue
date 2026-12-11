@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +8,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { ApiError } from '@/api/client'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import BkCard from '@/lib/BkCard.vue'
-import BkField from '@/lib/BkField.vue'
 
 const { t } = useI18n()
 
@@ -70,32 +69,17 @@ async function handleChangePassword() {
 <template>
   <BkCard :title="$t('profile.password')">
     <div class="space-y-4">
-      <BkField
-        v-model="currentPassword"
-        type="password"
-        :label="$t('profile.currentPassword')"
-        :error="passwordError"
-        autocomplete="current-password"
-        data-testid="current-password-field"
-      />
+      <AuField :label="$t('profile.currentPassword')" :error="passwordError" label-inside data-testid="current-password-field">
+        <AuInput v-model="currentPassword" type="password" autocomplete="current-password" />
+      </AuField>
 
-      <BkField
-        v-model="newPassword"
-        type="password"
-        :label="$t('profile.newPassword')"
-        :error="newPasswordError"
-        autocomplete="new-password"
-        data-testid="new-password-field"
-      />
+      <AuField :label="$t('profile.newPassword')" :error="newPasswordError" label-inside data-testid="new-password-field">
+        <AuInput v-model="newPassword" type="password" autocomplete="new-password" />
+      </AuField>
 
-      <BkField
-        v-model="repeatPassword"
-        type="password"
-        :label="$t('profile.repeatPassword')"
-        :error="repeatPasswordError"
-        autocomplete="new-password"
-        data-testid="repeat-password-field"
-      />
+      <AuField :label="$t('profile.repeatPassword')" :error="repeatPasswordError" label-inside data-testid="repeat-password-field">
+        <AuInput v-model="repeatPassword" type="password" autocomplete="new-password" />
+      </AuField>
 
       <AuButton variant="primary" size="lg"
         :loading="isLoading"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +11,6 @@ import { useAuthStore } from '@/stores/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkCheck from '@/lib/BkCheck.vue'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { FUTHARK_RUNE_NAMES, type RuneName } from '@/lib/runes'
 import { normalizeSupersets, supersetLabels, type SupersetValue } from '@/lib/supersets'
@@ -524,17 +523,14 @@ watch(
   <BkSheet :open="open" :title="routine ? $t('routines.editRoutine') : $t('routines.newRoutine')" @close="emit('close')">
     <div class="space-y-4">
       <!-- Name Field -->
-      <BkField
-        v-model="name"
-        :label="$t('routines.name')"
-      />
+      <AuField :label="$t('routines.name')" label-inside>
+        <AuInput v-model="name" />
+      </AuField>
 
       <!-- Description Field -->
-      <BkField
-        v-model="description"
-        :label="$t('routines.description')"
-        type="text"
-      />
+      <AuField :label="$t('routines.description')" label-inside>
+        <AuInput v-model="description" type="text" />
+      </AuField>
 
       <!-- v0.20.x: imagen de la rutina (solo editando) — el hero de Hoy y
            el pre-inicio la usan; sin ella manda la runa -->
@@ -771,11 +767,9 @@ watch(
              asignación), al confirmar esa fila se MUEVE al bloque nuevo -->
         <BkSheet :open="newBlockOpen" :title="$t('routines.newBlock')" @close="closeNewBlock">
           <div class="space-y-4" data-testid="new-block-sheet">
-            <BkField
-              v-model="newBlockName"
-              :label="$t('routines.blockName')"
-              data-testid="new-block-name-field"
-            />
+            <AuField :label="$t('routines.blockName')" label-inside data-testid="new-block-name-field">
+              <AuInput v-model="newBlockName" />
+            </AuField>
             <p class="text-xs text-ink-faint">
               {{ $t(newBlockForRowId !== null ? 'routines.newBlockAssignHint' : 'routines.newBlockHint') }}
             </p>
@@ -797,11 +791,9 @@ watch(
           @close="blockEditFor = null"
         >
           <div class="space-y-4" data-testid="block-edit-sheet">
-            <BkField
-              v-model="blockNameDraft"
-              :label="$t('routines.blockName')"
-              data-testid="block-rename-field"
-            />
+            <AuField :label="$t('routines.blockName')" label-inside data-testid="block-rename-field">
+              <AuInput v-model="blockNameDraft" />
+            </AuField>
             <AuButton variant="primary" size="lg"
               block
               :disabled="!blockNameDraft.trim()"

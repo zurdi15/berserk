@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +8,6 @@ import { ApiError } from '@/api/client'
 import { toastApiError } from '@/utils/apiErrors'
 import { isUsernameValid, usernameErrorKey } from '@/utils/usernameValidation'
 import BkCard from '@/lib/BkCard.vue'
-import BkField from '@/lib/BkField.vue'
 import ColorSwatchPicker from '@/lib/ColorSwatchPicker.vue'
 import AvatarPicker from './AvatarPicker.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -88,14 +87,9 @@ async function pickColor(value: string | null) {
              placeholder nunca se ve y sin esto la caja no dice qué es. Mismo
              marcado que la etiqueta de ColorSwatchPicker, aquí al lado. -->
         <span class="block text-sm text-ink-muted">{{ $t('profile.username') }}</span>
-        <BkField
-          v-model="username"
-          :label="$t('profile.username')"
-          :error="usernameError"
-          autocomplete="username"
-          data-testid="username-field"
-          @update:model-value="usernameServerError = ''"
-        />
+        <AuField :label="$t('profile.username')" :error="usernameError" label-inside data-testid="username-field">
+          <AuInput v-model="username" autocomplete="username" @update:model-value="usernameServerError = ''" />
+        </AuField>
         <AuButton variant="secondary"
           block
           :loading="usernameSaving"

@@ -343,9 +343,14 @@ body::before {
   }
 }
 
-:focus-visible {
-  outline: 2px solid var(--bk-accent-aurora);
-  outline-offset: 2px;
+/* en capa base: los controles de Audhumla se pintan el foco con utilidades
+   (focus-visible:outline-hidden sobre el campo, ring en su caja) y una regla
+   sin capa les ganaría siempre */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--bk-accent-aurora);
+    outline-offset: 2px;
+  }
 }
 
 /* item 1 (round 9): el anillo global de arriba se apilaba con el borde

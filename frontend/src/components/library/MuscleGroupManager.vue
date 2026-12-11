@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +11,6 @@ import { useAuthStore } from '@/stores/auth'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
@@ -290,9 +289,15 @@ async function confirmDelete() {
       @close="createGroupOpen = false"
     >
       <div class="space-y-4 p-4">
-        <BkField v-model="slug" :label="$t('library.slug')" data-testid="group-slug-field" />
-        <BkField v-model="nameEs" :label="$t('library.nameEs')" data-testid="group-name-es-field" />
-        <BkField v-model="nameEn" :label="$t('library.nameEn')" data-testid="group-name-en-field" />
+        <AuField :label="$t('library.slug')" label-inside data-testid="group-slug-field">
+          <AuInput v-model="slug" />
+        </AuField>
+        <AuField :label="$t('library.nameEs')" label-inside data-testid="group-name-es-field">
+          <AuInput v-model="nameEs" />
+        </AuField>
+        <AuField :label="$t('library.nameEn')" label-inside data-testid="group-name-en-field">
+          <AuInput v-model="nameEn" />
+        </AuField>
 
         <!-- item 14: mismo picker que el sheet de editar, aquí YA desde la
              creación (antes el alta no tenía forma de elegir runa) -->
@@ -341,8 +346,12 @@ async function confirmDelete() {
           <p class="text-sm text-ink" data-testid="edit-group-slug-readonly">{{ editSlugDisplay }}</p>
         </div>
 
-        <BkField v-model="editNameEs" :label="$t('library.nameEs')" data-testid="edit-group-name-es-field" />
-        <BkField v-model="editNameEn" :label="$t('library.nameEn')" data-testid="edit-group-name-en-field" />
+        <AuField :label="$t('library.nameEs')" label-inside data-testid="edit-group-name-es-field">
+          <AuInput v-model="editNameEs" />
+        </AuField>
+        <AuField :label="$t('library.nameEn')" label-inside data-testid="edit-group-name-en-field">
+          <AuInput v-model="editNameEn" />
+        </AuField>
 
         <div class="space-y-2">
           <span class="block text-sm text-ink-muted">{{ $t('library.rune') }}</span>

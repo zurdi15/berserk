@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuField, AuInput } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +9,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
 import { useAuthStore } from '@/stores/auth'
 import { formatWeight, formatWeightInt } from '@/utils/units'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import SaveAsRoutineSheet from './SaveAsRoutineSheet.vue'
 
@@ -161,7 +160,9 @@ watch(note, () => {
       </div>
     </div>
 
-    <BkField v-model="note" :label="t('workout.note')" />
+    <AuField :label="t('workout.note')" label-inside>
+      <AuInput v-model="note" />
+    </AuField>
 
     <!-- estirado: mismo contrato (botón con aria-pressed) con el check
          grande del rediseño como visual — span, no BkCheck: un botón dentro

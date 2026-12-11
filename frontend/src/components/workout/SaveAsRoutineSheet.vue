@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, toast } from 'audhumla'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { WorkoutOut } from '@/api/domain'
 import { createRoutine, deleteRoutine, replaceRoutineExercises } from '@/api/domain'
 import { toastApiError } from '@/utils/apiErrors'
-import BkField from '@/lib/BkField.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import { buildRoutineExercisesFromWorkout } from './saveAsRoutine'
 
@@ -69,7 +68,9 @@ async function save() {
 <template>
   <BkSheet :open="open" :title="t('workout.saveAsRoutine')" @close="emit('close')">
     <div class="space-y-4" data-testid="save-as-routine-sheet">
-      <BkField v-model="name" :label="t('workout.routineName')" />
+      <AuField :label="t('workout.routineName')" label-inside>
+        <AuInput v-model="name" />
+      </AuField>
       <AuButton variant="primary" size="lg"
         block
         :loading="saving"

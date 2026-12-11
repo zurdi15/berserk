@@ -630,7 +630,7 @@ describe('BodySection', () => {
     await wrapper!.find('[data-testid="add-body-entry"]').trigger('click')
     await flushPromises()
 
-    const weightInput = document.querySelectorAll('input[type="number"]')[0] as HTMLInputElement
+    const weightInput = document.querySelectorAll('input[inputmode="decimal"]')[0] as HTMLInputElement
     weightInput.value = '82.5'
     weightInput.dispatchEvent(new Event('input', { bubbles: true }))
     await flushPromises()
@@ -661,7 +661,7 @@ describe('BodySection', () => {
     await wrapper!.find('[data-testid="add-body-entry"]').trigger('click')
     await flushPromises()
 
-    const weightInput = document.querySelectorAll('input[type="number"]')[0] as HTMLInputElement
+    const weightInput = document.querySelectorAll('input[inputmode="decimal"]')[0] as HTMLInputElement
     expect(weightInput.value).toBe('79')
   })
 
@@ -690,7 +690,7 @@ describe('BodySection', () => {
     // trigger que muestra la fecha corta localizada
     const dateTrigger = document.querySelector('button[aria-haspopup="dialog"]') as HTMLElement
     expect(dateTrigger.textContent).toContain('2026')
-    const numberInputs = document.querySelectorAll('input[type="number"]')
+    const numberInputs = document.querySelectorAll('input[inputmode="decimal"]')
     expect((numberInputs[0] as HTMLInputElement).value).toBe('84')
     expect((numberInputs[1] as HTMLInputElement).value).toBe('90')
   })
@@ -703,7 +703,7 @@ describe('BodySection', () => {
     await wrapper!.find('[data-testid="edit-body-2026-07-08"]').trigger('click')
     await flushPromises()
 
-    const waistInput = document.querySelectorAll('input[type="number"]')[1] as HTMLInputElement
+    const waistInput = document.querySelectorAll('input[inputmode="decimal"]')[1] as HTMLInputElement
     waistInput.value = '95'
     waistInput.dispatchEvent(new Event('input', { bubbles: true }))
     await flushPromises()
@@ -743,7 +743,7 @@ describe('BodySection', () => {
     day1.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
 
-    const numberInputs = document.querySelectorAll('input[type="number"]')
+    const numberInputs = document.querySelectorAll('input[inputmode="decimal"]')
     expect((numberInputs[0] as HTMLInputElement).value).toBe('84')
     expect((numberInputs[1] as HTMLInputElement).value).toBe('90')
 

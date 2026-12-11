@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuField, AuInput } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import { resolveApiErrorMessage } from '@/utils/apiErrors'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -60,14 +59,12 @@ async function submit() {
           </h2>
           <p class="text-sm text-ink-faint mt-1">{{ $t('auth.bootstrapHint') }}</p>
         </div>
-        <BkField v-model="username" :label="$t('auth.username')" autocomplete="username" />
-        <BkField
-          v-model="password"
-          :label="$t('auth.password')"
-          type="password"
-          autocomplete="new-password"
-          :error="fieldError || undefined"
-        />
+        <AuField :label="$t('auth.username')" label-inside>
+          <AuInput v-model="username" autocomplete="username" />
+        </AuField>
+        <AuField :label="$t('auth.password')" :error="fieldError || undefined" label-inside>
+          <AuInput v-model="password" type="password" autocomplete="new-password" />
+        </AuField>
         <AuButton variant="primary" size="lg" type="submit" :loading="loading" :disabled="!isPasswordValid(password)" block>
           {{ $t('auth.create') }}
         </AuButton>

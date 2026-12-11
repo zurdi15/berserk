@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDateField, AuField, toast } from 'audhumla'
+import { AuButton, AuDateField, AuField, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -18,7 +18,6 @@ import { updateSettings } from '@/api/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
-import BkField from '@/lib/BkField.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 
 const { t } = useI18n()
@@ -290,11 +289,11 @@ watch(date, (newDate) => {
 })
 
 function toKgOrNull(value: string): number | null {
-  return value.trim() === '' ? null : displayToKg(Number(value), units.value)
+  return value.trim() === '' ? null : displayToKg(Number(value.replace(',', '.')), units.value)
 }
 
 function toCmOrNull(value: string): number | null {
-  return value.trim() === '' ? null : Number(value)
+  return value.trim() === '' ? null : Number(value.replace(',', '.'))
 }
 
 // si la cadena mostrada sigue siendo la que se precargó, el campo no fue
@@ -393,7 +392,9 @@ watch(() => athlete.userId, load, { immediate: true })
         </template>
       </template>
       <template v-else>
-        <BkField v-model="goalStr" :label="t('body.goalLabel', { units })" data-testid="goal-input" />
+        <AuField :label="t('body.goalLabel', { units })" label-inside data-testid="goal-input">
+          <AuInput v-model="goalStr" />
+        </AuField>
         <div class="flex gap-2">
           <AuButton variant="primary" data-testid="goal-save" @click="saveGoal">
             {{ t('common.save') }}
@@ -577,12 +578,24 @@ watch(() => athlete.userId, load, { immediate: true })
         <AuField :label="t('body.date')">
         <AuDateField v-model="date" />
       </AuField>
-        <BkField v-model="weightStr" type="number" mono :label="`${t('body.weight')} (${units})`" />
-        <BkField v-model="waistStr" type="number" mono :label="`${t('body.waist')} (cm)`" />
-        <BkField v-model="chestStr" type="number" mono :label="`${t('body.chest')} (cm)`" />
-        <BkField v-model="armStr" type="number" mono :label="`${t('body.arm')} (cm)`" />
-        <BkField v-model="thighStr" type="number" mono :label="`${t('body.thigh')} (cm)`" />
-        <BkField v-model="hipStr" type="number" mono :label="`${t('body.hip')} (cm)`" />
+        <AuField :label="`${t('body.weight')} (${units})`" label-inside>
+          <AuInput v-model="weightStr" inputmode="decimal" class="font-mono" />
+        </AuField>
+        <AuField :label="`${t('body.waist')} (cm)`" label-inside>
+          <AuInput v-model="waistStr" inputmode="decimal" class="font-mono" />
+        </AuField>
+        <AuField :label="`${t('body.chest')} (cm)`" label-inside>
+          <AuInput v-model="chestStr" inputmode="decimal" class="font-mono" />
+        </AuField>
+        <AuField :label="`${t('body.arm')} (cm)`" label-inside>
+          <AuInput v-model="armStr" inputmode="decimal" class="font-mono" />
+        </AuField>
+        <AuField :label="`${t('body.thigh')} (cm)`" label-inside>
+          <AuInput v-model="thighStr" inputmode="decimal" class="font-mono" />
+        </AuField>
+        <AuField :label="`${t('body.hip')} (cm)`" label-inside>
+          <AuInput v-model="hipStr" inputmode="decimal" class="font-mono" />
+        </AuField>
         <p v-if="formError" data-testid="body-form-error" class="text-sm text-danger">{{ formError }}</p>
         <AuButton variant="primary" size="lg" data-testid="save-body-entry" block :loading="loading" @click="save">
           {{ t('common.save') }}

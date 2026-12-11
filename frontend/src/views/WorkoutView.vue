@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuSegmentedProgress, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, AuSegmentedProgress, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -37,7 +37,6 @@ import WorkoutExerciseCard from '@/components/workout/WorkoutExerciseCard.vue'
 import BkCelebration from '@/components/celebration/BkCelebration.vue'
 import BkSparks from '@/components/celebration/BkSparks.vue'
 import { resetMainScroll } from '@/composables/useMainScroll'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import type { RuneName } from '@/lib/runes'
@@ -1212,11 +1211,9 @@ onBeforeUnmount(() => {
         @close="newBlockForWeid = null"
       >
         <div class="space-y-4" data-testid="workout-new-block-sheet">
-          <BkField
-            v-model="newBlockName"
-            :label="t('routines.blockName')"
-            data-testid="workout-new-block-name"
-          />
+          <AuField :label="t('routines.blockName')" label-inside data-testid="workout-new-block-name">
+            <AuInput v-model="newBlockName" />
+          </AuField>
           <p class="text-xs text-ink-faint">{{ t('routines.newBlockAssignHint') }}</p>
           <AuButton variant="primary" size="lg"
             block

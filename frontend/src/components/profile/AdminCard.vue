@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -22,7 +22,6 @@ import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import { ApiError } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import BkCard from '@/lib/BkCard.vue'
-import BkField from '@/lib/BkField.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -577,19 +576,12 @@ function redeemUrl(token: string): string {
       @close="createUserOpen = false"
     >
       <div class="space-y-4 p-4">
-        <BkField
-          v-model="createUsername"
-          :label="$t('admin.username')"
-          :error="createError"
-          data-testid="create-username-field"
-        />
-        <BkField
-          v-model="createPassword"
-          type="password"
-          :label="$t('admin.password')"
-          :error="createPasswordError"
-          data-testid="create-password-field"
-        />
+        <AuField :label="$t('admin.username')" :error="createError" label-inside data-testid="create-username-field">
+          <AuInput v-model="createUsername" />
+        </AuField>
+        <AuField :label="$t('admin.password')" :error="createPasswordError" label-inside data-testid="create-password-field">
+          <AuInput v-model="createPassword" type="password" />
+        </AuField>
         <label class="flex items-center gap-2 cursor-pointer">
           <BkCheck
             size="sm"
@@ -626,24 +618,16 @@ function redeemUrl(token: string): string {
       @close="editUserOpen = false"
     >
       <div class="space-y-4 p-4">
-        <BkField
-          v-model="editUsername"
-          :label="$t('admin.username')"
-          :error="editError"
-          data-testid="edit-username-field"
-        />
+        <AuField :label="$t('admin.username')" :error="editError" label-inside data-testid="edit-username-field">
+          <AuInput v-model="editUsername" />
+        </AuField>
         <ColorSwatchPicker v-model="editColor" :label="$t('profile.color')" />
         <!-- v0.24.0 (zurdi): la contraseña se cambia AQUÍ, no en un sheet
              aparte — vacía = no tocarla. Solo filas ajenas: la propia se
              cambia desde Ajustes, como siempre -->
-        <BkField
-          v-if="editUserId !== null && !isOwnUser(editUserId)"
-          v-model="editNewPassword"
-          type="password"
-          :label="$t('admin.newPasswordOptional')"
-          :error="editPasswordFieldError"
-          data-testid="edit-password-field"
-        />
+        <AuField v-if="editUserId !== null && !isOwnUser(editUserId)" :label="$t('admin.newPasswordOptional')" :error="editPasswordFieldError" label-inside data-testid="edit-password-field">
+          <AuInput v-model="editNewPassword" type="password" />
+        </AuField>
         <!-- item: el checkbox de admin se OCULTA (no solo se deshabilita)
              en la propia fila — mismo criterio visual que resetear/borrar,
              que ya desaparecen del todo para uno mismo en vez de quedar

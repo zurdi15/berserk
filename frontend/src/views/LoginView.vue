@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { AuButton, AuField, AuInput } from 'audhumla'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -8,7 +8,6 @@ import { SSO_LOGIN_URL } from '@/api/auth'
 import { resolveApiErrorMessage } from '@/utils/apiErrors'
 import { finishAppSso, startAppSso } from '@/utils/appSso'
 import { canNativeSso } from '@/utils/nativeShell'
-import BkField from '@/lib/BkField.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
@@ -91,14 +90,12 @@ async function submit() {
         <div class="login-ways mt-6 grid gap-2 text-left">
           <p v-if="ssoError" role="alert" class="text-sm text-danger">{{ ssoError }}</p>
           <form v-if="auth.passwordLogin" class="flex flex-col gap-4 mb-2" @submit.prevent="submit">
-            <BkField v-model="username" :label="$t('auth.username')" autocomplete="username" />
-            <BkField
-              v-model="password"
-              :label="$t('auth.password')"
-              type="password"
-              autocomplete="current-password"
-              :error="error || undefined"
-            />
+            <AuField :label="$t('auth.username')" label-inside>
+              <AuInput v-model="username" autocomplete="username" />
+            </AuField>
+            <AuField :label="$t('auth.password')" :error="error || undefined" label-inside>
+              <AuInput v-model="password" type="password" autocomplete="current-password" />
+            </AuField>
             <AuButton variant="primary" size="lg" type="submit" :loading="loading" block>{{ $t('auth.login') }}</AuButton>
           </form>
           <AuButton size="lg"

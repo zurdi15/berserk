@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDateField, AuField, AuStepper, AuTimeField, toast } from 'audhumla'
+import { AuButton, AuDateField, AuField, AuInput, AuStepper, AuTimeField, toast } from 'audhumla'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -15,7 +15,6 @@ import AddExerciseSheet from '@/components/workout/AddExerciseSheet.vue'
 import NeonPulse from '@/components/workout/NeonPulse.vue'
 import SaveAsRoutineSheet from '@/components/workout/SaveAsRoutineSheet.vue'
 import WorkoutExerciseCard from '@/components/workout/WorkoutExerciseCard.vue'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 
 const { t, locale } = useI18n()
@@ -330,7 +329,9 @@ onMounted(() => {
           <BkRune name="berserk" :size="20" />
         </button>
       </div>
-      <BkField v-model="note" :label="t('workout.note')" />
+      <AuField :label="t('workout.note')" label-inside>
+        <AuInput v-model="note" />
+      </AuField>
 
       <button
         type="button"

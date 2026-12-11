@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuButton, AuTooltip, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, AuTooltip, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import BkCard from '@/lib/BkCard.vue'
-import BkField from '@/lib/BkField.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 
 const { t } = useI18n()
@@ -94,31 +93,16 @@ async function shareOrCopy() {
     </template>
     <div class="space-y-4">
       <div class="grid gap-3 sm:grid-cols-2">
-        <BkField
-          v-model="personOneRaw"
-          type="number"
-          min="0"
-          floating-label
-          :label="$t('foodCalculator.personOneRaw')"
-          data-testid="food-person-one"
-        />
-        <BkField
-          v-model="personTwoRaw"
-          type="number"
-          min="0"
-          floating-label
-          :label="$t('foodCalculator.personTwoRaw')"
-          data-testid="food-person-two"
-        />
+        <AuField :label="$t('foodCalculator.personOneRaw')" data-testid="food-person-one">
+          <AuInput v-model="personOneRaw" inputmode="decimal" />
+        </AuField>
+        <AuField :label="$t('foodCalculator.personTwoRaw')" data-testid="food-person-two">
+          <AuInput v-model="personTwoRaw" inputmode="decimal" />
+        </AuField>
       </div>
-      <BkField
-        v-model="cookedTotal"
-        type="number"
-        min="0"
-        floating-label
-        :label="$t('foodCalculator.cookedTotal')"
-        data-testid="food-cooked-total"
-      />
+      <AuField :label="$t('foodCalculator.cookedTotal')" data-testid="food-cooked-total">
+        <AuInput v-model="cookedTotal" inputmode="decimal" />
+      </AuField>
       <BkSelect
         v-model="rounding"
         :label="$t('foodCalculator.rounding')"

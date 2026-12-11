@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuField, AuInput } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +12,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { foldSearchText } from '@/utils/searchFold'
 import { useAthleteStore } from '@/stores/athlete'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
-import BkField from '@/lib/BkField.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
@@ -156,7 +156,9 @@ watch(() => athlete.userId, load)
       <div class="min-w-0" data-testid="picker-group-filter">
         <GroupFilterSelect v-model="filterGroupId" :muscle-groups="muscleGroups" hide-label />
       </div>
-      <BkField v-model="query" :label="t('progress.searchExercise')" class="col-span-2 min-w-0" />
+      <AuField :label="t('progress.searchExercise')" label-inside class="col-span-2 min-w-0">
+        <AuInput v-model="query" />
+      </AuField>
     </div>
 
     <!-- esqueleto mientras carga: mismo hueco que la lista real -->

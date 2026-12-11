@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuStepper, toast } from 'audhumla'
+import { AuButton, AuField, AuInput, AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -18,7 +18,6 @@ import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRadio from '@/lib/BkRadio.vue'
-import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
@@ -525,12 +524,9 @@ async function confirmDelete() {
             <div class="min-w-0" data-testid="exercise-group-filter">
               <GroupFilterSelect v-model="filterGroupId" :muscle-groups="muscleGroups" hide-label />
             </div>
-            <BkField
-              v-model="query"
-              :label="$t('library.searchExercises')"
-              class="col-span-2 min-w-0"
-              data-testid="exercise-search-field"
-            />
+            <AuField :label="$t('library.searchExercises')" label-inside data-testid="exercise-search-field" class="col-span-2 min-w-0">
+              <AuInput v-model="query" />
+            </AuField>
           </div>
 
           <!-- v0.11.7: borrar un ejercicio difumina su fila (bk-remove) -->
@@ -687,16 +683,12 @@ async function confirmDelete() {
       @close="formOpen = false"
     >
       <div class="space-y-4 p-4">
-        <BkField
-          v-model="nameEs"
-          :label="$t('library.nameEs')"
-          data-testid="exercise-name-es-field"
-        />
-        <BkField
-          v-model="nameEn"
-          :label="$t('library.nameEn')"
-          data-testid="exercise-name-en-field"
-        />
+        <AuField :label="$t('library.nameEs')" label-inside data-testid="exercise-name-es-field">
+          <AuInput v-model="nameEs" />
+        </AuField>
+        <AuField :label="$t('library.nameEn')" label-inside data-testid="exercise-name-en-field">
+          <AuInput v-model="nameEn" />
+        </AuField>
         <BkSelect
           v-if="editingId === null"
           v-model="measurement"
@@ -841,12 +833,9 @@ async function confirmDelete() {
     >
       <div class="space-y-3 p-4" data-testid="image-search-sheet">
         <form class="flex items-end gap-2" @submit.prevent="runImageSearch">
-          <BkField
-            v-model="imageSearchQuery"
-            :label="$t('library.imageSearchQuery')"
-            class="flex-1 min-w-0"
-            data-testid="image-search-field"
-          />
+          <AuField :label="$t('library.imageSearchQuery')" label-inside data-testid="image-search-field">
+            <AuInput v-model="imageSearchQuery" class="flex-1 min-w-0" />
+          </AuField>
           <AuButton variant="primary" type="submit" :loading="imageSearchLoading" data-testid="image-search-run">
             {{ $t('library.imageSearchRun') }}
           </AuButton>
