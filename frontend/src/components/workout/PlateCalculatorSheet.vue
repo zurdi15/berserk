@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuStepper } from 'audhumla'
+import { AuButton, AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { getPlateConfig, setPlateConfig } from '@/utils/uiPrefs'
-import BkButton from '@/lib/BkButton.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import {
@@ -114,9 +113,9 @@ function formatPlate(weight: number): string {
 
       <!-- inventario del gym: plegado por defecto — se configura una vez -->
       <div>
-        <BkButton variant="ghost" size="sm" block data-testid="plate-inventory-toggle" @click="inventoryOpen = !inventoryOpen">
+        <AuButton variant="secondary" block data-testid="plate-inventory-toggle" @click="inventoryOpen = !inventoryOpen">
           {{ t('workout.plates.inventory') }}
-        </BkButton>
+        </AuButton>
         <div v-if="inventoryOpen" class="mt-2 space-y-2" data-testid="plate-inventory">
           <div
             v-for="slot in config.slots"

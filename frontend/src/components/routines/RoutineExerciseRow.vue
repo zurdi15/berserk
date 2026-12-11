@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { AuStepper } from 'audhumla'
+import { AuButton, AuStepper } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ExerciseOut, MuscleGroupOut } from '@/api/domain'
 import BkMedia from '@/lib/BkMedia.vue'
 import { displayToKg, kgToDisplay } from '@/utils/units'
-import BkButton from '@/lib/BkButton.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import { primaryRune } from '@/lib/runeResolve'
@@ -145,9 +144,9 @@ const restOptions = computed(() => {
         >
           ↓
         </button>
-        <BkButton variant="danger" size="sm" @click="emit('remove', row.id)">
+        <AuButton variant="secondary" tone="danger" @click="emit('remove', row.id)">
           {{ t('routines.remove') }}
-        </BkButton>
+        </AuButton>
       </div>
     </div>
 

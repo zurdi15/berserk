@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuStepper, toast } from 'audhumla'
+import { AuButton, AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -15,7 +15,6 @@ import { foldSearchText } from '@/utils/searchFold'
 import { useAuthStore } from '@/stores/auth'
 import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRadio from '@/lib/BkRadio.vue'
@@ -486,9 +485,9 @@ async function confirmDelete() {
          hacer mucho scroll"): el alta vive ARRIBA, en la fila del título -->
     <BkCard :title="$t('library.exercises')">
       <template #header>
-        <BkButton size="sm" data-testid="new-exercise-btn" @click="openCreate">
+        <AuButton variant="primary" data-testid="new-exercise-btn" @click="openCreate">
           {{ $t('library.newExercise') }}
-        </BkButton>
+        </AuButton>
       </template>
       <div class="space-y-4">
         <!-- item 2/3 (v0.4.3, zurdi): esqueleto shimmer mientras carga, mismo
@@ -784,33 +783,27 @@ async function confirmDelete() {
           <!-- v0.23.0 (zurdi): centrados bajo el marco 9:16 — pegados a la
                izquierda quedaban descolgados del encuadre -->
           <div class="flex justify-center gap-2">
-            <BkButton
+            <AuButton variant="secondary"
               v-if="editingId !== null"
-              variant="ghost"
-              size="sm"
               data-testid="exercise-image-search"
               @click="openImageSearch"
             >
               {{ $t('library.imageSearch') }}
-            </BkButton>
-            <BkButton
-              variant="ghost"
-              size="sm"
+            </AuButton>
+            <AuButton variant="secondary"
               :loading="imageUploading"
               data-testid="exercise-image-upload"
               @click="imageFileEl?.click()"
             >
               {{ editingHasImage || imagePreviewUrl ? $t('library.imageReplace') : $t('library.imageAdd') }}
-            </BkButton>
-            <BkButton
+            </AuButton>
+            <AuButton variant="secondary" tone="danger"
               v-if="editingId !== null && editingHasImage"
-              variant="danger"
-              size="sm"
               data-testid="exercise-image-delete"
               @click="removeImage"
             >
               {{ $t('common.delete') }}
-            </BkButton>
+            </AuButton>
           </div>
           <input
             ref="imageFileEl"
@@ -825,17 +818,17 @@ async function confirmDelete() {
         <!-- v0.23.0 (zurdi): cancelar/guardar a fila completa y a partes
              iguales — mismo footer que el editor de rutina -->
         <div class="flex gap-2">
-          <BkButton variant="ghost" class="flex-1" @click="formOpen = false">
+          <AuButton variant="secondary" size="lg" class="flex-1" @click="formOpen = false">
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             class="flex-1"
             :loading="saving"
             data-testid="save-exercise-btn"
             @click="submitForm"
           >
             {{ $t('common.save') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -854,9 +847,9 @@ async function confirmDelete() {
             class="flex-1 min-w-0"
             data-testid="image-search-field"
           />
-          <BkButton type="submit" size="sm" :loading="imageSearchLoading" data-testid="image-search-run">
+          <AuButton variant="primary" type="submit" :loading="imageSearchLoading" data-testid="image-search-run">
             {{ $t('library.imageSearchRun') }}
-          </BkButton>
+          </AuButton>
         </form>
         <p class="text-xs text-ink-faint">{{ $t('library.imageSearchHint') }}</p>
         <div v-if="imageSearchResults.length" class="space-y-3 max-h-96 overflow-y-auto">
@@ -897,20 +890,18 @@ async function confirmDelete() {
       <div class="space-y-4 p-4" data-testid="delete-exercise-confirm-sheet">
         <p>{{ $t('library.confirmDeleteExerciseMessage') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             data-testid="delete-exercise-cancel-btn"
             @click="deleteConfirmOpen = false"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
-            variant="danger"
+          </AuButton>
+          <AuButton variant="secondary" tone="danger" size="lg"
             data-testid="delete-exercise-confirm-btn"
             @click="confirmDelete"
           >
             {{ $t('common.delete') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>

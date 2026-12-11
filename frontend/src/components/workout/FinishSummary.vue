@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +9,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { useAnimatedNumber } from '@/composables/useAnimatedNumber'
 import { useAuthStore } from '@/stores/auth'
 import { formatWeight, formatWeightInt } from '@/utils/units'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import SaveAsRoutineSheet from './SaveAsRoutineSheet.vue'
@@ -186,16 +186,15 @@ watch(note, () => {
       {{ t('workout.stretched') }}
     </button>
 
-    <BkButton
-      variant="ghost"
+    <AuButton variant="secondary" size="lg"
       block
       data-testid="save-as-routine-btn"
       @click="saveAsRoutineOpen = true"
     >
       {{ t('workout.saveAsRoutine') }}
-    </BkButton>
+    </AuButton>
 
-    <BkButton variant="primary" size="lg" block @click="emit('close')">{{ t('workout.finishClose') }}</BkButton>
+    <AuButton variant="primary" size="lg" block @click="emit('close')">{{ t('workout.finishClose') }}</AuButton>
 
     <SaveAsRoutineSheet :open="saveAsRoutineOpen" :workout="workout" @close="saveAsRoutineOpen = false" />
   </section>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -10,7 +10,6 @@ import { displayToKg, kgToDisplay } from '@/utils/units'
 import { useAuthStore } from '@/stores/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkSheet from '@/lib/BkSheet.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
@@ -549,24 +548,20 @@ watch(
           data-testid="routine-image-preview"
         />
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
-            size="sm"
+          <AuButton variant="secondary"
             :loading="imageUploading"
             data-testid="routine-image-upload"
             @click="imageFileEl?.click()"
           >
             {{ editingHasImage ? $t('library.imageReplace') : $t('library.imageAdd') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="secondary" tone="danger"
             v-if="editingHasImage"
-            variant="danger"
-            size="sm"
             data-testid="routine-image-delete"
             @click="removeRoutineImage"
           >
             {{ $t('common.delete') }}
-          </BkButton>
+          </AuButton>
         </div>
         <input
           ref="imageFileEl"
@@ -730,38 +725,34 @@ watch(
               </TransitionGroup>
             </div>
 
-            <BkButton
+            <AuButton variant="secondary"
               v-if="section.label !== null"
-              variant="ghost"
-              size="sm"
               block
               :data-testid="`routine-block-add-${section.label}`"
               @click="openAddTo(section.label)"
             >
               {{ $t('routines.addHere') }}
-            </BkButton>
+            </AuButton>
           </div>
         </div>
 
         <div class="flex flex-col gap-2 sm:flex-row">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             block
             data-testid="routine-add-exercise-btn"
             @click="openAddTo(null)"
           >
             {{ $t('routines.addExercise') }}
-          </BkButton>
+          </AuButton>
           <!-- v0.17.0: crear bloque = nombre + primer ejercicio (la etiqueta
                vive en las filas: un bloque vacío no existe) -->
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             block
             data-testid="routine-new-block-btn"
             @click="newBlockOpen = true"
           >
             {{ $t('routines.newBlock') }}
-          </BkButton>
+          </AuButton>
         </div>
 
         <AddExerciseSheet :open="addSheetOpen" :actions="editorActions" @close="addSheetOpen = false" />
@@ -788,15 +779,14 @@ watch(
             <p class="text-xs text-ink-faint">
               {{ $t(newBlockForRowId !== null ? 'routines.newBlockAssignHint' : 'routines.newBlockHint') }}
             </p>
-            <BkButton
-              variant="primary"
+            <AuButton variant="primary" size="lg"
               block
               :disabled="!newBlockName.trim()"
               data-testid="new-block-confirm"
               @click="confirmNewBlock"
             >
               {{ $t(newBlockForRowId !== null ? 'routines.newBlockCreate' : 'routines.newBlockConfirm') }}
-            </BkButton>
+            </AuButton>
           </div>
         </BkSheet>
 
@@ -812,25 +802,23 @@ watch(
               :label="$t('routines.blockName')"
               data-testid="block-rename-field"
             />
-            <BkButton
-              variant="primary"
+            <AuButton variant="primary" size="lg"
               block
               :disabled="!blockNameDraft.trim()"
               data-testid="block-rename-save"
               @click="saveBlockRename"
             >
               {{ $t('common.save') }}
-            </BkButton>
+            </AuButton>
             <div class="border-t border-line pt-3 space-y-2">
               <p class="text-xs text-ink-faint">{{ $t('routines.blockDissolveHint') }}</p>
-              <BkButton
-                variant="danger"
+              <AuButton variant="secondary" tone="danger" size="lg"
                 block
                 data-testid="block-dissolve"
                 @click="dissolveEditorBlock"
               >
                 {{ $t('routines.blockDissolve') }}
-              </BkButton>
+              </AuButton>
             </div>
           </div>
         </BkSheet>
@@ -840,21 +828,19 @@ watch(
            ejercicio"): cancelar IZQUIERDA, guardar DERECHA, fila entera a
            partes iguales — mismo orden que ExerciseManager -->
       <div class="flex gap-2 pt-3 border-t border-line">
-        <BkButton
-          variant="ghost"
+        <AuButton variant="secondary" size="lg"
           class="flex-1"
           @click="emit('close')"
         >
           {{ $t('common.cancel') }}
-        </BkButton>
-        <BkButton
-          variant="primary"
+        </AuButton>
+        <AuButton variant="primary" size="lg"
           class="flex-1"
           :loading="loading"
           @click="saveRoutine"
         >
           {{ $t('common.save') }}
-        </BkButton>
+        </AuButton>
       </div>
     </div>
   </BkSheet>

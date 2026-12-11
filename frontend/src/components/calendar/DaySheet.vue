@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuField, AuTimeField } from 'audhumla'
+import { AuButton, AuField, AuTimeField } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import BkButton from '@/lib/BkButton.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkUser from '@/lib/BkUser.vue'
@@ -373,15 +372,14 @@ loadDayInfo()
            amendment B: variant primary, como toda acción de "añadir algo".
            item 3 (v0.4.0): ya no registra directo — abre el picker de abajo -->
       <div v-if="isViewingSelf && isPastOrToday" class="border border-line rounded-sm p-3">
-        <BkButton
-          variant="primary"
+        <AuButton variant="primary" size="lg"
           block
           data-testid="log-past-workout"
           :disabled="loggingPastWorkout"
           @click="pastWorkoutPickerOpen = true"
         >
           {{ $t('calendar.logPastWorkout') }}
-        </BkButton>
+        </AuButton>
       </div>
 
       <!-- item 3 (v0.4.0): picker de "Registrar entreno" — Entreno libre +
@@ -397,15 +395,14 @@ loadDayInfo()
           <AuField :label="$t('workout.startTime')" :hint="$t('calendar.optional')" data-testid="past-workout-time">
             <AuTimeField v-model="pastWorkoutTime" />
           </AuField>
-          <BkButton
-            variant="primary"
+          <AuButton variant="primary" size="lg"
             block
             data-testid="log-past-workout-free"
             :disabled="loggingPastWorkout"
             @click="logPastWorkout()"
           >
             {{ $t('calendar.logPastWorkoutFree') }}
-          </BkButton>
+          </AuButton>
 
           <div v-if="routines.length" class="space-y-2">
             <div class="flex items-center gap-3" aria-hidden="true">
@@ -413,10 +410,9 @@ loadDayInfo()
               <span class="text-ink-faint text-sm">{{ $t('calendar.logPastWorkoutOr') }}</span>
               <span class="h-px flex-1 bg-line" />
             </div>
-            <BkButton
+            <AuButton variant="secondary" size="lg"
               v-for="routine in routines"
               :key="routine.id"
-              variant="ghost"
               block
               :data-testid="`log-past-workout-routine-${routine.id}`"
               :disabled="loggingPastWorkout"
@@ -424,7 +420,7 @@ loadDayInfo()
             >
               <BkRune v-if="routineRune(routine)" :name="routineRune(routine) as RuneName" :size="16" />
               <span>{{ routine.name }}</span>
-            </BkButton>
+            </AuButton>
           </div>
         </div>
       </BkSheet>
@@ -473,22 +469,20 @@ loadDayInfo()
       <div v-if="confirmAction" class="space-y-4">
         <p class="text-ink-muted">{{ $t('workout.discardHint') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             block
             @click="confirmAction = null"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             data-testid="confirm-delete"
-            variant="primary"
             block
             :disabled="loading"
             @click="confirmDelete()"
           >
             {{ $t('common.confirm') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>

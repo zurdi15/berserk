@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import BkButton from '@/lib/BkButton.vue'
 import { core } from '@/tokens'
 
 // item 7: "botón empezar → countdown de la duración objetivo; al acabar, la
@@ -92,13 +92,12 @@ onBeforeUnmount(() => {
     >
       {{ t('workout.cardio.timeUp') }}
     </p>
-    <BkButton
+    <AuButton variant="secondary" size="lg"
       v-else
-      variant="ghost"
       data-testid="cardio-countdown-cancel"
       @click="emit('cancel')"
     >
       {{ t('common.cancel') }}
-    </BkButton>
+    </AuButton>
   </div>
 </template>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { resolveApiErrorMessage } from '@/utils/apiErrors'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -66,9 +66,9 @@ async function submit() {
           autocomplete="new-password"
           :error="fieldError || undefined"
         />
-        <BkButton type="submit" variant="primary" :loading="loading" :disabled="!isPasswordValid(password)" block>
+        <AuButton variant="primary" size="lg" type="submit" :loading="loading" :disabled="!isPasswordValid(password)" block>
           {{ $t('auth.create') }}
-        </BkButton>
+        </AuButton>
       </form>
     </Transition>
   </main>

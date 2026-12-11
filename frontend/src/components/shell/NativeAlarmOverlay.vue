@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import BkButton from '@/lib/BkButton.vue'
 import {
   ackNativeAlarm,
   getNativeAlarmState,
@@ -78,9 +78,9 @@ async function acknowledge() {
           {{ alarm.subtitle || alarm.title }}
         </p>
       </div>
-      <BkButton variant="ember" size="lg" class="relative min-w-44" data-testid="native-alarm-ok" @click="acknowledge">
+      <AuButton variant="primary" size="lg" class="relative min-w-44" data-testid="native-alarm-ok" @click="acknowledge">
         {{ t('timer.alarmOk') }}
-      </BkButton>
+      </AuButton>
     </div>
   </Transition>
 </template>

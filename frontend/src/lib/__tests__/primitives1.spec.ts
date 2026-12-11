@@ -1,23 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
-import BkButton from '../BkButton.vue'
 import BkField from '../BkField.vue'
-
-describe('BkButton', () => {
-  it('renders slot and emits click', async () => {
-    const wrapper = mount(BkButton, { slots: { default: 'Entrar' } })
-    expect(wrapper.text()).toBe('Entrar')
-    await wrapper.trigger('click')
-    expect(wrapper.emitted('click')).toBeTruthy()
-  })
-
-  it('blocks interaction while loading', () => {
-    const wrapper = mount(BkButton, { props: { loading: true } })
-    expect(wrapper.attributes('disabled')).toBeDefined()
-    expect(wrapper.attributes('aria-busy')).toBe('true')
-  })
-})
 
 describe('BkField', () => {
   it('binds v-model and shows error', async () => {

@@ -139,7 +139,7 @@ describe('ProfileView', () => {
 
     const logoutBtn = wrapper.get('[data-testid="logout-btn"]')
     expect(logoutBtn.classes()).toContain('w-full')
-    expect(logoutBtn.classes()).toContain('border-danger')
+    expect(logoutBtn.classes()).toContain('border-danger/40')
   })
 
   it('item 10: the library section has no "Biblioteca" heading beyond the back-row title', async () => {

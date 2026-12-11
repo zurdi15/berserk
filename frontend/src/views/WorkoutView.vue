@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuSegmentedProgress, toast } from 'audhumla'
+import { AuButton, AuSegmentedProgress, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -37,7 +37,6 @@ import WorkoutExerciseCard from '@/components/workout/WorkoutExerciseCard.vue'
 import BkCelebration from '@/components/celebration/BkCelebration.vue'
 import BkSparks from '@/components/celebration/BkSparks.vue'
 import { resetMainScroll } from '@/composables/useMainScroll'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -1094,9 +1093,8 @@ onBeforeUnmount(() => {
 
       <!-- facelift: completar de un toque todas las series pendientes (con
            objetivo de rutina) del bloque visible — ver completeBlock() -->
-      <BkButton
+      <AuButton variant="secondary" size="lg"
         v-if="stepperActive && pendingBlockExercises > 0"
-        variant="soft"
         block
         :loading="completingBlock"
         data-testid="complete-block-btn"
@@ -1104,7 +1102,7 @@ onBeforeUnmount(() => {
         @click="completeBlock"
       >
         {{ t('workout.completeBlock') }}
-      </BkButton>
+      </AuButton>
 
       <!-- v0.17.0: navegación anterior/siguiente entre bloques, bajo la
            lista del step visible — complementa la barra segmentada para el
@@ -1115,36 +1113,31 @@ onBeforeUnmount(() => {
         data-testid="block-nav"
         :style="{ '--bk-stagger-i': visibleBlocks.length + 2 }"
       >
-        <BkButton
+        <AuButton variant="secondary"
           v-if="currentStepSafe > 0"
-          variant="ghost"
-          size="sm"
           data-testid="block-prev"
           @click="currentStep = currentStepSafe - 1"
         >
           ‹ {{ stepTitle(workoutSteps[currentStepSafe - 1]) }}
-        </BkButton>
+        </AuButton>
         <span v-else />
-        <BkButton
+        <AuButton variant="secondary"
           v-if="currentStepSafe < workoutSteps.length - 1"
-          variant="ghost"
-          size="sm"
           data-testid="block-next"
           @click="currentStep = currentStepSafe + 1"
         >
           {{ stepTitle(workoutSteps[currentStepSafe + 1]) }} ›
-        </BkButton>
+        </AuButton>
         <span v-else />
       </div>
 
-      <BkButton
-        variant="ghost"
+      <AuButton variant="secondary" size="lg"
         block
         :style="{ '--bk-stagger-i': visibleBlocks.length + 3 }"
         @click="addSheetOpen = true"
       >
         {{ t('workout.addExercise') }}
-      </BkButton>
+      </AuButton>
 
       <AddExerciseSheet :open="addSheetOpen" :actions="stepActions" @close="addSheetOpen = false" />
 
@@ -1165,7 +1158,7 @@ onBeforeUnmount(() => {
         data-testid="workout-actions"
         :style="{ '--bk-stagger-i': visibleBlocks.length + 4 }"
       >
-        <BkButton variant="primary" size="lg" block @click="onFinish">{{ t('workout.finish') }}</BkButton>
+        <AuButton variant="primary" size="lg" block @click="onFinish">{{ t('workout.finish') }}</AuButton>
       </div>
 
       <!-- facelift: sheet kebab del entreno — auto-descanso, grupos derivados,
@@ -1201,14 +1194,13 @@ onBeforeUnmount(() => {
               {{ muscleTagLabel(group) }}
             </span>
           </div>
-          <BkButton
-            variant="danger"
+          <AuButton variant="secondary" tone="danger" size="lg"
             block
             data-testid="discard-workout"
             @click="openDiscardFromMenu"
           >
             {{ t('workout.discard') }}
-          </BkButton>
+          </AuButton>
         </div>
       </BkSheet>
 
@@ -1226,15 +1218,14 @@ onBeforeUnmount(() => {
             data-testid="workout-new-block-name"
           />
           <p class="text-xs text-ink-faint">{{ t('routines.newBlockAssignHint') }}</p>
-          <BkButton
-            variant="primary"
+          <AuButton variant="primary" size="lg"
             block
             :disabled="!newBlockName.trim()"
             data-testid="workout-new-block-confirm"
             @click="confirmNewBlock"
           >
             {{ t('routines.newBlockCreate') }}
-          </BkButton>
+          </AuButton>
         </div>
       </BkSheet>
 
@@ -1248,22 +1239,20 @@ onBeforeUnmount(() => {
           <!-- v0.35.2 (zurdi): mismo patrón que cancelar/confirmar del cajón de
                series — la fila entera, mitad cada botón, cancelar a la izquierda -->
           <div class="grid grid-cols-2 gap-2">
-            <BkButton
-              variant="ghost"
+            <AuButton variant="secondary" size="lg"
               block
               data-testid="discard-cancel-btn"
               @click="discardConfirmOpen = false"
             >
               {{ t('common.cancel') }}
-            </BkButton>
-            <BkButton
-              variant="danger"
+            </AuButton>
+            <AuButton variant="secondary" tone="danger" size="lg"
               block
               data-testid="discard-confirm-btn"
               @click="confirmDiscard"
             >
               {{ t('workout.discard') }}
-            </BkButton>
+            </AuButton>
           </div>
         </div>
       </BkSheet>
@@ -1272,9 +1261,9 @@ onBeforeUnmount(() => {
     <!-- item 4: sin bk-stagger propio, esta rama entraba desnuda (nunca tuvo
          entrada propia — dependía del ahora-eliminado Transition de ShellView) -->
     <div v-else class="space-y-4 bk-stagger">
-      <BkButton variant="primary" size="lg" block data-testid="start-free" :style="{ '--bk-stagger-i': 0 }" @click="startFree">
+      <AuButton variant="primary" size="lg" block data-testid="start-free" :style="{ '--bk-stagger-i': 0 }" @click="startFree">
         {{ t('workout.freeWorkout') }}
-      </BkButton>
+      </AuButton>
 
       <div v-if="catalogReady && routines.length" class="space-y-2" :style="{ '--bk-stagger-i': 1 }">
         <!-- separador "o" entre el CTA de entreno libre y la lista de

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -11,7 +11,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { ApiError } from '@/api/client'
 import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -196,13 +195,13 @@ function handleViewUser(user: UserOut) {
               class="flex-1"
             />
             <div class="flex items-end">
-              <BkButton
+              <AuButton variant="primary" size="lg"
                 :loading="isLoading"
                 data-testid="grant-btn"
                 @click="handleGrant"
               >
                 {{ $t('common.save') }}
-              </BkButton>
+              </AuButton>
             </div>
           </div>
           <p v-if="grantError" data-testid="grant-error" class="text-sm text-danger">{{ grantError }}</p>
@@ -219,17 +218,16 @@ function handleViewUser(user: UserOut) {
       <div class="space-y-4 p-4">
         <p>{{ $t('profile.confirmRevokeMessage') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             @click="revokeConfirmOpen = false"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             @click="confirmRevoke"
           >
             {{ $t('common.delete') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>

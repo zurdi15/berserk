@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +9,6 @@ import { exerciseName } from '@/components/routines/exerciseName'
 import { toastApiError } from '@/utils/apiErrors'
 import { useAuthStore } from '@/stores/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSearchList from '@/lib/BkSearchList.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -109,14 +109,13 @@ watch(
           </li>
         </ul>
 
-        <BkButton
-          variant="danger"
+        <AuButton variant="secondary" tone="danger" size="lg"
           block
           data-testid="superset-dissolve-btn"
           @click="emit('dissolve'); emit('close')"
         >
           {{ t('workout.supersetDissolve') }}
-        </BkButton>
+        </AuButton>
       </template>
 
       <template v-else>

@@ -135,7 +135,6 @@ describe('RoutineEditorSheet', () => {
         stubs: {
           BkRune: true,
           BkSheet: false,
-          BkButton: false,
           BkField: false,
           BkSelect: false,
           BkStepper: false,

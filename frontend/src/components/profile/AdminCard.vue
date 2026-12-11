@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -24,7 +24,6 @@ import { useAuthStore } from '@/stores/auth'
 import BkCard from '@/lib/BkCard.vue'
 import BkField from '@/lib/BkField.vue'
 import BkCheck from '@/lib/BkCheck.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkUser from '@/lib/BkUser.vue'
@@ -438,9 +437,9 @@ function redeemUrl(token: string): string {
         <!-- Crear usuario: dialog en vez de form inline (sin divider extra
              entre la tabla y esto — space-y-4 del contenedor ya separa) -->
         <div>
-          <BkButton data-testid="open-create-user-btn" @click="openCreateUser">
+          <AuButton variant="primary" size="lg" data-testid="open-create-user-btn" @click="openCreateUser">
             {{ $t('admin.createUser') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkCard>
@@ -492,14 +491,12 @@ function redeemUrl(token: string): string {
                 {{ $t('admin.pending') }}
               </div>
             </div>
-            <BkButton
-              variant="danger"
-              size="sm"
+            <AuButton variant="secondary" tone="danger"
               data-testid="delete-invite-btn"
               @click="handleDeleteInvite(invite.id)"
             >
               {{ $t('common.delete') }}
-            </BkButton>
+            </AuButton>
           </div>
           </TransitionGroup>
         </div>
@@ -512,13 +509,13 @@ function redeemUrl(token: string): string {
              mensaje de vacío) — el token recién creado se muestra junto al
              botón que lo generó -->
         <div class="space-y-3 pt-4 border-t border-line">
-          <BkButton
+          <AuButton variant="primary" size="lg"
             :loading="isCreatingInvite"
             data-testid="create-invite-btn"
             @click="handleCreateInvite"
           >
             {{ $t('admin.generateInvite') }}
-          </BkButton>
+          </AuButton>
 
           <div v-if="newToken" class="space-y-2">
             <div class="text-sm text-ink-muted">{{ $t('admin.token') }}</div>
@@ -526,14 +523,12 @@ function redeemUrl(token: string): string {
               {{ newToken }}
             </div>
             <div class="flex gap-2">
-              <BkButton
-                variant="ghost"
-                size="sm"
+              <AuButton variant="secondary"
                 data-testid="copy-token-btn"
                 @click="handleCopyToken"
               >
                 {{ $t('admin.copyToken') }}
-              </BkButton>
+              </AuButton>
             </div>
             <div class="text-xs text-ink-muted italic">
               {{ $t('admin.tokenOnce') }}
@@ -558,13 +553,12 @@ function redeemUrl(token: string): string {
         >
           {{ $t('admin.backup.export') }}
         </a>
-        <BkButton
-          variant="ghost"
+        <AuButton variant="secondary" size="lg"
           data-testid="restore-backup-btn"
           @click="openRestorePicker"
         >
           {{ $t('admin.backup.restore') }}
-        </BkButton>
+        </AuButton>
         <input
           ref="restoreFileInput"
           type="file"
@@ -607,20 +601,19 @@ function redeemUrl(token: string): string {
           <span class="text-sm text-ink-muted">{{ $t('admin.isAdmin') }}</span>
         </label>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             @click="createUserOpen = false"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             :loading="isCreatingUser"
             :disabled="!isPasswordValid(createPassword)"
             data-testid="create-user-btn"
             @click="handleCreateUser"
           >
             {{ $t('common.save') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -669,20 +662,19 @@ function redeemUrl(token: string): string {
           <span class="text-sm text-ink-muted">{{ $t('admin.isAdmin') }}</span>
         </label>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             @click="editUserOpen = false"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             :loading="isSavingEdit"
             :disabled="!!editNewPassword && !isPasswordValid(editNewPassword)"
             data-testid="save-edit-user-btn"
             @click="confirmEditUser"
           >
             {{ $t('common.save') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -697,20 +689,18 @@ function redeemUrl(token: string): string {
       <div class="space-y-4 p-4">
         <p>{{ $t('admin.confirmDeleteUserMessage') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             @click="deleteUserConfirmOpen = false"
             data-testid="delete-user-cancel-btn"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
-            variant="danger"
+          </AuButton>
+          <AuButton variant="secondary" tone="danger" size="lg"
             @click="confirmDeleteUser"
             data-testid="delete-user-confirm-btn"
           >
             {{ $t('common.delete') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -725,20 +715,18 @@ function redeemUrl(token: string): string {
       <div class="space-y-4 p-4">
         <p>{{ $t('admin.confirmDeleteInviteMessage') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             @click="deleteInviteConfirmOpen = false"
             data-testid="delete-invite-cancel-btn"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
-            variant="danger"
+          </AuButton>
+          <AuButton variant="secondary" tone="danger" size="lg"
             @click="confirmDeleteInvite"
             data-testid="delete-invite-confirm-btn"
           >
             {{ $t('common.delete') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -753,21 +741,19 @@ function redeemUrl(token: string): string {
       <div class="space-y-4 p-4">
         <p>{{ $t('admin.backup.confirmHint') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             @click="cancelRestore"
             data-testid="restore-backup-cancel-btn"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
-            variant="danger"
+          </AuButton>
+          <AuButton variant="secondary" tone="danger" size="lg"
             :loading="isRestoring"
             @click="confirmRestore"
             data-testid="restore-backup-confirm-btn"
           >
             {{ $t('admin.backup.restore') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>

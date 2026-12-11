@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuStepper } from 'audhumla'
+import { AuButton, AuStepper } from 'audhumla'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -41,7 +41,6 @@ import {
   type PersistedCardioCountdown,
 } from '@/utils/uiPrefs'
 import { displayToKg, formatLoad, kgToDisplay } from '@/utils/units'
-import BkButton from '@/lib/BkButton.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
@@ -1247,15 +1246,13 @@ async function moveDown() {
          cardio las dos acciones ocupan la fila entera (basis-full) y el botón
          baja a la siguiente -->
     <div class="mt-3 flex flex-wrap items-center gap-2">
-      <BkButton
+      <AuButton variant="secondary"
         v-if="exercise && !isCardio && !locked"
-        variant="ghost"
-        size="sm"
         :data-testid="`add-set-${workoutExercise.id}`"
         @click="openNew"
       >
         {{ t('workout.addSet') }}
-      </BkButton>
+      </AuButton>
       <!-- v0.23.0 (zurdi): las dos acciones ocupan TODA la fila a partes
            iguales (grid de 2 columnas; en el editor retro, sin "Empezar",
            registrar toma la fila entera) -->
@@ -1265,32 +1262,27 @@ async function moveDown() {
         :class="live ? 'grid-cols-2' : 'grid-cols-1'"
         :data-testid="`cardio-actions-${workoutExercise.id}`"
       >
-        <BkButton
-          variant="ghost"
-          size="sm"
+        <AuButton variant="secondary"
           block
           :data-testid="`cardio-log-${workoutExercise.id}`"
           @click="openNew"
         >
           {{ t('workout.cardioLog') }}
-        </BkButton>
-        <BkButton
+        </AuButton>
+        <AuButton variant="primary"
           v-if="live"
-          variant="primary"
-          size="sm"
           block
           :data-testid="`cardio-start-${workoutExercise.id}`"
           @click="cardioStartOpen = true"
         >
           {{ t('workout.cardioStart', { duration: formatDuration(cardioTargetSeconds) }) }}
-        </BkButton>
+        </AuButton>
       </div>
       <!-- con un countdown en marcha no se ofrece: al llegar a cero se marca
            solo (onResumedDone) -->
-      <BkButton
+      <AuButton
         v-if="canMarkDone && !resumedActive"
-        :variant="completed ? 'soft' : 'ghost'"
-        size="sm"
+        :variant="completed ? 'ghost' : 'secondary'"
         class="ml-auto"
         :loading="markingDone"
         :aria-pressed="completed ? 'true' : 'false'"
@@ -1298,7 +1290,7 @@ async function moveDown() {
         @click="setCompleted(!completed)"
       >
         {{ t(completed ? 'workout.completed' : 'workout.completeExercise') }}
-      </BkButton>
+      </AuButton>
     </div>
 
     <!-- v0.11.5 (zurdi): el "cuánto tiempo" que faltaba antes del countdown —
@@ -1319,26 +1311,24 @@ async function moveDown() {
       <div class="space-y-4" :data-testid="`exercise-menu-sheet-${workoutExercise.id}`">
         <!-- reordenar: mismos move-up/move-down, ahora como filas del sheet -->
         <div v-if="!isFirst || !isLast" class="flex gap-2">
-          <BkButton
+          <AuButton variant="secondary" size="lg"
             v-if="!isFirst"
-            variant="ghost"
             class="flex-1"
             :data-testid="`move-up-${workoutExercise.id}`"
             :aria-label="t('workout.moveUp')"
             @click="moveUp"
           >
             ↑ {{ t('workout.moveUp') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="secondary" size="lg"
             v-if="!isLast"
-            variant="ghost"
             class="flex-1"
             :data-testid="`move-down-${workoutExercise.id}`"
             :aria-label="t('workout.moveDown')"
             @click="moveDown"
           >
             ↓ {{ t('workout.moveDown') }}
-          </BkButton>
+          </AuButton>
         </div>
 
         <!-- v0.9.1: el control de descanso solo en quien cierra la ronda
@@ -1436,29 +1426,27 @@ async function moveDown() {
         <!-- quitar el ejercicio: swap confirmar/cancelar de siempre (item 7);
              v0.11.5: sin series registradas quita directo, nada que proteger -->
         <Transition name="bk-pop-soft" mode="out-in">
-          <BkButton
+          <AuButton variant="secondary" tone="danger" size="lg"
             v-if="!removeConfirming"
             key="remove"
-            variant="danger"
             block
             :data-testid="`remove-exercise-${workoutExercise.id}`"
             :aria-label="t('workout.remove')"
             @click="onRemoveClick"
           >
             {{ t('workout.remove') }}
-          </BkButton>
+          </AuButton>
           <div v-else key="confirm" class="flex gap-2">
-            <BkButton
-              variant="danger"
+            <AuButton variant="secondary" tone="danger" size="lg"
               class="flex-1"
               :data-testid="`confirm-remove-exercise-${workoutExercise.id}`"
               @click="confirmRemove"
             >
               {{ t('common.confirm') }}
-            </BkButton>
-            <BkButton variant="ghost" class="flex-1" @click="removeConfirming = false">
+            </AuButton>
+            <AuButton variant="secondary" size="lg" class="flex-1" @click="removeConfirming = false">
               {{ t('common.cancel') }}
-            </BkButton>
+            </AuButton>
           </div>
         </Transition>
       </div>
@@ -1476,9 +1464,9 @@ async function moveDown() {
           :placeholder="t('workout.notePlaceholder')"
           data-testid="note-input"
         />
-        <BkButton variant="primary" block :loading="noteSaving" data-testid="note-save" @click="saveNote">
+        <AuButton variant="primary" size="lg" block :loading="noteSaving" data-testid="note-save" @click="saveNote">
           {{ t('common.save') }}
-        </BkButton>
+        </AuButton>
       </div>
     </BkSheet>
 
@@ -1504,34 +1492,31 @@ async function moveDown() {
              gesto); mismo swap de confirmación de siempre -->
         <div v-if="editingSet" class="border-t border-line pt-3">
           <Transition name="bk-pop-soft" mode="out-in">
-            <BkButton
+            <AuButton variant="secondary" tone="danger" size="lg"
               v-if="deleteConfirming !== editingSet.id"
               key="delete"
-              variant="danger"
               block
               :data-testid="`delete-set-${editingSet.id}`"
               :aria-label="t('workout.deleteSet')"
               @click="deleteConfirming = editingSet.id"
             >
               {{ t('workout.deleteSet') }}
-            </BkButton>
+            </AuButton>
             <div v-else key="confirm" class="flex gap-2">
-              <BkButton
-                variant="danger"
+              <AuButton variant="secondary" tone="danger" size="lg"
                 class="flex-1"
                 :data-testid="`confirm-delete-set-${editingSet.id}`"
                 @click="onDeleteSet(editingSet.id)"
               >
                 {{ t('common.confirm') }}
-              </BkButton>
-              <BkButton
-                variant="ghost"
+              </AuButton>
+              <AuButton variant="secondary" size="lg"
                 class="flex-1"
                 :data-testid="`cancel-delete-set-${editingSet.id}`"
                 @click="deleteConfirming = null"
               >
                 {{ t('common.cancel') }}
-              </BkButton>
+              </AuButton>
             </div>
           </Transition>
         </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BkButton from './BkButton.vue'
+import { AuButton } from 'audhumla'
 import BkRune from './BkRune.vue'
 import type { RuneName } from './runes'
 
@@ -22,15 +22,13 @@ const emit = defineEmits<{ action: [] }>()
       <BkRune :name="rune" :size="40" carve class="text-ink-faint" />
     </div>
     <p class="text-base text-ink-muted max-w-xs">{{ message }}</p>
-    <BkButton
+    <AuButton variant="primary"
       v-if="actionLabel"
-      variant="primary"
-      size="sm"
       :data-testid="props.actionTestid ?? 'empty-action-btn'"
       @click="emit('action')"
     >
       {{ actionLabel }}
-    </BkButton>
+    </AuButton>
     <slot />
   </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -7,7 +8,6 @@ import { SSO_LOGIN_URL } from '@/api/auth'
 import { resolveApiErrorMessage } from '@/utils/apiErrors'
 import { finishAppSso, startAppSso } from '@/utils/appSso'
 import { canNativeSso } from '@/utils/nativeShell'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -99,12 +99,12 @@ async function submit() {
               autocomplete="current-password"
               :error="error || undefined"
             />
-            <BkButton type="submit" :loading="loading" block>{{ $t('auth.login') }}</BkButton>
+            <AuButton variant="primary" size="lg" type="submit" :loading="loading" block>{{ $t('auth.login') }}</AuButton>
           </form>
-          <BkButton
+          <AuButton size="lg"
             v-if="auth.sso"
             data-testid="sso-btn"
-            :variant="auth.passwordLogin ? 'ghost' : 'primary'"
+            :variant="auth.passwordLogin ? 'secondary' : 'primary'"
             :loading="redirecting"
             :aria-label="$t('auth.sso')"
             block
@@ -123,7 +123,7 @@ async function submit() {
               <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
             </svg>
             SSO
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </Transition>

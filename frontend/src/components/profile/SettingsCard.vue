@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { updateSettings } from '@/api/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { applyLocale } from '@/i18n'
-import BkButton from '@/lib/BkButton.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -185,19 +184,18 @@ function pickTheme(mode: ThemeMode) {
         <template v-else>
           <p class="text-2xs text-ink-faint">{{ pushState === 'on' ? $t('profile.push.on') : $t('profile.push.hint') }}</p>
           <div class="grid grid-cols-2 gap-2">
-            <BkButton
-              :variant="pushState === 'on' ? 'ghost' : 'primary'"
-              size="sm"
+            <AuButton
+              :variant="pushState === 'on' ? 'secondary' : 'primary'"
               block
               :disabled="pushBusy"
               data-testid="push-toggle"
               @click="togglePush"
             >
               {{ pushState === 'on' ? $t('profile.push.disable') : $t('profile.push.enable') }}
-            </BkButton>
-            <BkButton v-if="pushState === 'on'" variant="ghost" size="sm" block :disabled="pushBusy" data-testid="push-test" @click="testPush">
+            </AuButton>
+            <AuButton variant="secondary" v-if="pushState === 'on'" block :disabled="pushBusy" data-testid="push-test" @click="testPush">
               {{ $t('profile.push.test') }}
-            </BkButton>
+            </AuButton>
           </div>
         </template>
       </div>
@@ -213,16 +211,14 @@ function pickTheme(mode: ThemeMode) {
       </p>
       <!-- v0.16.0: APK instalada más vieja que el bundle → descarga directa
            de la release (el asset se llama berserk-vX.Y.Z.apk) -->
-      <BkButton
+      <AuButton variant="secondary"
         v-if="shellUpdateAvailable"
-        variant="ghost"
-        size="sm"
         block
         data-testid="shell-update-btn"
         @click="downloadShellUpdate"
       >
         {{ t('profile.updateShell', { version: appVersion }) }}
-      </BkButton>
+      </AuButton>
     </div>
   </BkCard>
 </template>

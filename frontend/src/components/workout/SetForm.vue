@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuStepper } from 'audhumla'
+import { AuButton, AuStepper } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { LoadMode, Measurement, SetIn, SetOut } from '@/api/domain'
 import { displayToKg, kgToDisplay } from '@/utils/units'
-import BkButton from '@/lib/BkButton.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import { CARDIO_DURATION_MAX_SECONDS, CARDIO_DURATION_STEP_SECONDS, formatDuration } from './duration'
 import { LEVEL_UI, WEIGHT_UI } from './loadSteps'
@@ -230,9 +229,9 @@ function submit(keepOpen: boolean) {
            v0.25.0 (zurdi): en modo nivel se DESHABILITA en vez de ocultarse
            — que el layout no salte al cambiar de modo -->
       <div class="flex justify-center">
-        <BkButton type="button" variant="ghost" size="sm" :disabled="isLevel" data-testid="plate-calc-open" @click="plateCalcOpen = true">
+        <AuButton variant="secondary" type="button" :disabled="isLevel" data-testid="plate-calc-open" @click="plateCalcOpen = true">
           {{ t('workout.plates.open') }}
-        </BkButton>
+        </AuButton>
       </div>
     </div>
 
@@ -331,19 +330,18 @@ function submit(keepOpen: boolean) {
     />
 
     <div class="flex gap-2 w-full">
-      <BkButton
+      <AuButton variant="secondary" size="lg"
         v-if="!editing && !inline"
         type="button"
-        variant="ghost"
         class="flex-1"
         data-testid="log-set-and-another"
         @click="submit(true)"
       >
         {{ t('workout.logSetAndAnother') }}
-      </BkButton>
-      <BkButton type="submit" variant="primary" class="flex-1">
+      </AuButton>
+      <AuButton variant="primary" size="lg" type="submit" class="flex-1">
         {{ editing ? t('common.save') : t('workout.logSet') }}
-      </BkButton>
+      </AuButton>
     </div>
   </form>
 </template>

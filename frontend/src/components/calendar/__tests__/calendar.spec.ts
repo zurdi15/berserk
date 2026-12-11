@@ -903,7 +903,7 @@ describe('DaySheet (antes ScheduleSheet — v0.25.0: sin planificación)', () =>
       })
       await flushPromises()
 
-      expect(wrapper.get('[data-testid="log-past-workout"]').classes()).toContain('bg-aurora-deep')
+      expect(wrapper.get('[data-testid="log-past-workout"]').classes()).toContain('bg-accent')
     })
   })
 

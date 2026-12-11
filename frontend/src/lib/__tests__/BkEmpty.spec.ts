@@ -23,7 +23,7 @@ describe('BkEmpty (item 10: unified empty state)', () => {
     const wrapper = build({ actionLabel: 'Crear algo' })
     const btn = wrapper.get('[data-testid="empty-action-btn"]')
     expect(btn.text()).toBe('Crear algo')
-    expect(btn.classes()).toContain('bg-aurora-deep') // variant=primary
+    expect(btn.classes()).toContain('bg-accent') // variant=primary
 
     await btn.trigger('click')
     expect(wrapper.emitted('action')).toHaveLength(1)

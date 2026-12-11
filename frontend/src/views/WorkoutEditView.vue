@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuDateField, AuField, AuStepper, AuTimeField, toast } from 'audhumla'
+import { AuButton, AuDateField, AuField, AuStepper, AuTimeField, toast } from 'audhumla'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -15,7 +15,6 @@ import AddExerciseSheet from '@/components/workout/AddExerciseSheet.vue'
 import NeonPulse from '@/components/workout/NeonPulse.vue'
 import SaveAsRoutineSheet from '@/components/workout/SaveAsRoutineSheet.vue'
 import WorkoutExerciseCard from '@/components/workout/WorkoutExerciseCard.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 
@@ -238,15 +237,13 @@ onMounted(() => {
           {{ t('workout.editTitle') }}
         </h1>
       </div>
-      <BkButton
-        variant="ghost"
-        size="sm"
+      <AuButton variant="secondary"
         block
         data-testid="save-as-routine-btn"
         @click="saveAsRoutineOpen = true"
       >
         {{ t('workout.saveAsRoutine') }}
-      </BkButton>
+      </AuButton>
     </div>
 
     <div class="bk-slab p-4 space-y-3" :style="{ '--bk-stagger-i': 1 }">
@@ -307,14 +304,13 @@ onMounted(() => {
     </TransitionGroup>
     </div>
 
-    <BkButton
-      variant="ghost"
+    <AuButton variant="secondary" size="lg"
       block
       :style="{ '--bk-stagger-i': workoutEditor.workout.exercises.length + 3 }"
       @click="addSheetOpen = true"
     >
       {{ t('workout.addExercise') }}
-    </BkButton>
+    </AuButton>
 
     <AddExerciseSheet :open="addSheetOpen" :actions="workoutEditor" @close="addSheetOpen = false" />
 

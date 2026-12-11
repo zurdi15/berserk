@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { AuTooltip, toast } from 'audhumla'
+import { AuButton, AuTooltip, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import BkCard from '@/lib/BkCard.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 
@@ -154,15 +153,13 @@ async function shareOrCopy() {
           </div>
         </div>
         <div class="mt-3 flex justify-end">
-          <BkButton
-            variant="soft"
-            size="sm"
+          <AuButton variant="secondary"
             :disabled="!roundedPortions"
             data-testid="food-share"
             @click="shareOrCopy"
           >
             {{ $t('foodCalculator.share') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </div>

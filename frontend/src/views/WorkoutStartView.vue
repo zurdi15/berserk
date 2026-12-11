@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 // facelift — pantalla de PRE-INICIO de una rutina (el "detalle de entreno"
 // de la referencia): hero con la foto del primer ejercicio (o runa), card
 // solapada con el resumen "{b} bloques · {n} ejercicios · ~{min} min" y el
@@ -13,7 +14,6 @@ import { getRotation, listExercises, listMuscleGroups, listRoutines, routineImag
 import { exerciseName } from '@/components/routines/exerciseName'
 import { formatDuration } from '@/components/workout/duration'
 import { estimateRoutineMinutes } from '@/components/workout/routineEstimate'
-import BkButton from '@/lib/BkButton.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkHero from '@/lib/BkHero.vue'
 import { isValidRuneName, primaryRune } from '@/lib/runeResolve'
@@ -206,16 +206,14 @@ function goBack() {
       >{{ t('prestart.todayChip') }}</span>
       <h1 class="bk-display text-ink">{{ routine.name }}</h1>
       <p class="text-sm text-ink-muted" data-testid="prestart-summary">{{ summary }}</p>
-      <BkButton
-        variant="primary"
-        size="lg"
+      <AuButton variant="primary" size="lg"
         block
         :loading="starting"
         data-testid="prestart-start-btn"
         @click="start"
       >
         {{ workoutActive ? t('rotation.continue') : t('prestart.start') }}
-      </BkButton>
+      </AuButton>
       <p v-if="routine.description" class="text-sm text-ink-muted">{{ routine.description }}</p>
     </section>
 

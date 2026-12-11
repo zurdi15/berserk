@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 // v0.14.0 (zurdi: "rutina semanal rotatoria — siempre te sugiere el
 // siguiente entrenamiento que te toca, en orden"): editor del plan. Lista
 // ORDENADA de rutinas; cada mutación manda la lista completa (PUT, contrato
@@ -13,7 +14,6 @@ import { useAuthStore } from '@/stores/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -198,16 +198,14 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
           </TransitionGroup>
         </div>
       </template>
-      <BkButton
+      <AuButton variant="secondary"
         v-if="addable.length"
-        variant="ghost"
-        size="sm"
         block
         data-testid="rotation-add-btn"
         @click="addOpen = true"
       >
         {{ t('rotation.add') }}
-      </BkButton>
+      </AuButton>
     </div>
 
     <BkSheet :open="addOpen" :title="t('rotation.add')" @close="addOpen = false">

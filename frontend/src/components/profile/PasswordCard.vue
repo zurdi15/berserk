@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +9,6 @@ import { ApiError } from '@/api/client'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import BkCard from '@/lib/BkCard.vue'
 import BkField from '@/lib/BkField.vue'
-import BkButton from '@/lib/BkButton.vue'
 
 const { t } = useI18n()
 
@@ -98,14 +97,14 @@ async function handleChangePassword() {
         data-testid="repeat-password-field"
       />
 
-      <BkButton
+      <AuButton variant="primary" size="lg"
         :loading="isLoading"
         :disabled="!canSubmit"
         data-testid="change-password-btn"
         @click="handleChangePassword"
       >
         {{ $t('common.save') }}
-      </BkButton>
+      </AuButton>
     </div>
   </BkCard>
 </template>

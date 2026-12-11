@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -19,7 +19,6 @@ import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
 import { formatWeight } from '@/utils/units'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkUser from '@/lib/BkUser.vue'
@@ -183,14 +182,12 @@ onMounted(() => {
          alineado a la DERECHA. Nunca en el estado vacío: el botón de
          BkEmpty ya lo cubre, evita el duplicado. -->
     <div v-if="!ready || displayRoutines.length > 0" class="flex justify-end">
-      <BkButton
-        variant="primary"
-        size="sm"
+      <AuButton variant="primary"
         data-testid="new-routine-btn"
         @click="openEditor()"
       >
         {{ $t('routines.newRoutine') }}
-      </BkButton>
+      </AuButton>
     </div>
 
     <!-- item 2/3 (v0.4.3, zurdi): esqueleto (shimmer) mientras carga, mismo
@@ -352,22 +349,18 @@ onMounted(() => {
              Solo aplica a mías (únicas con acción de borrar). -->
         <Transition name="bk-pop-soft" mode="out-in">
           <div v-if="item.kind === 'own' && deleteConfirming === item.id" class="flex gap-2">
-            <BkButton
-              variant="danger"
-              size="sm"
+            <AuButton variant="secondary" tone="danger"
               class="flex-1"
               @click="confirmDelete(item.id)"
             >
               {{ $t('routines.confirm') }}
-            </BkButton>
-            <BkButton
-              variant="ghost"
-              size="sm"
+            </AuButton>
+            <AuButton variant="secondary"
               class="flex-1"
               @click="deleteConfirming = null"
             >
               {{ $t('common.cancel') }}
-            </BkButton>
+            </AuButton>
           </div>
         </Transition>
       </div>

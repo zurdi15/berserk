@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuDateField, AuField, toast } from 'audhumla'
+import { AuButton, AuDateField, AuField, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -16,7 +16,6 @@ import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
 import { updateSettings } from '@/api/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkChart from '@/lib/BkChart.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkField from '@/lib/BkField.vue'
@@ -396,12 +395,12 @@ watch(() => athlete.userId, load, { immediate: true })
       <template v-else>
         <BkField v-model="goalStr" :label="t('body.goalLabel', { units })" data-testid="goal-input" />
         <div class="flex gap-2">
-          <BkButton variant="primary" size="sm" data-testid="goal-save" @click="saveGoal">
+          <AuButton variant="primary" data-testid="goal-save" @click="saveGoal">
             {{ t('common.save') }}
-          </BkButton>
-          <BkButton variant="ghost" size="sm" @click="goalEditing = false">
+          </AuButton>
+          <AuButton variant="secondary" @click="goalEditing = false">
             {{ t('common.cancel') }}
-          </BkButton>
+          </AuButton>
         </div>
       </template>
     </div>
@@ -415,9 +414,9 @@ watch(() => athlete.userId, load, { immediate: true })
          lista vacía, el CTA vive en el propio BkEmpty de abajo (patrón
          unificado item 10) — así no hay dos botones idénticos a la vez -->
     <div v-if="isViewingSelf && entries.length">
-      <BkButton data-testid="add-body-entry" variant="primary" size="sm" @click="openAdd">
+      <AuButton variant="primary" data-testid="add-body-entry" @click="openAdd">
         {{ t('body.add') }}
-      </BkButton>
+      </AuButton>
     </div>
 
     <BkEmpty
@@ -501,14 +500,13 @@ watch(() => athlete.userId, load, { immediate: true })
         <AuDateField v-model="photoDate" />
       </AuField>
         </div>
-        <BkButton
-          variant="ghost"
+        <AuButton variant="secondary" size="lg"
           :loading="photoUploading"
           data-testid="body-photo-upload"
           @click="photoFileEl?.click()"
         >
           {{ t('body.photos.add') }}
-        </BkButton>
+        </AuButton>
         <input
           ref="photoFileEl"
           type="file"
@@ -549,15 +547,14 @@ watch(() => athlete.userId, load, { immediate: true })
           </div>
           </TransitionGroup>
         </div>
-        <BkButton
+        <AuButton variant="primary" size="lg"
           v-if="comparePair.length === 2"
-          variant="primary"
           block
           data-testid="body-photo-compare"
           @click="compareOpen = true"
         >
           {{ t('body.photos.compare') }}
-        </BkButton>
+        </AuButton>
       </template>
     </div>
 
@@ -587,9 +584,9 @@ watch(() => athlete.userId, load, { immediate: true })
         <BkField v-model="thighStr" type="number" mono :label="`${t('body.thigh')} (cm)`" />
         <BkField v-model="hipStr" type="number" mono :label="`${t('body.hip')} (cm)`" />
         <p v-if="formError" data-testid="body-form-error" class="text-sm text-danger">{{ formError }}</p>
-        <BkButton data-testid="save-body-entry" variant="primary" block :loading="loading" @click="save">
+        <AuButton variant="primary" size="lg" data-testid="save-body-entry" block :loading="loading" @click="save">
           {{ t('common.save') }}
-        </BkButton>
+        </AuButton>
       </div>
     </BkSheet>
   </div>

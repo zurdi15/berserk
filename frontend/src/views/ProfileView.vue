@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -11,7 +12,6 @@ import { useTabHash } from '@/composables/useTabHash'
 import { resetMainScroll } from '@/composables/useMainScroll'
 import BkListRow from '@/lib/BkListRow.vue'
 import BkSheet from '@/lib/BkSheet.vue'
-import BkButton from '@/lib/BkButton.vue'
 import type { RuneName } from '@/lib/runes'
 import AvatarPicker from '@/components/profile/AvatarPicker.vue'
 import SettingsCard from '@/components/profile/SettingsCard.vue'
@@ -203,15 +203,14 @@ async function handleLogout() {
 
       <!-- item 12: fila completa, danger — cerrar sesión es la acción más
            "destructiva" visible del perfil, se trata como tal -->
-      <BkButton
-        variant="danger"
+      <AuButton variant="secondary" tone="danger" size="lg"
         block
         data-testid="logout-btn"
         :style="{ '--bk-stagger-i': 3 }"
         @click="handleLogout"
       >
         {{ $t('profile.logout') }}
-      </BkButton>
+      </AuButton>
     </div>
 
     <!-- SECCIONES: fila de vuelta + contenido -->
@@ -253,14 +252,13 @@ async function handleLogout() {
       <div v-if="activeTab === 'library'" class="space-y-3 bk-stagger">
         <!-- v0.9.2 (zurdi): botón block de lado a lado, "Ver grupos musculares" -->
         <div :style="{ '--bk-stagger-i': 0 }">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             block
             data-testid="open-muscle-groups-btn"
             @click="groupsSheetOpen = true"
           >
             {{ $t('library.viewMuscleGroups') }}
-          </BkButton>
+          </AuButton>
         </div>
         <div :style="{ '--bk-stagger-i': 1 }"><ExerciseManager /></div>
         <BkSheet :open="groupsSheetOpen" :title="$t('library.muscleGroups')" @close="groupsSheetOpen = false">

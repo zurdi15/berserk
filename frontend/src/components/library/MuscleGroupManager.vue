@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +11,6 @@ import { useAuthStore } from '@/stores/auth'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
-import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -278,9 +277,9 @@ async function confirmDelete() {
         />
 
         <div v-if="!ready || sortedGroups.length > 0">
-          <BkButton data-testid="open-create-group-btn" @click="openCreateGroup">
+          <AuButton variant="primary" size="lg" data-testid="open-create-group-btn" @click="openCreateGroup">
             {{ $t('library.newGroup') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </component>
@@ -315,16 +314,16 @@ async function confirmDelete() {
           </button>
         </div>
         <div class="flex gap-2">
-          <BkButton variant="ghost" @click="createGroupOpen = false">
+          <AuButton variant="secondary" size="lg" @click="createGroupOpen = false">
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             :loading="creating"
             data-testid="create-group-btn"
             @click="submitGroup"
           >
             {{ $t('common.save') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -351,16 +350,16 @@ async function confirmDelete() {
         </div>
 
         <div class="flex gap-2">
-          <BkButton variant="ghost" @click="editGroupOpen = false">
+          <AuButton variant="secondary" size="lg" @click="editGroupOpen = false">
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
+          </AuButton>
+          <AuButton variant="primary" size="lg"
             :loading="editSaving"
             data-testid="save-group-btn"
             @click="submitEditGroup"
           >
             {{ $t('common.save') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>
@@ -373,20 +372,18 @@ async function confirmDelete() {
       <div class="space-y-4 p-4" data-testid="delete-group-confirm-sheet">
         <p>{{ $t('library.confirmDeleteGroupMessage') }}</p>
         <div class="flex gap-2">
-          <BkButton
-            variant="ghost"
+          <AuButton variant="secondary" size="lg"
             data-testid="delete-group-cancel-btn"
             @click="deleteConfirmOpen = false"
           >
             {{ $t('common.cancel') }}
-          </BkButton>
-          <BkButton
-            variant="danger"
+          </AuButton>
+          <AuButton variant="secondary" tone="danger" size="lg"
             data-testid="delete-group-confirm-btn"
             @click="confirmDelete"
           >
             {{ $t('common.delete') }}
-          </BkButton>
+          </AuButton>
         </div>
       </div>
     </BkSheet>

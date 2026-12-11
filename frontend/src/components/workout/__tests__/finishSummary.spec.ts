@@ -127,7 +127,7 @@ describe('FinishSummary', () => {
 
   it('emits close when the close button is clicked', async () => {
     const wrapper = build()
-    await wrapper.find('button.bg-aurora-deep').trigger('click')
+    await wrapper.find('button.bg-accent').trigger('click')
     expect(wrapper.emitted('close')).toBeTruthy()
   })
 

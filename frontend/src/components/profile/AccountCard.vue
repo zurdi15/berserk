@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
+import { AuButton, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -7,7 +7,6 @@ import { updateSettings } from '@/api/auth'
 import { ApiError } from '@/api/client'
 import { toastApiError } from '@/utils/apiErrors'
 import { isUsernameValid, usernameErrorKey } from '@/utils/usernameValidation'
-import BkButton from '@/lib/BkButton.vue'
 import BkCard from '@/lib/BkCard.vue'
 import BkField from '@/lib/BkField.vue'
 import ColorSwatchPicker from '@/lib/ColorSwatchPicker.vue'
@@ -97,17 +96,15 @@ async function pickColor(value: string | null) {
           data-testid="username-field"
           @update:model-value="usernameServerError = ''"
         />
-        <BkButton
+        <AuButton variant="secondary"
           block
-          size="sm"
-          variant="ghost"
           :loading="usernameSaving"
           :disabled="!canSaveUsername"
           data-testid="save-username-btn"
           @click="saveUsername"
         >
           {{ $t('profile.saveUsername') }}
-        </BkButton>
+        </AuButton>
       </div>
 
       <ColorSwatchPicker
