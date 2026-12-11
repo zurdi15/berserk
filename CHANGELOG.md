@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.43.0 - 2026-12-11
+
+### Arreglado
+- Cerrar sesión ahora cierra también la del SSO: antes el siguiente toque en
+  «SSO» te volvía a meter sin pedir nada. En la app de Android se abre un
+  momento el navegador y vuelve sola.
+
 ## 0.42.1 - 2026-12-11
 
 ### Cambiado
