@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.42.1 - 2026-12-11
+
+### Cambiado
+- La pantalla de login es ahora igual que la del resto de apps: una tarjeta con
+  el icono, y debajo usuario, contraseña y SSO.
+
 ## 0.42.0 - 2026-12-11
 
 ### Arreglado
