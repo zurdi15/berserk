@@ -102,6 +102,13 @@ describe('utils/theme: applyTheme (DOM)', () => {
     expect(document.documentElement.classList.contains('bk-light')).toBe(false)
   })
 
+  it('mirrors the mode on data-scheme, which Audhumla components read', () => {
+    applyTheme('light')
+    expect(document.documentElement.dataset.scheme).toBe('light')
+    applyTheme('dark')
+    expect(document.documentElement.dataset.scheme).toBe('dark')
+  })
+
   it('writes whatever --bk-bg-void currently resolves to onto the theme-color meta (never a hardcoded hex — the guard forbids raw hex outside tokens/index.ts)', () => {
     stubVoidToken('#ABCDEF')
     applyTheme('dark')

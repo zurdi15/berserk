@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@import 'audhumla/tailwind.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'audhumla/motion.css';
+@import 'audhumla/themes/berserk.css';
 @import './tokens.css';
 
 /* puente tokens → utilidades semánticas de Tailwind: los componentes usan
@@ -42,6 +46,31 @@
      otras 4 quedan sr-only) hay hueco de sobra, así que sube a 0.7rem. */
   --text-2xs: 0.7rem;
   --text-2xs--line-height: 0.9rem;
+}
+
+/* El puente de Audhumla (audhumla/tailwind.css) vacía la paleta, los radios y las sombras de
+   Tailwind y redefine su escala de texto (text-sm de 14px a 13px). Berserk conserva la suya:
+   tailwindcss/theme.css devuelve lo que se vació y este bloque fija el resto a los valores de
+   siempre, para que los componentes de Audhumla se vean como Berserk y no al revés. */
+@theme static {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--bk-font-mono);
+  --text-xs: .75rem;
+  --text-xs--line-height: calc(1 / .75);
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25 / .875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.2;
 }
 
 /* item 6 (post-0.3.0): el html YA NO fuerza scrollbar/gutter propios. Desde

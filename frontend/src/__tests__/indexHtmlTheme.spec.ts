@@ -41,6 +41,7 @@ describe('index.html theme FOUC guard', () => {
   it('applies the class and updates theme-color, guarded by try/catch (never breaks boot)', () => {
     const scriptTag = html.slice(html.indexOf('<script>'), html.indexOf('</script>'))
     expect(scriptTag).toContain("classList.add('bk-light')")
+    expect(scriptTag).toContain('dataset.scheme')
     expect(scriptTag).toContain('meta[name="theme-color"]')
     expect(scriptTag).toMatch(/try\s*\{/)
     expect(scriptTag).toMatch(/catch/)

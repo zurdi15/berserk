@@ -26,6 +26,8 @@ export function resolveIsLight(mode: ThemeMode): boolean {
 export function applyTheme(mode: ThemeMode): void {
   const isLight = resolveIsLight(mode)
   document.documentElement.classList.toggle('bk-light', isLight)
+  // los componentes de Audhumla leen su esquema de data-scheme; bk-light sigue siendo la fuente de Berserk
+  document.documentElement.dataset.scheme = isLight ? 'light' : 'dark'
   // v0.31.0 shell edge-to-edge: los iconos de las barras del sistema siguen al tema
   setNativeSystemBarsStyle(isLight)
 

@@ -34,6 +34,7 @@
           var mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system'
           var isLight = mode === 'light' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches)
           if (isLight) document.documentElement.classList.add('bk-light')
+          document.documentElement.dataset.scheme = isLight ? 'light' : 'dark'
           var meta = document.querySelector('meta[name="theme-color"]')
           if (meta) meta.setAttribute('content', isLight ? '#F2F4F6' : '#0A0C0F')
         } catch (e) {
