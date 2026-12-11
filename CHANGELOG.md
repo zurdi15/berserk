@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.41.1 - 2026-12-11
+
+### Cambiado
+- Icono nuevo: la runa sobre un cuadrado redondeado verde agua, en la web, en
+  Android y en el reloj.
+
 ## 0.41.0 - 2026-12-11
 
 ### Añadido
