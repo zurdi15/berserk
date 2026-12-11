@@ -1,6 +1,7 @@
 package dev.zurdi.berserk;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebView;
 
@@ -19,6 +20,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BkOngoingPlugin.class);
         super.onCreate(savedInstanceState);
         applyAlarmIntent(getIntent());
+        // Android puede haber matado la app mientras el usuario estaba en el
+        // navegador: la vuelta del SSO llega entonces como arranque
+        applySsoIntent(getIntent());
 
         // v0.19.x (zurdi: "el gesto de atrás de Android cierra la app en vez
         // de ir a la pantalla anterior"): sin el plugin @capacitor/app nadie
@@ -45,6 +49,29 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         applyAlarmIntent(intent);
+        applySsoIntent(intent);
+    }
+
+    /**
+     * 0.42.0: el navegador devuelve el login con un código de un solo uso; se
+     * lo pasamos a la web en la pantalla de login, que lo canjea con el
+     * verificador que guardó antes de salir.
+     */
+    private void applySsoIntent(Intent intent) {
+        Uri data = intent == null ? null : intent.getData();
+        if (data == null || bridge == null) return;
+        if (!"dev.zurdi.berserk".equals(data.getScheme()) || !"sso".equals(data.getHost())) return;
+        // consumido: recrear la Activity no debe reintentar un código gastado
+        intent.setData(null);
+        String code = data.getQueryParameter("code");
+        Uri.Builder target = Uri.parse(bridge.getServerUrl()).buildUpon().path("/login");
+        if (code != null) {
+            target.appendQueryParameter("app_code", code);
+        } else {
+            String error = data.getQueryParameter("error");
+            target.appendQueryParameter("sso", error != null ? error : "failed");
+        }
+        bridge.getWebView().loadUrl(target.build().toString());
     }
 
     /**

@@ -109,7 +109,7 @@ The container's entrypoint runs uvicorn with `--proxy-headers`, but by default i
 
 Every release ships two optional APKs next to the Docker image, built and signed by CI:
 
-- `berserk-vX.Y.Z.apk` — the Android shell ([mobile/](mobile/)): a WebView against your server plus native extras the PWA can't do (system-chronometer notifications for rest, cardio and workout time, an exact end-of-rest alarm, and the Wear OS bridge). Install it directly or through Obtainium; it tells you when a newer APK exists.
+- `berserk-vX.Y.Z.apk` — the Android shell ([mobile/](mobile/)): a WebView against your server plus native extras the PWA can't do (system-chronometer notifications for rest, cardio and workout time, an exact end-of-rest alarm, and the Wear OS bridge). SSO sign-in opens in the phone's browser, so passkeys and your password manager work, and comes back to the app. Install it directly or through Obtainium; it tells you when a newer APK exists.
 - `berserk-wear-vX.Y.Z.apk` — the Galaxy Watch / Wear OS app ([mobile/wear/](mobile/wear/)): the phone publishes each timer to the Wear OS Data Layer and the watch renders it as an ongoing activity on the watch face, with a full-screen countdown and a wrist vibration at zero. It needs the shell on the phone and is installed over ADB Wi-Fi — see [mobile/wear/README.md](mobile/wear/README.md).
 
 ## Development

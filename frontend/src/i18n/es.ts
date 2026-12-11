@@ -38,6 +38,8 @@ export const es = {
   },
   errors: {
     password_login_disabled: 'Aquí solo se entra con SSO.',
+    sso_failed: 'No se pudo entrar con SSO. Inténtalo de nuevo.',
+    invalid_challenge: 'No se pudo iniciar el SSO. Actualiza la app.',
     rotation_not_in_plan: 'Esa rutina no está en el plan',
     rotation_duplicate_routine: 'Una rutina no puede repetirse en el plan',
     unsupported_image_type: 'Formato de imagen no soportado (JPG, PNG o WebP)',

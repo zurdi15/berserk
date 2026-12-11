@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { SSO_LOGIN_URL } from '@/api/auth'
 import { resolveApiErrorMessage } from '@/utils/apiErrors'
+import { finishAppSso, startAppSso } from '@/utils/appSso'
+import { canNativeSso } from '@/utils/nativeShell'
 import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
@@ -29,17 +31,44 @@ const loading = ref(false)
 const redirecting = ref(false)
 
 // el callback OIDC vuelve aquí con ?sso=<motivo> cuando no puede abrir sesión
-const ssoError =
+const ssoError = ref(
   route?.query.sso === 'unknown_user'
     ? t('auth.ssoUnknownUser')
     : route?.query.sso
       ? t('auth.ssoFailed')
-      : ''
+      : '',
+)
 
-function startSso() {
-  redirecting.value = true
-  window.location.assign(SSO_LOGIN_URL)
+async function startSso() {
+  ssoError.value = ''
+  if (!canNativeSso()) {
+    redirecting.value = true
+    window.location.assign(SSO_LOGIN_URL)
+    return
+  }
+  // sin spinner: la app se queda detrás del navegador y, si el usuario lo
+  // cierra sin entrar, el botón tiene que seguir sirviendo
+  try {
+    await startAppSso()
+  } catch {
+    ssoError.value = t('auth.ssoFailed')
+  }
 }
+
+// la shell vuelve del navegador a /login?app_code=…
+onMounted(async () => {
+  const code = route?.query.app_code
+  if (typeof code !== 'string') return
+  redirecting.value = true
+  try {
+    await finishAppSso(code)
+    await auth.refreshMe()
+    await router.replace({ name: 'today' })
+  } catch {
+    ssoError.value = t('auth.ssoFailed')
+    redirecting.value = false
+  }
+})
 
 async function submit() {
   loading.value = true

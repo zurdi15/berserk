@@ -33,6 +33,8 @@ interface OngoingPlugin {
   cancelEndAlarm?: (options?: Record<string, unknown>) => Promise<unknown>
   getAppInfo?: () => Promise<{ versionName?: string }>
   openUrl?: (options: { url: string }) => Promise<unknown>
+  // 0.42.0: abre el login en el navegador; la shell sabe volver por deep link
+  startSso?: (options: { url: string }) => Promise<unknown>
   // v0.28.0 reloj Wear OS (ver el bloque "reloj" al final)
   syncTimer?: (options: WearTimerWire) => Promise<unknown>
   getWearStatus?: () => Promise<Partial<WearStatus>>
@@ -64,6 +66,15 @@ function capacitor(): CapacitorGlobal | null {
 
 export function isNativeShell(): boolean {
   return capacitor() !== null
+}
+
+/** false en la web y en las APK sin `startSso`: ahí el login navega como siempre. */
+export function canNativeSso(): boolean {
+  return Boolean(capacitor()?.Plugins?.BkOngoing?.startSso)
+}
+
+export async function openNativeSso(url: string): Promise<void> {
+  await capacitor()?.Plugins?.BkOngoing?.startSso?.({ url })
 }
 
 // ---------- v0.30.0: notificaciones "bonitas" en el móvil ----------

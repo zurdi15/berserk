@@ -280,6 +280,16 @@ public class BkOngoingPlugin extends Plugin {
         }
     }
 
+    /**
+     * 0.42.0 — login SSO en el navegador del móvil (el WebView no tiene
+     * passkeys ni gestor de contraseñas). Método propio, y no openUrl, porque
+     * su presencia le dice a la web que esta APK sabe recibir la vuelta.
+     */
+    @PluginMethod
+    public void startSso(PluginCall call) {
+        openUrl(call);
+    }
+
     // ---------- reloj Wear OS (v0.28.0) — ver BkWear.java ----------
 
     @Override

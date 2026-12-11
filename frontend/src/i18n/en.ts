@@ -38,6 +38,8 @@ export const en = {
   },
   errors: {
     password_login_disabled: 'Only SSO sign-in is available here.',
+    sso_failed: 'SSO sign-in failed. Try again.',
+    invalid_challenge: 'Could not start SSO. Update the app.',
     rotation_not_in_plan: 'That routine is not in the plan',
     rotation_duplicate_routine: 'A routine cannot repeat in the plan',
     unsupported_image_type: 'Unsupported image format (JPG, PNG or WebP)',

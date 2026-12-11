@@ -18,6 +18,14 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- 0.42.0: la vuelta del SSO desde el navegador
+                 (dev.zurdi.berserk://sso?code=…, ver MainActivity) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dev.zurdi.berserk" android:host="sso" />
+            </intent-filter>
         </activity>
 
         <!-- v0.13.2: receiver que POSTEA la notificación sonora del fin de

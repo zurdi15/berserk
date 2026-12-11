@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from authlib.integrations.starlette_client import OAuthError, StarletteOAuth2App
 from fastapi.responses import RedirectResponse
@@ -5,6 +7,8 @@ from fastapi.testclient import TestClient
 
 from app.config import get_settings
 from app.main import create_app
+from app.routers import oidc
+from app.routers.oidc import s256
 
 from .conftest import ADMIN, bootstrap
 
@@ -104,3 +108,80 @@ def test_solo_sso_cierra_el_login_por_contrasena(make_client):
     resp = client.post("/api/v1/auth/login", json=ADMIN)
     assert resp.status_code == 403
     assert resp.json()["detail"] == "password_login_disabled"
+
+
+VERIFIER = "v" * 43
+
+
+def app_login(client, monkeypatch, username=ADMIN["username"]):
+    """Recorre el login que la app Android abre en el navegador del móvil."""
+
+    async def authorize_redirect(self, request, redirect_uri, **kwargs):
+        return RedirectResponse("https://sso.example.com/authorize")
+
+    monkeypatch.setattr(StarletteOAuth2App, "authorize_redirect", authorize_redirect)
+    fake_provider(monkeypatch, username=username)
+    client.get(f"/api/v1/auth/oidc/login?app_challenge={s256(VERIFIER)}", follow_redirects=False)
+    return callback(client)
+
+
+def code_from(resp):
+    return re.search(r'dev\.zurdi\.berserk://sso\?code=([\w-]+)', resp.text).group(1)
+
+
+def exchange(client, code, verifier=VERIFIER):
+    return client.post("/api/v1/auth/oidc/app", json={"code": code, "verifier": verifier})
+
+
+def test_la_app_recibe_un_codigo_y_el_navegador_se_queda_sin_sesion(make_client, monkeypatch):
+    browser = make_client()
+    bootstrap(browser)
+    browser.cookies.clear()
+    resp = app_login(browser, monkeypatch)
+    assert resp.status_code == 200
+    assert "bk_session" not in resp.headers.get("set-cookie", "")
+    code = code_from(resp)
+    webview = TestClient(browser.app, base_url="https://testserver")
+    assert exchange(webview, code).status_code == 204
+    assert webview.get("/api/v1/auth/me").json()["username"] == ADMIN["username"]
+
+
+def test_el_codigo_de_la_app_es_de_un_solo_uso(make_client, monkeypatch):
+    client = make_client()
+    bootstrap(client)
+    client.cookies.clear()
+    code = code_from(app_login(client, monkeypatch))
+    assert exchange(client, code).status_code == 204
+    client.cookies.clear()
+    assert exchange(client, code).status_code == 401
+
+
+def test_sin_el_verificador_el_codigo_no_vale_y_se_gasta(make_client, monkeypatch):
+    client = make_client()
+    bootstrap(client)
+    client.cookies.clear()
+    code = code_from(app_login(client, monkeypatch))
+    assert exchange(client, code, "x" * 43).status_code == 401
+    assert exchange(client, code).status_code == 401
+    assert client.get("/api/v1/auth/me").status_code == 401
+
+
+def test_el_codigo_de_la_app_caduca(make_client, monkeypatch):
+    client = make_client()
+    bootstrap(client)
+    client.cookies.clear()
+    monkeypatch.setattr(oidc, "APP_CODE_TTL_SECONDS", -1)
+    assert exchange(client, code_from(app_login(client, monkeypatch))).status_code == 401
+
+
+def test_un_fallo_en_el_login_de_la_app_vuelve_a_la_app(make_client, monkeypatch):
+    client = make_client()
+    bootstrap(client)
+    client.cookies.clear()
+    resp = app_login(client, monkeypatch, username="desconocido")
+    assert "dev.zurdi.berserk://sso?error=unknown_user" in resp.text
+
+
+def test_un_reto_mal_formado_se_rechaza(make_client):
+    resp = make_client().get("/api/v1/auth/oidc/login?app_challenge=<script>")
+    assert resp.status_code == 422

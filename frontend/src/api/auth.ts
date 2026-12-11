@@ -28,6 +28,8 @@ export interface AuthStatus {
 export const getStatus = () => api<AuthStatus>('/auth/status')
 // navegación completa, no fetch: el proveedor responde con redirecciones
 export const SSO_LOGIN_URL = '/api/v1/auth/oidc/login'
+export const exchangeAppSso = (code: string, verifier: string) =>
+  api<void>('/auth/oidc/app', { method: 'POST', body: { code, verifier } })
 export const login = (username: string, password: string) =>
   api<UserOut>('/auth/login', { method: 'POST', body: { username, password } })
 export const bootstrap = (username: string, password: string) =>

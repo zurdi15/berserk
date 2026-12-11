@@ -3,14 +3,16 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const push = vi.fn()
+const replace = vi.fn()
 const query: Record<string, string> = {}
 vi.mock('vue-router', () => ({
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push, replace }),
   useRoute: () => ({ query }),
 }))
 
 import { createI18nInstance } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
+import * as authApi from '@/api/auth'
 import LoginView from '../LoginView.vue'
 
 function build() {
@@ -23,7 +25,12 @@ describe('LoginView', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     push.mockClear()
+    replace.mockClear()
     delete query.sso
+    delete query.app_code
+    delete (globalThis as { Capacitor?: unknown }).Capacitor
+    vi.restoreAllMocks()
+    localStorage.clear()
   })
 
   // item 6 (post-0.3.0): el <main> es el único nodo raíz de la plantilla —
@@ -69,5 +76,41 @@ describe('LoginView', () => {
   it('explains why SSO sent the user back', () => {
     query.sso = 'unknown_user'
     expect(build().get('[role="alert"]').text()).toContain('SSO')
+  })
+
+  it('in the app, opens SSO in the phone browser with an S256 challenge', async () => {
+    const startSso = vi.fn().mockResolvedValue(undefined)
+    ;(globalThis as { Capacitor?: unknown }).Capacitor = {
+      isNativePlatform: () => true,
+      Plugins: { BkOngoing: { startSso } },
+    }
+    useAuthStore().sso = true
+    await build().get('[data-testid="sso-btn"]').trigger('click')
+    await vi.waitFor(() => expect(startSso).toHaveBeenCalled())
+
+    const url = new URL(startSso.mock.calls[0]![0].url)
+    const verifier = localStorage.getItem('bk:sso-verifier')!
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))
+    expect(url.pathname).toBe('/api/v1/auth/oidc/login')
+    expect(url.searchParams.get('app_challenge')).toBe(Buffer.from(digest).toString('base64url'))
+  })
+
+  it('exchanges the code the app comes back with and goes in', async () => {
+    const exchange = vi.spyOn(authApi, 'exchangeAppSso').mockResolvedValue(undefined)
+    vi.spyOn(authApi, 'me').mockResolvedValue({ id: 1, username: 'z', is_admin: false, locale: 'es', units: 'kg', timezone: 'Europe/Madrid' })
+    localStorage.setItem('bk:sso-verifier', 'secreto')
+    query.app_code = 'abc'
+    build()
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledWith({ name: 'today' }))
+    expect(exchange).toHaveBeenCalledWith('abc', 'secreto')
+    expect(localStorage.getItem('bk:sso-verifier')).toBeNull()
+  })
+
+  it('stays on the login and says so when the code is rejected', async () => {
+    vi.spyOn(authApi, 'exchangeAppSso').mockRejectedValue(new Error('401'))
+    query.app_code = 'abc'
+    const wrapper = build()
+    await vi.waitFor(() => expect(wrapper.find('[role="alert"]').exists()).toBe(true))
+    expect(replace).not.toHaveBeenCalled()
   })
 })
