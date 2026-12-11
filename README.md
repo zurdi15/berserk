@@ -80,6 +80,11 @@ All settings are environment variables with the `BK_` prefix.
 | `BK_INVITE_TTL_HOURS` | `72` | How long the invite links issued by the admin stay valid |
 | `BK_PUSH_ENABLED` | `true` | Web Push for rest/cardio end alerts (VAPID keys are generated on first start) |
 | `BK_VAPID_SUBJECT` | `mailto:contact@zurdi.dev` | Contact the push services see in the VAPID JWT — set your own |
+| `BK_OIDC_ISSUER` | — | OpenID Connect issuer URL. SSO turns on when this, the client id, the client secret and `BK_PUBLIC_URL` are all set |
+| `BK_OIDC_CLIENT_ID` | — | Client id registered in the provider (confidential client, PKCE S256, redirect URI `<BK_PUBLIC_URL>/api/v1/auth/oidc/callback`) |
+| `BK_OIDC_CLIENT_SECRET` | — | Client secret |
+| `BK_PUBLIC_URL` | — | External URL of the app |
+| `BK_PASSWORD_LOGIN` | `true` | Set to `false` to leave SSO as the only way in (ignored without SSO) |
 | `BK_SERVE_STATIC` | `true` | Serve the SPA (disable only in dev) |
 
 ### Data
@@ -90,7 +95,7 @@ Backups are made from the admin panel: it exports a consistent snapshot of the d
 
 ### Reverse proxy & authentication
 
-Berserk has its own login and is invite-only: no public registration, the first account is the admin, and every other account is created from a single-use invite link. Set `BK_COOKIE_SECURE=true` when serving over HTTPS.
+Berserk has its own login and is invite-only: no public registration, the first account is the admin, and every other account is created from a single-use invite link. With SSO (OpenID Connect) configured, a user signs in to the existing account whose username matches theirs in the provider; SSO never creates accounts. Set `BK_COOKIE_SECURE=true` when serving over HTTPS.
 
 The container's entrypoint runs uvicorn with `--proxy-headers`, but by default it only trusts `X-Forwarded-*` headers from loopback. If you're putting berserk behind nginx, Traefik, Caddy, etc., set `FORWARDED_ALLOW_IPS` to the proxy's address (or `*` if it's trusted infrastructure) so redirects and client IPs resolve correctly:
 

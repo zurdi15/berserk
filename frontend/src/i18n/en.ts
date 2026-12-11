@@ -24,6 +24,9 @@ export const en = {
     create: 'Create account',
     redeemTitle: 'Join the clan',
     redeemHint: "You've been invited to this instance. Create your account.",
+    sso: 'Sign in with SSO',
+    ssoFailed: 'SSO sign-in failed. Try again.',
+    ssoUnknownUser: 'Your SSO user has no account here. Ask for an invite.',
   },
   // v0.6.0 gym offline: shell band + sync toasts
   offline: {
@@ -34,6 +37,7 @@ export const en = {
     syncConflicts: '{n} changes could not be synced (overwritten from elsewhere).',
   },
   errors: {
+    password_login_disabled: 'Only SSO sign-in is available here.',
     rotation_not_in_plan: 'That routine is not in the plan',
     rotation_duplicate_routine: 'A routine cannot repeat in the plan',
     unsupported_image_type: 'Unsupported image format (JPG, PNG or WebP)',

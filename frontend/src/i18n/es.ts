@@ -24,6 +24,9 @@ export const es = {
     create: 'Crear cuenta',
     redeemTitle: 'Únete al clan',
     redeemHint: 'Te han invitado a esta instancia. Crea tu cuenta.',
+    sso: 'Entrar con SSO',
+    ssoFailed: 'No se pudo entrar con SSO. Inténtalo de nuevo.',
+    ssoUnknownUser: 'Tu usuario de SSO no tiene cuenta aquí. Pide una invitación.',
   },
   // v0.6.0 offline de gimnasio: banda del shell + toasts de sincronización
   offline: {
@@ -34,6 +37,7 @@ export const es = {
     syncConflicts: '{n} cambios no se pudieron sincronizar (alguien los pisó desde otro sitio).',
   },
   errors: {
+    password_login_disabled: 'Aquí solo se entra con SSO.',
     rotation_not_in_plan: 'Esa rutina no está en el plan',
     rotation_duplicate_routine: 'Una rutina no puede repetirse en el plan',
     unsupported_image_type: 'Formato de imagen no soportado (JPG, PNG o WebP)',

@@ -18,7 +18,16 @@ export interface UserOut {
   avatar_version?: string | null
 }
 
-export const getStatus = () => api<{ bootstrapped: boolean }>('/auth/status')
+export interface AuthStatus {
+  bootstrapped: boolean
+  // opcionales: un backend anterior al SSO no los manda
+  sso?: boolean
+  password_login?: boolean
+}
+
+export const getStatus = () => api<AuthStatus>('/auth/status')
+// navegación completa, no fetch: el proveedor responde con redirecciones
+export const SSO_LOGIN_URL = '/api/v1/auth/oidc/login'
 export const login = (username: string, password: string) =>
   api<UserOut>('/auth/login', { method: 'POST', body: { username, password } })
 export const bootstrap = (username: string, password: string) =>

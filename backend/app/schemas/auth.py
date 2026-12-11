@@ -53,3 +53,5 @@ class UserOut(BaseModel):
 
 class StatusOut(BaseModel):
     bootstrapped: bool
+    sso: bool = False
+    password_login: bool = True

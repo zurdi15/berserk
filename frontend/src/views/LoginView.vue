@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
 
+import { SSO_LOGIN_URL } from '@/api/auth'
 import { resolveApiErrorMessage } from '@/utils/apiErrors'
 import BkButton from '@/lib/BkButton.vue'
 import BkField from '@/lib/BkField.vue'
@@ -17,11 +19,27 @@ import { useAuthStore } from '@/stores/auth'
 // una respuesta a un desbordamiento real medido.
 const auth = useAuthStore()
 const router = useRouter()
+const route = useRoute()
+const { t } = useI18n()
 
 const username = ref('')
 const password = ref('')
 const error = ref('')
 const loading = ref(false)
+const redirecting = ref(false)
+
+// el callback OIDC vuelve aquí con ?sso=<motivo> cuando no puede abrir sesión
+const ssoError =
+  route?.query.sso === 'unknown_user'
+    ? t('auth.ssoUnknownUser')
+    : route?.query.sso
+      ? t('auth.ssoFailed')
+      : ''
+
+function startSso() {
+  redirecting.value = true
+  window.location.assign(SSO_LOGIN_URL)
+}
 
 async function submit() {
   loading.value = true
@@ -50,20 +68,33 @@ async function submit() {
       </div>
     </Transition>
     <Transition name="bk-rise" appear>
-      <form class="bk-slab w-full max-w-sm p-6 flex flex-col gap-4" @submit.prevent="submit">
+      <div class="bk-slab w-full max-w-sm p-6 flex flex-col gap-4">
         <h2 class="bk-title text-ink-muted">
           {{ $t('auth.loginTitle') }}
         </h2>
-        <BkField v-model="username" :label="$t('auth.username')" autocomplete="username" />
-        <BkField
-          v-model="password"
-          :label="$t('auth.password')"
-          type="password"
-          autocomplete="current-password"
-          :error="error || undefined"
-        />
-        <BkButton type="submit" :loading="loading" block>{{ $t('auth.login') }}</BkButton>
-      </form>
+        <p v-if="ssoError" role="alert" class="text-sm text-danger">{{ ssoError }}</p>
+        <form v-if="auth.passwordLogin" class="flex flex-col gap-4" @submit.prevent="submit">
+          <BkField v-model="username" :label="$t('auth.username')" autocomplete="username" />
+          <BkField
+            v-model="password"
+            :label="$t('auth.password')"
+            type="password"
+            autocomplete="current-password"
+            :error="error || undefined"
+          />
+          <BkButton type="submit" :loading="loading" block>{{ $t('auth.login') }}</BkButton>
+        </form>
+        <BkButton
+          v-if="auth.sso"
+          data-testid="sso-btn"
+          :variant="auth.passwordLogin ? 'ghost' : 'primary'"
+          :loading="redirecting"
+          block
+          @click="startSso"
+        >
+          {{ $t('auth.sso') }}
+        </BkButton>
+      </div>
     </Transition>
   </main>
 </template>

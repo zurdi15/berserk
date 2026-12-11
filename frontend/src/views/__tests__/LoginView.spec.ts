@@ -3,11 +3,14 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const push = vi.fn()
+const query: Record<string, string> = {}
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push }),
+  useRoute: () => ({ query }),
 }))
 
 import { createI18nInstance } from '@/i18n'
+import { useAuthStore } from '@/stores/auth'
 import LoginView from '../LoginView.vue'
 
 function build() {
@@ -20,6 +23,7 @@ describe('LoginView', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     push.mockClear()
+    delete query.sso
   })
 
   // item 6 (post-0.3.0): el <main> es el único nodo raíz de la plantilla —
@@ -40,5 +44,30 @@ describe('LoginView', () => {
     expect(wrapper.findComponent({ name: 'BkRune' }).exists()).toBe(true)
     expect(wrapper.find('form').exists()).toBe(true)
     expect(wrapper.findAll('input')).toHaveLength(2)
+  })
+
+  it('offers SSO next to the form when the server has it', () => {
+    useAuthStore().sso = true
+    const wrapper = build()
+    expect(wrapper.find('form').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="sso-btn"]').exists()).toBe(true)
+  })
+
+  it('shows only the SSO button when password login is off', () => {
+    const auth = useAuthStore()
+    auth.sso = true
+    auth.passwordLogin = false
+    const wrapper = build()
+    expect(wrapper.find('form').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="sso-btn"]').exists()).toBe(true)
+  })
+
+  it('hides SSO when the server does not have it', () => {
+    expect(build().find('[data-testid="sso-btn"]').exists()).toBe(false)
+  })
+
+  it('explains why SSO sent the user back', () => {
+    query.sso = 'unknown_user'
+    expect(build().get('[role="alert"]').text()).toContain('SSO')
   })
 })

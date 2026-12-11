@@ -11,14 +11,14 @@ def test_health(anon: TestClient):
 
 def test_status_flips_after_bootstrap(app):
     with TestClient(app) as fresh:
-        assert fresh.get("/api/v1/auth/status").json() == {"bootstrapped": False}
+        assert fresh.get("/api/v1/auth/status").json()["bootstrapped"] is False
         resp = fresh.post("/api/v1/auth/bootstrap", json=ADMIN)
         assert resp.status_code == 201
         body = resp.json()
         assert body["username"] == ADMIN["username"]
         assert body["is_admin"] is True
         assert "password" not in body and "password_hash" not in body
-        assert fresh.get("/api/v1/auth/status").json() == {"bootstrapped": True}
+        assert fresh.get("/api/v1/auth/status").json()["bootstrapped"] is True
 
 
 def test_bootstrap_sets_session_cookie(app):

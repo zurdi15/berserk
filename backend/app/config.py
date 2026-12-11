@@ -25,6 +25,24 @@ class Settings(BaseSettings):
     # subject es el contacto que los servicios push exigen en el JWT.
     push_enabled: bool = True
     vapid_subject: str = "mailto:contact@zurdi.dev"
+    # SSO por OpenID Connect: solo se activa si están las cuatro. public_url es
+    # la URL externa de la app, de la que sale la redirect_uri registrada en el
+    # proveedor (detrás de un proxy no se puede deducir de la petición)
+    oidc_issuer: str = ""
+    oidc_client_id: str = ""
+    oidc_client_secret: str = ""
+    public_url: str = ""
+    # a False el formulario desaparece y solo se entra por SSO; sin SSO
+    # configurado se ignora, para no dejar la instancia sin ninguna puerta
+    password_login: bool = True
+
+    @property
+    def oidc_enabled(self) -> bool:
+        return all((self.oidc_issuer, self.oidc_client_id, self.oidc_client_secret, self.public_url))
+
+    @property
+    def password_login_enabled(self) -> bool:
+        return self.password_login or not self.oidc_enabled
 
     @property
     def db_path(self) -> Path:

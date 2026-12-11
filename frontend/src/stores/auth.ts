@@ -9,6 +9,8 @@ import { applyLocale } from '@/i18n'
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<UserOut | null>(null)
   const bootstrapped = ref(true)
+  const sso = ref(false)
+  const passwordLogin = ref(true)
   const ready = ref(false)
 
   const isAuthenticated = computed(() => user.value !== null)
@@ -16,7 +18,10 @@ export const useAuthStore = defineStore('auth', () => {
   async function init() {
     if (ready.value) return
     try {
-      bootstrapped.value = (await authApi.getStatus()).bootstrapped
+      const status = await authApi.getStatus()
+      bootstrapped.value = status.bootstrapped
+      sso.value = status.sso ?? false
+      passwordLogin.value = status.password_login ?? true
       if (bootstrapped.value) {
         user.value = await authApi.me()
         applyLocale(user.value.locale)
@@ -90,5 +95,5 @@ export const useAuthStore = defineStore('auth', () => {
     clearActAsStorage()
   }
 
-  return { user, bootstrapped, ready, isAuthenticated, init, refreshMe, login, bootstrapAccount, redeemAccount, logout }
+  return { user, bootstrapped, sso, passwordLogin, ready, isAuthenticated, init, refreshMe, login, bootstrapAccount, redeemAccount, logout }
 })

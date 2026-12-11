@@ -1,4 +1,5 @@
 import logging
+import secrets
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -7,11 +8,13 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.engine import Engine
+from starlette.middleware.sessions import SessionMiddleware
 
 from .auth import get_current_user, require_admin
 from .config import get_settings
 from .db import make_engine, make_sessionmaker
 from .routers import admin, auth, backup, body, calendar as calendar_router, exercises, image_search, media, progress as progress_router, push, rotation, routines, sharing, social, users, workouts
+from .routers.oidc import create_oidc_router
 from .seed import ensure_catalog
 from .services.images import backfill_lq_async
 from .services.push import PushScheduler, VapidKeys
@@ -127,6 +130,19 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     )
     # públicos: auth gestiona su propia protección endpoint a endpoint
     app.include_router(auth.router, prefix=API_PREFIX)
+    if settings.oidc_enabled:
+        # cookie efímera solo para el ida y vuelta al proveedor (state, nonce y
+        # PKCE); la clave puede ser nueva en cada arranque porque nada de larga
+        # vida va firmado con ella
+        app.add_middleware(
+            SessionMiddleware,
+            secret_key=secrets.token_urlsafe(32),
+            session_cookie="bk_oidc",
+            max_age=600,
+            same_site="lax",
+            https_only=settings.public_url.startswith("https://"),
+        )
+        app.include_router(create_oidc_router(settings), prefix=API_PREFIX)
 
     @app.get(f"{API_PREFIX}/health", tags=["health"])
     def health():

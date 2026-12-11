@@ -15,6 +15,7 @@ from ..auth import (
     set_session_cookie,
     verify_password,
 )
+from ..config import get_settings
 from ..db import get_db
 from ..models import User, utcnow
 from ..schemas.auth import Credentials, LoginIn, PasswordChangeIn, StatusOut, UserOut
@@ -25,7 +26,12 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.get("/status", response_model=StatusOut)
 def auth_status(db: Session = Depends(get_db)):
-    return StatusOut(bootstrapped=bool(db.scalar(select(func.count(User.id)))))
+    settings = get_settings()
+    return StatusOut(
+        bootstrapped=bool(db.scalar(select(func.count(User.id)))),
+        sso=settings.oidc_enabled,
+        password_login=settings.password_login_enabled,
+    )
 
 
 @router.post("/bootstrap", response_model=UserOut, status_code=201)
@@ -51,6 +57,8 @@ def me(user: CurrentUser):
 
 @router.post("/login", response_model=UserOut)
 def login(payload: LoginIn, response: Response, db: Session = Depends(get_db)):
+    if not get_settings().password_login_enabled:
+        raise HTTPException(status_code=403, detail="password_login_disabled")
     user = db.scalar(select(User).where(User.username == payload.username))
     if user is None:
         dummy_password_check(payload.password)

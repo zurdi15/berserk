@@ -4,6 +4,7 @@
   "webDir": "www",
   "server": {
     "url": "https://berserk.ginnugagap.net",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": ["auth.ginnugagap.net"]
   }
 }
