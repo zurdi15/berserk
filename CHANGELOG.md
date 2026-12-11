@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.42.0 - 2026-12-11
+
+### Arreglado
+- En la app de Android ya se puede entrar con passkey: el botón de SSO abre el
+  navegador del móvil (donde funcionan la passkey y tu gestor de contraseñas) y
+  al terminar vuelve solo a la app. Necesita instalar la APK de esta versión.
+
 ## 0.41.1 - 2026-12-11
 
 ### Cambiado
