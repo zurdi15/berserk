@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.41.0 - 2026-12-11
+
+### Añadido
+- Se puede entrar con SSO: un botón en la pantalla de inicio de sesión lleva a
+  tu proveedor y vuelve con la sesión abierta en tu cuenta de siempre. El
+  usuario y la contraseña siguen funcionando igual.
+
 ## 0.40.19 - 2026-12-01
 
 ### Arreglado
