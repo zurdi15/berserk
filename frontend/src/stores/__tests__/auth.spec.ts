@@ -67,6 +67,25 @@ describe('auth store', () => {
     expect(store.ready).toBe(true)
   })
 
+  it('logout goes on to close the provider session when the server says where', async () => {
+    const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => {})
+    vi.mocked(authApi.logout).mockResolvedValue({ redirect: 'https://sso.example.com/logout?rd=https://app.example.com/' })
+    await useAuthStore().logout()
+    expect(assign).toHaveBeenCalledWith('https://sso.example.com/logout?rd=https://app.example.com/')
+    assign.mockRestore()
+  })
+
+  it('in the app, closes it in the phone browser and asks to come back', async () => {
+    const startSso = vi.fn().mockResolvedValue(undefined)
+    ;(globalThis as { Capacitor?: unknown }).Capacitor = { isNativePlatform: () => true, Plugins: { BkOngoing: { startSso } } }
+    vi.mocked(authApi.logout).mockResolvedValue({ redirect: 'https://sso.example.com/logout?rd=https://app.example.com/' })
+    await useAuthStore().logout()
+    const url = new URL(startSso.mock.calls[0]![0].url)
+    expect(url.origin + url.pathname).toBe('https://sso.example.com/logout')
+    expect(url.searchParams.get('rd')).toBe(`${window.location.origin}/api/v1/auth/oidc/logged-out`)
+    delete (globalThis as { Capacitor?: unknown }).Capacitor
+  })
+
   it('logout clears user-scoped stores to prevent cross-user state bleed', async () => {
     vi.mocked(authApi.logout).mockResolvedValue(undefined)
     const authStore = useAuthStore()

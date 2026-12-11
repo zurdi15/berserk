@@ -89,6 +89,12 @@ def create_oidc_router(settings: Settings) -> APIRouter:
             return _return_to_app(f"error={reason}")
         return RedirectResponse(f"/login?sso={reason}")
 
+    @router.get("/logged-out")
+    def logged_out():
+        # vuelta a la app Android después de cerrar la sesión en el navegador;
+        # un error vacío la deja en el login sin ningún aviso
+        return _return_to_app("error=")
+
     @router.get("/login")
     async def login(request: Request, app_challenge: str | None = None):
         request.session.pop("app_challenge", None)

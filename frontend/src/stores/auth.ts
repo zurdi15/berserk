@@ -61,7 +61,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout() {
-    await authApi.logout()
+    const redirect = (await authApi.logout())?.redirect
     user.value = null
     // cerrar sesión no puede dejar el "viendo a X" ni el entreno cacheado del usuario anterior
     // se importan aquí para evitar problemas con el orden de inicialización
@@ -93,6 +93,11 @@ export const useAuthStore = defineStore('auth', () => {
     // login posterior de un no-admin con el header residual sería 403 en todo
     const { clearActAsStorage } = await import('@/utils/actAs')
     clearActAsStorage()
+    // lo último: en la web esto abandona la página
+    if (redirect) {
+      const { endSsoSession } = await import('@/utils/appSso')
+      await endSsoSession(redirect)
+    }
   }
 
   return { user, bootstrapped, sso, passwordLogin, ready, isAuthenticated, init, refreshMe, login, bootstrapAccount, redeemAccount, logout }

@@ -34,7 +34,8 @@ export const login = (username: string, password: string) =>
   api<UserOut>('/auth/login', { method: 'POST', body: { username, password } })
 export const bootstrap = (username: string, password: string) =>
   api<UserOut>('/auth/bootstrap', { method: 'POST', body: { username, password } })
-export const logout = () => api<void>('/auth/logout', { method: 'POST' })
+/** `redirect` viene cuando además hay que cerrar la sesión del proveedor SSO */
+export const logout = () => api<{ redirect?: string } | undefined>('/auth/logout', { method: 'POST' })
 export const me = () => api<UserOut>('/auth/me')
 // v0.27.0: username entra aquí (antes solo el admin podía renombrar, vía
 // /admin/users/{id}) — el backend responde 409 username_taken si choca

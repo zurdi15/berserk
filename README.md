@@ -85,6 +85,7 @@ All settings are environment variables with the `BK_` prefix.
 | `BK_OIDC_CLIENT_ID` | — | Client id registered in the provider (confidential client, PKCE S256, redirect URI `<BK_PUBLIC_URL>/api/v1/auth/oidc/callback`) |
 | `BK_OIDC_CLIENT_SECRET` | — | Client secret |
 | `BK_PUBLIC_URL` | — | External URL of the app |
+| `BK_OIDC_LOGOUT_URL` | — | Where signing out goes, to end the provider session too (Authelia: `https://<authelia>/logout?rd=<BK_PUBLIC_URL>`) |
 | `BK_PASSWORD_LOGIN` | `true` | Set to `false` to leave SSO as the only way in (ignored without SSO) |
 | `BK_SERVE_STATIC` | `true` | Serve the SPA (disable only in dev) |
 

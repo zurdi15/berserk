@@ -185,3 +185,24 @@ def test_un_fallo_en_el_login_de_la_app_vuelve_a_la_app(make_client, monkeypatch
 def test_un_reto_mal_formado_se_rechaza(make_client):
     resp = make_client().get("/api/v1/auth/oidc/login?app_challenge=<script>")
     assert resp.status_code == 422
+
+
+def test_salir_dice_donde_cerrar_la_sesion_del_proveedor(make_client, monkeypatch):
+    client = make_client(BK_OIDC_LOGOUT_URL="https://sso.example.com/logout")
+    bootstrap(client)
+    resp = client.post("/api/v1/auth/logout")
+    assert resp.status_code == 200
+    assert resp.json() == {"redirect": "https://sso.example.com/logout"}
+    assert client.get("/api/v1/auth/me").status_code == 401
+
+
+def test_sin_url_de_salida_el_logout_se_queda_como_estaba(make_client):
+    client = make_client()
+    bootstrap(client)
+    assert client.post("/api/v1/auth/logout").status_code == 204
+
+
+def test_tras_salir_en_el_navegador_se_vuelve_a_la_app(make_client):
+    resp = make_client().get("/api/v1/auth/oidc/logged-out")
+    assert resp.status_code == 200
+    assert "dev.zurdi.berserk://sso?error=" in resp.text

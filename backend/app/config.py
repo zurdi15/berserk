@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     # a False el formulario desaparece y solo se entra por SSO; sin SSO
     # configurado se ignora, para no dejar la instancia sin ninguna puerta
     password_login: bool = True
+    # a dónde mandar el navegador al salir para cerrar también la sesión del
+    # proveedor; sin esto, el siguiente SSO vuelve a entrar sin preguntar
+    oidc_logout_url: str = ""
 
     @property
     def oidc_enabled(self) -> bool:
