@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.43.1 - 2026-12-11
+
+### Cambiado
+- En Perfil → Cuenta ya no sale el cambio de contraseña: se entra con SSO y no
+  servía para nada.
+
 ## 0.43.0 - 2026-12-11
 
 ### Arreglado
