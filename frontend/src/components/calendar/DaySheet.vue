@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { AuField, AuTimeField } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import BkButton from '@/lib/BkButton.vue'
-import BkTimeField from '@/lib/BkTimeField.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkUser from '@/lib/BkUser.vue'
@@ -394,12 +394,9 @@ loadDayInfo()
       >
         <div class="space-y-3 p-4">
           <!-- v0.11.0: hora de inicio opcional del retro, elegible YA al crear -->
-          <BkTimeField
-            v-model="pastWorkoutTime"
-            :label="$t('workout.startTime')"
-            :hint="$t('calendar.optional')"
-            data-testid="past-workout-time"
-          />
+          <AuField :label="$t('workout.startTime')" :hint="$t('calendar.optional')" data-testid="past-workout-time">
+            <AuTimeField v-model="pastWorkoutTime" />
+          </AuField>
           <BkButton
             variant="primary"
             block

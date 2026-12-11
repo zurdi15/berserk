@@ -132,6 +132,7 @@ export const core = {
     spring: 'cubic-bezier(0.34, 1.4, 0.44, 1)',
     carve: 'cubic-bezier(0.7, 0, 0.2, 1)',
     inout: 'cubic-bezier(0.45, 0, 0.55, 1)',
+    standard: 'cubic-bezier(0, 0, 0.2, 1)',
     linear: 'linear',
   },
   // noise: la capa de niebla global (body::before) vive POR ENCIMA de todo,

@@ -46,7 +46,7 @@ describe('SetForm', () => {
   // entrada directa — el valor tecleado viaja al payload sin cuantizar al step
   it('v0.17.1: typing a comma-decimal weight directly lands in the payload (62,5 → 62.5 kg)', async () => {
     wrapper = build('strength', 'kg')
-    await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+    await wrapper.get('button[aria-label^="Edit value"]').trigger('click')
     const input = wrapper.get('input[inputmode="decimal"]')
     await input.setValue('62,5')
     await input.trigger('keydown', { key: 'Enter' })
@@ -66,7 +66,7 @@ describe('SetForm', () => {
 
       await wrapper.get('[data-testid="load-mode-level"]').trigger('click')
       // entrada directa del nivel (v0.17.1) — 12 tal cual, sin conversión lb
-      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      await wrapper.get('button[aria-label^="Edit value"]').trigger('click')
       const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('12')
       await input.trigger('keydown', { key: 'Enter' })
@@ -90,7 +90,7 @@ describe('SetForm', () => {
       expect(wrapper.get('[data-testid="load-mode-level"]').attributes('aria-pressed')).toBe('true')
       // el valor precarga el nivel tal cual, sin sufijo kg y con los
       // discos deshabilitados (v0.25.0: disabled, no oculto)
-      expect(wrapper.get('button[aria-label^="Editar"]').text()).toContain('14')
+      expect(wrapper.get('button[aria-label^="Edit value"]').text()).toContain('14')
       expect(wrapper.get('[data-testid="plate-calc-open"]').attributes('disabled')).toBeDefined()
     })
 
@@ -108,16 +108,16 @@ describe('SetForm', () => {
     it('switching modes resets the value (80 kg is not "level 80"), restoring the prefill when it matches', async () => {
       wrapper = build('strength', 'kg', { initialSet: { weight_kg: 80, reps: 5, load_mode: 'weight' } })
       await wrapper.get('[data-testid="load-mode-level"]').trigger('click')
-      expect(wrapper.get('button[aria-label^="Editar"]').text()).toContain('10')
+      expect(wrapper.get('button[aria-label^="Edit value"]').text()).toContain('10')
       await wrapper.get('[data-testid="load-mode-weight"]').trigger('click')
       // vuelta al modo del prefill: recupera los 80 kg
-      expect(wrapper.get('button[aria-label^="Editar"]').text()).toContain('80')
+      expect(wrapper.get('button[aria-label^="Edit value"]').text()).toContain('80')
     })
 
     it('bodyweight also carries the toggle and stamps the mode when weight is present', async () => {
       wrapper = build('bodyweight', 'kg')
       await wrapper.get('[data-testid="load-mode-level"]').trigger('click')
-      await wrapper.get('button[aria-label^="Editar"]').trigger('click')
+      await wrapper.get('button[aria-label^="Edit value"]').trigger('click')
       const input = wrapper.get('input[inputmode="decimal"]')
       await input.setValue('6')
       await input.trigger('keydown', { key: 'Enter' })
@@ -148,7 +148,7 @@ describe('SetForm', () => {
 
   it('bodyweight includes weight_kg once bumped above zero', async () => {
     wrapper = build('bodyweight')
-    const plus = wrapper.findAll('button[aria-label="Aumentar"]')[1]
+    const plus = wrapper.findAll('button[aria-label="Increase"]')[1]
     await plus.trigger('click', { detail: 0 })
     await wrapper.find('form').trigger('submit')
     const payload = wrapper.emitted('submit')![0][0] as Record<string, unknown>
@@ -167,7 +167,7 @@ describe('SetForm', () => {
 
   it('cardio includes distance_m once bumped above zero', async () => {
     wrapper = build('cardio')
-    const plus = wrapper.findAll('button[aria-label="Aumentar"]')[1]
+    const plus = wrapper.findAll('button[aria-label="Increase"]')[1]
     await plus.trigger('click', { detail: 0 })
     await wrapper.find('form').trigger('submit')
     const payload = wrapper.emitted('submit')![0][0] as Record<string, unknown>
@@ -226,7 +226,7 @@ describe('SetForm', () => {
     await wrapper.find('form').trigger('submit')
     const first = wrapper.emitted('submit')![0][0] as Record<string, unknown>
 
-    const plus = wrapper.findAll('button[aria-label="Aumentar"]')[0]
+    const plus = wrapper.findAll('button[aria-label="Increase"]')[0]
     await plus.trigger('click', { detail: 0 })
     await wrapper.find('form').trigger('submit')
     const second = wrapper.emitted('submit')![1][0] as Record<string, unknown>
@@ -242,7 +242,7 @@ describe('SetForm', () => {
 
   it('reps stepper clamps at the backend minimum of 1 (ge=1)', async () => {
     wrapper = build('strength')
-    const minus = wrapper.findAll('button[aria-label="Reducir"]')[1]
+    const minus = wrapper.findAll('button[aria-label="Decrease"]')[1]
     for (let i = 0; i < 10; i++) {
       await minus.trigger('click', { detail: 0 })
     }
@@ -253,7 +253,7 @@ describe('SetForm', () => {
 
   it('strength weight stepper clamps at the backend minimum of 2.5 (gt=0)', async () => {
     wrapper = build('strength')
-    const minus = wrapper.findAll('button[aria-label="Reducir"]')[0]
+    const minus = wrapper.findAll('button[aria-label="Decrease"]')[0]
     for (let i = 0; i < 10; i++) {
       await minus.trigger('click', { detail: 0 })
     }
@@ -264,7 +264,7 @@ describe('SetForm', () => {
 
   it('timed duration stepper clamps at the backend minimum of 1 (ge=1)', async () => {
     wrapper = build('timed')
-    const minus = wrapper.findAll('button[aria-label="Reducir"]')[0]
+    const minus = wrapper.findAll('button[aria-label="Decrease"]')[0]
     for (let i = 0; i < 5; i++) {
       await minus.trigger('click', { detail: 0 })
     }
@@ -277,7 +277,7 @@ describe('SetForm', () => {
     wrapper = build('strength', 'lb')
     expect(wrapper.text()).toContain('45')
 
-    const plus = wrapper.findAll('button[aria-label="Aumentar"]')[0]
+    const plus = wrapper.findAll('button[aria-label="Increase"]')[0]
     await plus.trigger('click', { detail: 0 })
     await wrapper.find('form').trigger('submit')
     const payload = wrapper.emitted('submit')![0][0] as Record<string, unknown>
@@ -344,7 +344,7 @@ describe('SetForm', () => {
           .findAll('button')
           .filter((b) => {
             const testid = b.attributes('data-testid') ?? ''
-            const isValueButton = (b.attributes('aria-label') ?? '').startsWith('Editar')
+            const isValueButton = (b.attributes('aria-label') ?? '').startsWith('Edit value')
             return !isValueButton && !testid.startsWith('load-mode-')
           })
         expect(gridButtons.length).toBeGreaterThan(0)

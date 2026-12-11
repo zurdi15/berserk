@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import BkButton from '@/lib/BkButton.vue'
 import BkSheet from '@/lib/BkSheet.vue'
-import BkStepper from '@/lib/BkStepper.vue'
 import {
   CARDIO_DURATION_MAX_SECONDS,
   CARDIO_DURATION_MIN_SECONDS,
@@ -44,7 +44,7 @@ const label = computed(() => formatDuration(seconds.value))
   <BkSheet :open="open" :title="t('workout.cardio.howLong')" @close="emit('close')">
     <div class="flex flex-col items-center gap-4 p-4" data-testid="cardio-duration-picker">
       <div class="w-full max-w-64">
-        <BkStepper
+        <AuStepper
           v-model="seconds"
           :step="CARDIO_DURATION_STEP_SECONDS"
           :min="CARDIO_DURATION_MIN_SECONDS"

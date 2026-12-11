@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuDateField, AuField, AuStepper, AuTimeField } from 'audhumla'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -16,11 +17,8 @@ import NeonPulse from '@/components/workout/NeonPulse.vue'
 import SaveAsRoutineSheet from '@/components/workout/SaveAsRoutineSheet.vue'
 import WorkoutExerciseCard from '@/components/workout/WorkoutExerciseCard.vue'
 import BkButton from '@/lib/BkButton.vue'
-import BkDateField from '@/lib/BkDateField.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkStepper from '@/lib/BkStepper.vue'
-import BkTimeField from '@/lib/BkTimeField.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -254,15 +252,19 @@ onMounted(() => {
     </div>
 
     <div class="bk-slab p-4 space-y-3" :style="{ '--bk-stagger-i': 1 }">
-      <BkDateField v-model="dateModel" :label="t('calendar.date')" />
+      <AuField :label="t('calendar.date')">
+        <AuDateField v-model="dateModel" />
+      </AuField>
 
       <!-- item 5 (post-0.3.0): timing editable — 8A crea el retroactivo con
            duración 0, esto deja corregirla desde aquí -->
       <div v-if="finished" class="grid grid-cols-2 gap-3">
-        <BkTimeField v-model="startTimeModel" :label="t('workout.startTime')" />
+        <AuField :label="t('workout.startTime')">
+          <AuTimeField v-model="startTimeModel" />
+        </AuField>
         <div class="min-w-0 flex flex-col items-center">
           <span class="block text-xs text-ink-muted mb-2">{{ t('workout.durationMinutes') }}</span>
-          <BkStepper v-model="durationMinutes" size="compact" :step="5" :min="0" :max="600" suffix="min" />
+          <AuStepper v-model="durationMinutes" size="compact" :step="5" :min="0" :max="600" suffix="min" />
         </div>
       </div>
       <p v-if="finished && startTimeModel" class="text-sm text-ink-faint" data-testid="workout-time-range">

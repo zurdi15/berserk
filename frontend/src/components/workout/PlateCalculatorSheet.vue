@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -6,7 +7,6 @@ import { getPlateConfig, setPlateConfig } from '@/utils/uiPrefs'
 import BkButton from '@/lib/BkButton.vue'
 import BkSelect from '@/lib/BkSelect.vue'
 import BkSheet from '@/lib/BkSheet.vue'
-import BkStepper from '@/lib/BkStepper.vue'
 import {
   BAR_OPTIONS,
   defaultPlateConfig,
@@ -75,7 +75,7 @@ function formatPlate(weight: number): string {
     <div class="space-y-4" data-testid="plate-calculator">
       <div>
         <span class="block text-xs text-ink-muted mb-2 text-center">{{ t('workout.plates.target') }}</span>
-        <BkStepper v-model="target" :step="units === 'kg' ? 2.5 : 5" :min="0" :max="units === 'kg' ? 500 : 1100" :suffix="units" />
+        <AuStepper v-model="target" :step="units === 'kg' ? 2.5 : 5" :min="0" :max="units === 'kg' ? 500 : 1100" :suffix="units" />
       </div>
 
       <BkSelect
@@ -125,7 +125,7 @@ function formatPlate(weight: number): string {
           >
             <span class="bk-metric text-sm text-ink w-16 shrink-0">{{ formatPlate(slot.weight) }} {{ units }}</span>
             <div class="flex-1 max-w-40">
-              <BkStepper
+              <AuStepper
                 :model-value="slot.pairs"
                 size="compact"
                 :step="1"

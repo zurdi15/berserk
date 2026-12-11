@@ -284,7 +284,7 @@ describe('WorkoutExerciseCard', () => {
 
       // item 2 (post-0.3.0): el stepper del cajón ahora es size="compact"
       // (text-lg, no el text-2xl de "md") — ver SetForm.vue
-      const weightDisplay = document.body.querySelector('.bk-metric.text-lg')
+      const weightDisplay = document.body.querySelector('.font-mono.text-lg')
       expect(weightDisplay?.textContent).toContain('100')
 
       await drawerForm().trigger('submit')
@@ -311,7 +311,7 @@ describe('WorkoutExerciseCard', () => {
       // el primer "Aumentar" del drawer es el del peso (stepper de peso
       // antes que el de reps en la rama strength de SetForm)
       const weightPlus = new DOMWrapper(
-        document.body.querySelectorAll('[aria-label="Aumentar"]')[0] as HTMLElement,
+        document.body.querySelectorAll('[aria-label="Increase"]')[0] as HTMLElement,
       )
       await weightPlus.trigger('click', { detail: 0 })
       await drawerForm().trigger('submit')
@@ -375,7 +375,7 @@ describe('WorkoutExerciseCard', () => {
       // LUEGO reps 5/40kg (set 2, calentamiento) — el último set SIN MÁS es
       // el calentamiento, pero el prefill debe ignorarlo y usar el 100kg de
       // la serie de trabajo (ver setDefaults.ts::resolveNewSetDefaults)
-      const weightDisplay = document.body.querySelector('.bk-metric.text-lg')
+      const weightDisplay = document.body.querySelector('.font-mono.text-lg')
       expect(weightDisplay?.textContent).toContain('100')
     })
 
@@ -384,8 +384,8 @@ describe('WorkoutExerciseCard', () => {
       mountCard({ workoutExercise: emptyExercise, routines, routineId: 1 })
       await openDrawer(20)
 
-      const weightDisplay = document.body.querySelector('.bk-metric.text-lg')
-      const repsDisplay = document.body.querySelectorAll('.bk-metric.text-lg')[1]
+      const weightDisplay = document.body.querySelector('.font-mono.text-lg')
+      const repsDisplay = document.body.querySelectorAll('.font-mono.text-lg')[1]
       // target_weight_kg es null en el fixture de rutina, así que cae al
       // default de medición (20kg); target_reps sí está fijado (8)
       expect(weightDisplay?.textContent).toContain('20')
@@ -404,7 +404,7 @@ describe('WorkoutExerciseCard', () => {
       mountCard({ workoutExercise: emptyExercise, actions })
       await openDrawer(20)
 
-      const weightDisplay = document.body.querySelector('.bk-metric.text-lg')
+      const weightDisplay = document.body.querySelector('.font-mono.text-lg')
       expect(weightDisplay?.textContent).toContain('82.5')
     })
   })
@@ -565,7 +565,7 @@ describe('WorkoutExerciseCard', () => {
       await chip.trigger('click')
       await flushPromises()
       // el cajón abre con el peso sugerido ya puesto (valor del stepper)
-      const stepperValues = [...document.body.querySelectorAll('button[aria-label^="Editar"]')].map((el) => el.textContent)
+      const stepperValues = [...document.body.querySelectorAll('button[aria-label^="Edit value"]')].map((el) => el.textContent)
       expect(stepperValues.some((v) => v?.includes('62.5'))).toBe(true)
     })
 
@@ -821,7 +821,7 @@ describe('WorkoutExerciseCard', () => {
         await flushPromises()
         await byTestId('cardio-duration-preset-5').trigger('click')
         await flushPromises()
-        const plus = document.body.querySelector('[data-testid="cardio-duration-picker"] button[aria-label="Aumentar"]') as HTMLElement
+        const plus = document.body.querySelector('[data-testid="cardio-duration-picker"] button[aria-label="Increase"]') as HTMLElement
         plus.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }))
         await flushPromises()
         await byTestId('cardio-start-confirm').trigger('click')
@@ -1063,10 +1063,10 @@ describe('WorkoutExerciseCard', () => {
       await byTestId('rest-toggle-20').trigger('click')
 
       const manual = byTestId('rest-manual-20')
-      // el stepper del descanso es el ÚNICO BkStepper montado (el cajón de
+      // el stepper del descanso es el ÚNICO AuStepper montado (el cajón de
       // series está cerrado), así que se localiza por el árbol de componentes
       // (findComponent atraviesa el Teleport del sheet; el DOM no)
-      const stepper = wrapper.findComponent({ name: 'BkStepper' })
+      const stepper = wrapper.findComponent({ name: 'AuStepper' })
       expect(stepper.props('step')).toBe(5)
       expect(stepper.props('min')).toBe(5)
       expect(stepper.props('max')).toBe(900)
@@ -1074,7 +1074,7 @@ describe('WorkoutExerciseCard', () => {
       // override ni rutina), no un 0/vacío desconectado del resto del picker
       expect(stepper.props('modelValue')).toBe(60)
 
-      const plusButton = manual.findAll('button').find((b) => b.attributes('aria-label') === 'Aumentar')!
+      const plusButton = manual.findAll('button').find((b) => b.attributes('aria-label') === 'Increase')!
       await plusButton.trigger('pointerdown')
       await plusButton.trigger('pointerup')
       await flushPromises()

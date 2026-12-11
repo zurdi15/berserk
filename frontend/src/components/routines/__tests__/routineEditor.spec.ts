@@ -411,7 +411,7 @@ describe('RoutineEditorSheet', () => {
     expect(dialog.textContent).toContain(String(kgToDisplay(100, 'lb')))
 
     // el último stepper "Aumentar" de la fila es el de peso objetivo (sets, reps, peso)
-    const plusButtons = dialog.querySelectorAll('button[aria-label="Aumentar"]')
+    const plusButtons = dialog.querySelectorAll('button[aria-label="Increase"]')
     const weightPlus = plusButtons[plusButtons.length - 1] as HTMLButtonElement
     weightPlus.dispatchEvent(new MouseEvent('click', { detail: 0, bubbles: true, cancelable: true }))
     await wrapper.vm.$nextTick()

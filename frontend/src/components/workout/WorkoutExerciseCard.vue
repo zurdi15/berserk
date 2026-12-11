@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuStepper } from 'audhumla'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -46,7 +47,6 @@ import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSheet from '@/lib/BkSheet.vue'
-import BkStepper from '@/lib/BkStepper.vue'
 import type { RuneName } from '@/lib/runes'
 import { cancelWebPushTimer, scheduleWebPushTimer } from '@/utils/webPush'
 
@@ -1373,7 +1373,7 @@ async function moveDown() {
             </button>
           </div>
           <div v-if="restPickerOpen" class="w-40 mt-2" :data-testid="`rest-manual-${workoutExercise.id}`">
-            <BkStepper
+            <AuStepper
               :model-value="effectiveRestSeconds"
               size="compact"
               :step="REST_STEP_SECONDS"

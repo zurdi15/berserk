@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuStepper } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -22,7 +23,6 @@ import BkRadio from '@/lib/BkRadio.vue'
 import BkField from '@/lib/BkField.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSelect from '@/lib/BkSelect.vue'
-import BkStepper from '@/lib/BkStepper.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
 import BkSheet from '@/lib/BkSheet.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
@@ -771,7 +771,7 @@ async function confirmDelete() {
             </div>
             <p class="text-xs text-ink-faint text-center">{{ $t('library.imageFrameHint') }}</p>
             <div v-if="editingId !== null" class="w-44 mx-auto" data-testid="exercise-image-zoom">
-              <BkStepper
+              <AuStepper
                 :model-value="frameZoom"
                 size="compact"
                 editable

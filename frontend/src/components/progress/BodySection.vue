@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuDateField, AuField } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -18,7 +19,6 @@ import { updateSettings } from '@/api/auth'
 import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkButton from '@/lib/BkButton.vue'
 import BkChart from '@/lib/BkChart.vue'
-import BkDateField from '@/lib/BkDateField.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkField from '@/lib/BkField.vue'
 import BkSheet from '@/lib/BkSheet.vue'
@@ -499,7 +499,9 @@ watch(() => athlete.userId, load, { immediate: true })
       <h3 class="text-sm font-medium text-ink">{{ t('body.photos.title') }}</h3>
       <div class="flex items-end gap-2">
         <div class="flex-1 min-w-0">
-          <BkDateField v-model="photoDate" :label="t('body.date')" />
+          <AuField :label="t('body.date')">
+        <AuDateField v-model="photoDate" />
+      </AuField>
         </div>
         <BkButton
           variant="ghost"
@@ -577,7 +579,9 @@ watch(() => athlete.userId, load, { immediate: true })
 
     <BkSheet :open="sheetOpen" :title="editingEntry ? t('body.editEntry') : t('body.newEntry')" @close="closeSheet">
       <div class="space-y-3">
-        <BkDateField v-model="date" :label="t('body.date')" />
+        <AuField :label="t('body.date')">
+        <AuDateField v-model="date" />
+      </AuField>
         <BkField v-model="weightStr" type="number" mono :label="`${t('body.weight')} (${units})`" />
         <BkField v-model="waistStr" type="number" mono :label="`${t('body.waist')} (cm)`" />
         <BkField v-model="chestStr" type="number" mono :label="`${t('body.chest')} (cm)`" />

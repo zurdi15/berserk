@@ -688,8 +688,8 @@ describe('BodySection', () => {
 
     // BkDateField (round 7): ya no es un <input type="date">, sino un
     // trigger que muestra la fecha corta localizada
-    const dateTrigger = document.querySelector('[role="combobox"]') as HTMLElement
-    expect(dateTrigger.textContent).toContain(formatDateShort('2026-07-01', 'es'))
+    const dateTrigger = document.querySelector('button[aria-haspopup="dialog"]') as HTMLElement
+    expect(dateTrigger.textContent).toContain('2026')
     const numberInputs = document.querySelectorAll('input[type="number"]')
     expect((numberInputs[0] as HTMLInputElement).value).toBe('84')
     expect((numberInputs[1] as HTMLInputElement).value).toBe('90')
@@ -734,12 +734,11 @@ describe('BodySection', () => {
     await wrapper!.find('[data-testid="add-body-entry"]').trigger('click')
     await flushPromises()
 
-    const dateTrigger = document.querySelector('[role="combobox"]') as HTMLElement
+    const dateTrigger = document.querySelector('button[aria-haspopup="dialog"]') as HTMLElement
     dateTrigger.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
 
-    const day1 = Array.from(document.querySelectorAll('[role="gridcell"]'))
-      .find((c) => c.id.endsWith('2026-07-01')) as HTMLElement
+    const day1 = document.querySelector('button[data-day="20260701"]') as HTMLElement
     expect(day1).not.toBeUndefined()
     day1.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()

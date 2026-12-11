@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuStepper } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -6,7 +7,6 @@ import type { LoadMode, Measurement, SetIn, SetOut } from '@/api/domain'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import BkButton from '@/lib/BkButton.vue'
 import BkSelect from '@/lib/BkSelect.vue'
-import BkStepper from '@/lib/BkStepper.vue'
 import { CARDIO_DURATION_MAX_SECONDS, CARDIO_DURATION_STEP_SECONDS, formatDuration } from './duration'
 import { LEVEL_UI, WEIGHT_UI } from './loadSteps'
 import PlateCalculatorSheet from './PlateCalculatorSheet.vue'
@@ -215,14 +215,14 @@ function submit(keepOpen: boolean) {
           </div>
           <!-- v0.17.1 (zurdi): tocar el valor abre entrada directa —
                "literalmente cualquier peso", con coma o punto decimal -->
-          <BkStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="isLevel ? 1 : 2.5" :max="loadMax" :suffix="loadSuffix" />
+          <AuStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="isLevel ? 1 : 2.5" :max="loadMax" :suffix="loadSuffix" />
         </div>
         <div class="min-w-0 flex flex-col items-center">
           <!-- v0.23.1 (zurdi: "el peso/nivel no está alineado con las reps"):
                misma altura h-6 que el toggle kg/nivel de la otra columna,
                para que los DOS steppers queden a ras -->
           <span class="h-6 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
-          <BkStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
+          <AuStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
         </div>
       </div>
       <!-- v0.12.0: calculadora de discos — abre con el peso actual como
@@ -242,7 +242,7 @@ function submit(keepOpen: boolean) {
                misma altura h-6 que el toggle kg/nivel de la otra columna,
                para que los DOS steppers queden a ras -->
           <span class="h-6 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
-        <BkStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
+        <AuStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
       </div>
       <div class="min-w-0 flex flex-col items-center">
         <!-- mismo toggle que en fuerza — el lastre opcional también puede
@@ -269,13 +269,13 @@ function submit(keepOpen: boolean) {
             {{ t('workout.level') }}
           </button>
         </div>
-        <BkStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="0" :max="loadMax" :suffix="loadSuffix" />
+        <AuStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="0" :max="loadMax" :suffix="loadSuffix" />
       </div>
     </div>
 
     <div v-else-if="measurement === 'timed'" class="w-full flex flex-col items-center">
       <span class="block text-xs text-ink-muted mb-2">{{ t('workout.duration') }}</span>
-      <BkStepper v-model="durationSeconds" :step="15" :min="1" :max="3600" suffix="s" />
+      <AuStepper v-model="durationSeconds" :step="15" :min="1" :max="3600" suffix="s" />
     </div>
 
     <div v-else-if="measurement === 'cardio'" class="w-full space-y-3 flex flex-col items-center">
@@ -286,7 +286,7 @@ function submit(keepOpen: boolean) {
                card anuncia en "Empezar 20:00" y que pinta el countdown;
                leerla en dos formatos distintos era parte de por qué el timer
                parecía ajeno a lo que hay en el cajón -->
-          <BkStepper
+          <AuStepper
             v-model="durationSeconds"
             size="compact"
             :step="CARDIO_DURATION_STEP_SECONDS"
@@ -297,7 +297,7 @@ function submit(keepOpen: boolean) {
         </div>
         <div class="min-w-0 flex flex-col items-center">
           <span class="block text-xs text-ink-muted mb-2">{{ t('workout.distanceOptional') }}</span>
-          <BkStepper v-model="distanceM" size="compact" :step="100" :min="0" :max="100000" suffix="m" />
+          <AuStepper v-model="distanceM" size="compact" :step="100" :min="0" :max="100000" suffix="m" />
         </div>
       </div>
       <!-- v0.11.6 (zurdi): el botón "Empezar" que vivía aquí murió — esa

@@ -218,13 +218,11 @@ describe('WorkoutEditView', () => {
     wrapper = build()
     await flushPromises()
 
-    const dateTrigger = wrapper.get('[role="combobox"]')
+    const dateTrigger = wrapper.get('button[aria-haspopup="dialog"]')
     await dateTrigger.trigger('click')
     await flushPromises()
 
-    const day25 = Array.from(document.querySelectorAll('[role="gridcell"]')).find((c) =>
-      c.id.endsWith('2026-07-25'),
-    ) as HTMLElement
+    const day25 = document.querySelector('button[data-day="20260725"]') as HTMLElement
     expect(day25).not.toBeUndefined()
     day25.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
@@ -237,7 +235,7 @@ describe('WorkoutEditView', () => {
       wrapper = build()
       await flushPromises()
 
-      const timeTrigger = wrapper.findAll('[role="combobox"]')[1]
+      const timeTrigger = wrapper.findAll('button[aria-haspopup="dialog"]')[1]
       expect(timeTrigger.text()).toContain('14:00')
       const range = wrapper.get('[data-testid="workout-time-range"]')
       expect(range.text()).toBe('14:00 → 14:00')
@@ -249,7 +247,7 @@ describe('WorkoutEditView', () => {
       wrapper = build()
       await flushPromises()
 
-      expect(wrapper.findAll('[role="combobox"]')).toHaveLength(1) // solo la fecha
+      expect(wrapper.findAll('button[aria-haspopup="dialog"]')).toHaveLength(1) // solo la fecha
       expect(wrapper.find('[data-testid="workout-time-range"]').exists()).toBe(false)
     })
 
@@ -263,7 +261,7 @@ describe('WorkoutEditView', () => {
       wrapper = build()
       await flushPromises()
 
-      const timeTrigger = wrapper.findAll('[role="combobox"]')[1]
+      const timeTrigger = wrapper.findAll('button[aria-haspopup="dialog"]')[1]
       await timeTrigger.trigger('click')
       await flushPromises()
 
@@ -272,7 +270,7 @@ describe('WorkoutEditView', () => {
       const minute00 = Array.from(minuteList.querySelectorAll('[role="option"]')).find((o) => o.textContent === '00')!
       hour09.dispatchEvent(new MouseEvent('click', { bubbles: true }))
       minute00.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-      const applyBtn = document.querySelector('[data-testid="time-field-apply"]') as HTMLElement
+      const applyBtn = Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Apply') as HTMLElement
       applyBtn.click()
       await flushPromises()
 
@@ -287,7 +285,7 @@ describe('WorkoutEditView', () => {
       wrapper = build()
       await flushPromises()
 
-      const timeTrigger = wrapper.findAll('[role="combobox"]')[1]
+      const timeTrigger = wrapper.findAll('button[aria-haspopup="dialog"]')[1]
       await timeTrigger.trigger('click')
       await flushPromises()
 
@@ -296,7 +294,7 @@ describe('WorkoutEditView', () => {
       const minute00 = Array.from(minuteList.querySelectorAll('[role="option"]')).find((o) => o.textContent === '00')!
       hour01.dispatchEvent(new MouseEvent('click', { bubbles: true }))
       minute00.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-      const applyBtn = document.querySelector('[data-testid="time-field-apply"]') as HTMLElement
+      const applyBtn = Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Apply') as HTMLElement
       applyBtn.click()
       await flushPromises()
 
@@ -316,7 +314,7 @@ describe('WorkoutEditView', () => {
 
       // stepper compacto de duración: segundo par de botones -/+ del bloque
       // (el primero es el de horas del BkTimeField)
-      const stepperButtons = document.body.querySelectorAll('[aria-label="Aumentar"]')
+      const stepperButtons = document.body.querySelectorAll('[aria-label="Increase"]')
       const durationPlus = stepperButtons[stepperButtons.length - 1] as HTMLElement
       durationPlus.dispatchEvent(new PointerEvent('pointerdown'))
       durationPlus.dispatchEvent(new PointerEvent('pointerup'))

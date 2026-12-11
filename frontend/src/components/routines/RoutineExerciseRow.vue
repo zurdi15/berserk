@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuStepper } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +9,6 @@ import { displayToKg, kgToDisplay } from '@/utils/units'
 import BkButton from '@/lib/BkButton.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkSelect from '@/lib/BkSelect.vue'
-import BkStepper from '@/lib/BkStepper.vue'
 import { primaryRune } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
 import {
@@ -165,7 +165,7 @@ const restOptions = computed(() => {
              pasos de 30 s) y alimenta el default de "Empezar" -->
         <div v-if="isCardio" data-testid="target-duration-field">
           <label class="block text-xs text-ink-muted mb-2">{{ t('routines.targetDuration') }}</label>
-          <BkStepper
+          <AuStepper
             :model-value="row.target_duration_seconds ?? 0"
             size="compact"
             :min="0"
@@ -177,7 +177,7 @@ const restOptions = computed(() => {
         </div>
         <div v-else>
           <label class="block text-xs text-ink-muted mb-2">{{ t('routines.targetSets') }}</label>
-          <BkStepper
+          <AuStepper
             :model-value="row.target_sets"
             size="compact"
             :min="1"
@@ -188,7 +188,7 @@ const restOptions = computed(() => {
 
         <div v-if="!isCardio">
           <label class="block text-xs text-ink-muted mb-2">{{ t('routines.targetReps') }}</label>
-          <BkStepper
+          <AuStepper
             :model-value="row.target_reps || 0"
             size="compact"
             :min="0"
@@ -200,7 +200,7 @@ const restOptions = computed(() => {
         <div v-if="!isCardio">
           <label class="block text-xs text-ink-muted mb-2">{{ t('routines.targetWeight') }}</label>
           <!-- v0.17.1 (zurdi): el objetivo también admite entrada directa -->
-          <BkStepper
+          <AuStepper
             :model-value="kgToDisplay(row.target_weight_kg || 0, units)"
             size="compact"
             :min="0"
