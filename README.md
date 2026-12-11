@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="96" alt="berserk logo" />
+  <img src="docs/assets/logo.svg" width="96" alt="Berserk logo" />
 </p>
 
 <!-- Elder Futhark: ᛒ(b) ᛖ(e) ᚱ(r) ᛋ(s) ᛖ(e) ᚱ(r) ᚲ(k) -->
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/zurdi15/berserk/actions/workflows/ci.yml"><img src="https://github.com/zurdi15/berserk/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://github.com/zurdi15/berserk/releases"><img src="https://img.shields.io/github/v/release/zurdi15/berserk?sort=semver&amp;color=orange" alt="Release" /></a>
+  <a href="https://github.com/zurdi15/berserk/tags"><img src="https://img.shields.io/github/v/tag/zurdi15/berserk?sort=semver&amp;label=release&amp;color=orange" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/zurdi15/berserk" alt="License" /></a>
 </p>
 
@@ -27,6 +27,7 @@ Berserk is a self-hosted, multi-user workout tracker: plan sessions on a calenda
 - **Custom, accessible form pickers** — a filterable select, a time field and a mini-calendar date field replace every native input, all fully keyboard-operable.
 - **Admin backup and restore** — export a consistent snapshot of the database as a zip with an integrity manifest, and restore it atomically with a safety fallback.
 - **Multi-user read sharing** — grant another account read access to your training so a coach or training partner can follow along.
+- **Single sign-on** — optional login through any OpenID Connect provider, next to or instead of passwords.
 - **Invite-only signup** — no public registration; new accounts are created from single-use invite links issued by an admin.
 - **PWA** — installable, works offline for the shell, no app store required.
 - **Push alerts on iPhone** — no iOS app needed: install the PWA to the Home Screen (Share → Add to Home Screen), turn on *Alerts on this device* in Settings, and the rest/cardio end notification arrives through Web Push even with the app closed. The server generates its VAPID keys on first start (`vapid.pem` in the data dir); `BK_PUSH_ENABLED=false` turns it off.
