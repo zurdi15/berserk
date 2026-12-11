@@ -19,7 +19,7 @@ async function generateIcons() {
 
     try {
       await sharp(svgPath)
-        .resize(size, size, { fit: 'contain', background: { r: 10, g: 12, b: 15, alpha: 1 } })
+        .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
         .png()
         .toFile(outputPath)
       console.log(`✓ Generated ${name} (${size}x${size})`)

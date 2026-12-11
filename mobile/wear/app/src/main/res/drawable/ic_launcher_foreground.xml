@@ -11,7 +11,7 @@
         android:translateY="30">
         <path
             android:pathData="M16,1.5L16,30M16,5L13.5,2M16,5L18.5,2M11,5L8.5,7.5L16,15L23.5,7.5L21,5M16,15L8.5,22.5L16,30L23.5,22.5L16,15"
-            android:strokeColor="@color/aurora"
+            android:strokeColor="#0F7A6C"
             android:strokeWidth="2"
             android:strokeLineCap="square"
             android:strokeLineJoin="miter" />

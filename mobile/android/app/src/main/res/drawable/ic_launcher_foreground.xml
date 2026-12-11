@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Misma runa y mismo grosor de trazo que frontend/public/icons/berserk.svg
-  (trazo 20 sobre 512 = 1.25 sobre 32). Vector en vez de los PNG por
+  Misma runa, color y grosor de trazo que frontend/public/icons/berserk.svg
+  (trazo 32 sobre 512 = 2 sobre 32). Vector en vez de los PNG por
   densidad que generaba el asset tool: se escala sin pérdida y el tamaño
   se ajusta tocando un número.
 
@@ -23,8 +23,8 @@
         android:translateY="26.28">
         <path
             android:pathData="M16,1.5L16,30M16,5L13.5,2M16,5L18.5,2M11,5L8.5,7.5L16,15L23.5,7.5L21,5M16,15L8.5,22.5L16,30L23.5,22.5L16,15"
-            android:strokeColor="@color/bk_aurora"
-            android:strokeWidth="1.25"
+            android:strokeColor="#0F7A6C"
+            android:strokeWidth="2"
             android:strokeLineCap="square"
             android:strokeLineJoin="miter" />
     </group>
