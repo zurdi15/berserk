@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.44.0 - 2026-12-12
+
+### Cambiado
+- Rediseño por dentro: botones, campos, selectores, hojas, tarjetas, pestañas,
+  avisos, contadores, listas, gráficas y mapa de calor pasan a la librería
+  compartida con el resto de mis apps. La app sigue siendo Berserk, pero
+  algunos bordes y radios cambian un poco.
+- Los botones son ahora rectángulos redondeados en lugar de píldoras.
+- Los números de peso y medidas aceptan coma decimal.
+- Los contadores (+/−) esperan un instante antes de repetir al mantener
+  pulsado y se apagan al llegar a su límite.
+- «Sin color» en el color de usuario se muestra con un icono.
+
+### Eliminado
+- El selector de color del sistema en el color de usuario: quedan los colores
+  de la paleta.
+
 ## 0.43.1 - 2026-12-11
 
 ### Cambiado
