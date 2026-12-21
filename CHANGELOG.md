@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.44.1 - 2026-12-21
+
+### Cambiado
+- Los botones + y − de los contadores son un poco más grandes en el móvil,
+  del mismo tamaño que el resto de controles.
+- Las hojas que suben desde abajo se abren con un movimiento más suave, sin
+  el golpe final.
+- Los diálogos de confirmación muestran su icono junto al título.
+
+### Arreglado
+- Las pestañas ya no se pueden desplazar en vertical al deslizarlas de lado.
+
 ## 0.44.0 - 2026-12-12
 
 ### Cambiado
