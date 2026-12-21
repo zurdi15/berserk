@@ -39,14 +39,14 @@ Berserk is a self-hosted, multi-user workout tracker: plan sessions on a calenda
 
 <table align="center">
   <tr>
-    <td><img src="docs/screenshots/mobile-today.png" width="240" alt="Today view: routine hero, social activity feed and weekly streak"></td>
-    <td><img src="docs/screenshots/mobile-prestart.png" width="240" alt="Pre-workout view: routine hero with its blocks and exercise photos"></td>
-    <td><img src="docs/screenshots/mobile-workout.png" width="240" alt="Live workout player: block stepper, exercise photo and one-tap set logging"></td>
+    <td align="center"><img src="docs/screenshots/mobile-today.png" alt="Today view: routine hero, social activity feed and weekly streak" width="240" /><br /><sub>Today</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-prestart.png" alt="Pre-workout view: routine hero with its blocks and exercise photos" width="240" /><br /><sub>Before the workout</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-workout.png" alt="Live workout player: block stepper, exercise photo and one-tap set logging" width="240" /><br /><sub>Live workout</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/mobile-calendar.png" width="240" alt="Calendar with rune-tagged training days, shared-user dots and the yearly heatmap"></td>
-    <td><img src="docs/screenshots/mobile-progress.png" width="240" alt="Lifetime stats: workouts, hours, volume, PR count and longest streak"></td>
-    <td><img src="docs/screenshots/mobile-exercise.png" width="240" alt="Exercise detail: photo, records, trend chart with time ranges and full session history"></td>
+    <td align="center"><img src="docs/screenshots/mobile-calendar.png" alt="Calendar with rune-tagged training days, shared-user dots and the yearly heatmap" width="240" /><br /><sub>Calendar</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-progress.png" alt="Lifetime stats: workouts, hours, volume, PR count and longest streak" width="240" /><br /><sub>Progress</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-exercise.png" alt="Exercise detail: photo, records, trend chart with time ranges and full session history" width="240" /><br /><sub>Exercise</sub></td>
   </tr>
 </table>
 
