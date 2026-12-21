@@ -88,7 +88,7 @@ Thin Capacitor Android shell: a WebView pointed at the production server URL in 
    ```
 
    The commit message convention in that repo is bare `berserk: X.Y.Z` (not Conventional Commits — match the neighbours).
-5. **Force the ArgoCD refresh, then confirm it rolled out.** Do not wait on auto-sync: push the refresh so ArgoCD re-reads the repo now. The `argocd` binary is **not** installed on the host — this homelab drives it by annotating the `Application` (the same thing the Telegram bot's `/argocd` hard-refresh button does). The `Application` objects live in the `argocd` namespace, while the workloads live in `apps`:
+5. **Force the ArgoCD refresh, then confirm it rolled out.** Do not wait on auto-sync: push the refresh so ArgoCD re-reads the repo now. The `argocd` binary is **not** installed on the host — this homelab drives it by annotating the `Application` (the same thing Bifrost's *Hard refresh* does). The `Application` objects live in the `argocd` namespace, while the workloads live in `apps`:
 
    ```bash
    ssh ginnugagap 'kubectl -n argocd annotate application berserk argocd.argoproj.io/refresh=hard --overwrite'
@@ -103,10 +103,10 @@ Thin Capacitor Android shell: a WebView pointed at the production server URL in 
    ```
 
    For a real end-to-end check, the version is baked into the served bundle — pull the `/assets/index-*.js` referenced by `https://berserk.ginnugagap.net/` and grep it for `X.Y.Z`. A tag that fails to pull leaves the old pod serving happily, so silence is not success.
-6. **Notify over Telegram.** Use the `telegram-notify` MCP tool (`notify`) or the CLI of the same name — both are installed on the dev machine, with the credentials, so nothing goes over SSH. The message rules (Spanish, one message per release, `proyecto versión verbo` headline, what changed for the user) are in the skill and in [zurdi15/telegram-notify](https://github.com/zurdi15/telegram-notify)'s `GUIDELINES.md`:
+6. **Notify through Bifrost.** Use the `bifrost-notify` MCP tool (`notify`) or the CLI of the same name — both are installed on the dev machine, with the hub URL and a producer token, so nothing goes over SSH. It lands in the hub's inbox and on the phone. The message rules (Spanish, one notification per release, `proyecto versión verbo` headline, what changed for the user) are in the skill and in Bifrost's [`notify/bifrost_notify/GUIDELINES.md`](https://github.com/zurdi15/bifrost/blob/main/notify/bifrost_notify/GUIDELINES.md):
 
    ```bash
-   telegram-notify -s ok -p berserk -H ginnugagap \
+   bifrost-notify -s ok -c deploy -p berserk -H ginnugagap --tag deploy:berserk:X.Y.Z \
      -t "berserk X.Y.Z desplegado" "<imagen y estado de Argo, y qué trae la versión, en español>"
    ```
 
