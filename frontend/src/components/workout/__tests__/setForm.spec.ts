@@ -349,7 +349,9 @@ describe('SetForm', () => {
           })
         expect(gridButtons.length).toBeGreaterThan(0)
         for (const button of gridButtons) {
-          expect(button.classes()).toEqual(expect.arrayContaining(['size-8']))
+          // Audhumla 0.24.1: el compact mide como los demás controles (size-9,
+          // coarse:size-10), no 32px
+          expect(button.classes()).toEqual(expect.arrayContaining(['size-9']))
           expect(button.classes()).not.toContain('size-12')
         }
         wrapper.unmount()
