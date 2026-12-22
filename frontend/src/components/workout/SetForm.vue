@@ -186,9 +186,12 @@ function submit(keepOpen: boolean) {
          la cabecera de la columna de carga ES el toggle kg/nivel — por
          serie, con el último modo usado como default. En nivel el stepper es
          plano (paso 1, sin unidad) y la calculadora de discos no aplica -->
+    <!-- Berserk #10: la carga se lleva 3/5 de la fila y las reps 2/5 — a
+         partes iguales, en un móvil de 360 px la columna de carga se queda
+         en 156 px y «87.5 kg» no cabe entre el − y el + (necesita 160) -->
     <div v-if="measurement === 'strength'" class="w-full space-y-2">
-      <div class="w-full grid grid-cols-2 gap-2">
-        <div class="min-w-0 flex flex-col items-center">
+      <div class="w-full grid grid-cols-5 gap-2">
+        <div class="col-span-3 min-w-0 flex flex-col items-center">
           <div class="h-6 flex items-center gap-1 mb-2" data-testid="load-mode-toggle">
             <button
               type="button"
@@ -215,7 +218,7 @@ function submit(keepOpen: boolean) {
                "literalmente cualquier peso", con coma o punto decimal -->
           <AuStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="isLevel ? 1 : 2.5" :max="loadMax" :suffix="loadSuffix" />
         </div>
-        <div class="min-w-0 flex flex-col items-center">
+        <div class="col-span-2 min-w-0 flex flex-col items-center">
           <!-- v0.23.1 (zurdi: "el peso/nivel no está alineado con las reps"):
                misma altura h-6 que el toggle kg/nivel de la otra columna,
                para que los DOS steppers queden a ras -->
@@ -234,15 +237,15 @@ function submit(keepOpen: boolean) {
       </div>
     </div>
 
-    <div v-else-if="measurement === 'bodyweight'" class="w-full grid grid-cols-2 gap-2">
-      <div class="min-w-0 flex flex-col items-center">
+    <div v-else-if="measurement === 'bodyweight'" class="w-full grid grid-cols-5 gap-2">
+      <div class="col-span-2 min-w-0 flex flex-col items-center">
         <!-- v0.23.1 (zurdi: "el peso/nivel no está alineado con las reps"):
                misma altura h-6 que el toggle kg/nivel de la otra columna,
                para que los DOS steppers queden a ras -->
           <span class="h-6 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
         <AuStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
       </div>
-      <div class="min-w-0 flex flex-col items-center">
+      <div class="col-span-3 min-w-0 flex flex-col items-center">
         <!-- mismo toggle que en fuerza — el lastre opcional también puede
              ser un nivel de máquina asistida (0 = sin carga, como siempre) -->
         <div class="h-6 flex items-center gap-1 mb-2" data-testid="load-mode-toggle">
@@ -330,17 +333,20 @@ function submit(keepOpen: boolean) {
       @close="plateCalcOpen = false"
     />
 
-    <div class="flex gap-2 w-full">
+    <!-- Berserk #10: los dos botones no caben lado a lado por debajo de
+         ~390 px (sin partir su texto suman 347 px) y ensanchaban la hoja
+         fuera de la pantalla: si no caben, cada uno ocupa su línea -->
+    <div class="flex flex-wrap gap-2 w-full">
       <AuButton variant="secondary" size="lg"
         v-if="!editing && !inline"
         type="button"
-        class="flex-1"
+        class="flex-auto"
         data-testid="log-set-and-another"
         @click="submit(true)"
       >
         {{ t('workout.logSetAndAnother') }}
       </AuButton>
-      <AuButton variant="primary" size="lg" type="submit" class="flex-1">
+      <AuButton variant="primary" size="lg" type="submit" class="flex-auto">
         {{ editing ? t('common.save') : t('workout.logSet') }}
       </AuButton>
     </div>

@@ -310,18 +310,23 @@ describe('SetForm', () => {
     })
 
     it('item 4b: weight and reps are laid out as a stable two-column grid (never flex-wrap) for strength', () => {
+      // Berserk #10: la carga se lleva 3/5 y las reps 2/5 — a partes iguales
+      // «87.5 kg» no cabe entre el − y el + en un móvil de 360 px
       wrapper = build('strength')
-      const grid = wrapper.get('.grid.grid-cols-2')
-      expect(grid.classes()).toEqual(expect.arrayContaining(['grid', 'grid-cols-2']))
+      const grid = wrapper.get('.grid')
+      expect(grid.classes()).toEqual(expect.arrayContaining(['grid', 'grid-cols-5']))
       const columns = Array.from(grid.element.children)
       expect(columns).toHaveLength(2)
       for (const column of columns) expect(column.classList.contains('min-w-0')).toBe(true)
+      expect(columns.map((c) => [...c.classList].find((k) => k.startsWith('col-span-')))).toEqual(['col-span-3', 'col-span-2'])
     })
 
     it('item 4b: reps and (optional) weight are also a two-column grid for bodyweight', () => {
       wrapper = build('bodyweight')
-      const grid = wrapper.get('.grid.grid-cols-2')
-      expect(grid.classes()).toEqual(expect.arrayContaining(['grid', 'grid-cols-2']))
+      const grid = wrapper.get('.grid')
+      expect(grid.classes()).toEqual(expect.arrayContaining(['grid', 'grid-cols-5']))
+      const columns = Array.from(grid.element.children)
+      expect(columns.map((c) => [...c.classList].find((k) => k.startsWith('col-span-')))).toEqual(['col-span-2', 'col-span-3'])
     })
 
     it('item 4b: duration and distance are a two-column grid for cardio', () => {
@@ -340,7 +345,7 @@ describe('SetForm', () => {
         // del toggle kg/nivel también son botones — aquí solo se miden los
         // slabs +/− de verdad
         const gridButtons = wrapper
-          .get('.grid.grid-cols-2')
+          .get('.grid')
           .findAll('button')
           .filter((b) => {
             const testid = b.attributes('data-testid') ?? ''
@@ -360,9 +365,19 @@ describe('SetForm', () => {
 
     it('item 2 (post-0.3.0): the strength grid uses the tighter gap-2 (not the old gap-3) between columns', () => {
       wrapper = build('strength')
-      const grid = wrapper.get('.grid.grid-cols-2')
+      const grid = wrapper.get('.grid')
       expect(grid.classes()).toContain('gap-2')
       expect(grid.classes()).not.toContain('gap-3')
+    })
+
+    it('Berserk #10: the two log buttons take a line each when they do not fit side by side', () => {
+      // sin partir su texto suman 347 px: a 360 px ensanchaban la hoja fuera
+      // de la pantalla. flex-auto (base = su contenido) + flex-wrap: si no
+      // caben, cada uno baja a su línea
+      wrapper = build('strength')
+      const row = wrapper.get('[data-testid="log-set-and-another"]').element.parentElement!
+      expect(row.classList.contains('flex-wrap')).toBe(true)
+      for (const button of Array.from(row.children)) expect(button.classList.contains('flex-auto')).toBe(true)
     })
 
     it('item 4c: the warmup toggle sits on its own row, not sharing a flex row with the rpe select', () => {
