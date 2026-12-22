@@ -488,7 +488,7 @@ describe('RoutineEditorSheet', () => {
 
     // el sheet de añadir del ENTRENO, con su check de superserie incluido
     expect(document.querySelector('[data-testid="superset-mode-checkbox"]')).not.toBeNull()
-    expect(document.querySelector('[data-testid="search-list-input"]')).not.toBeNull()
+    expect(document.querySelector('input[role="combobox"]')).not.toBeNull()
   })
 
   it('v0.10.0: picking an exercise in the add sheet appends a row (names keep rendering)', async () => {

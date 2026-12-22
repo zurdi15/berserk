@@ -5,6 +5,8 @@
 // tarjeta junta info completa (rutina/hora/duración/ejercicios/totales/
 // sensación/nota) + editar/borrar en un único bloque, tanto si el entreno
 // viene de una sesión programada como si es libre (standalone).
+import { Pencil, X } from '@lucide/vue'
+import { AuIconButton } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -14,7 +16,6 @@ import { formatDateTimeShort } from '@/utils/dates'
 import { formatWeightInt } from '@/utils/units'
 import { exerciseName } from '@/components/routines/exerciseName'
 import { formatDuration } from '@/components/workout/duration'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
 
@@ -106,16 +107,17 @@ const totalVolume = computed(() =>
         </p>
       </div>
       <div v-if="canEdit" class="flex items-center gap-2 shrink-0">
-        <BkActionBtn
-          icon="edit"
+        <AuIconButton
+          :icon="Pencil"
           :data-testid="`edit-workout-${workout.id}`"
-          :aria-label="$t('common.edit')"
+          :label="$t('common.edit')"
           @click="emit('edit')"
         />
-        <BkActionBtn
-          icon="delete"
+        <AuIconButton
+          :icon="X"
+          tone="danger"
           :data-testid="`delete-workout-${workout.id}`"
-          :aria-label="$t('common.delete')"
+          :label="$t('common.delete')"
           @click="emit('delete')"
         />
       </div>

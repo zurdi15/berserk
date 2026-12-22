@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { AuChart } from 'audhumla/chart'
-import { AuButton, AuDateField, AuDialog, AuField, AuInput, toast } from 'audhumla'
+import { Pencil, X } from '@lucide/vue'
+import { AuButton, AuDateField, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -16,7 +17,6 @@ import { useAthleteStore } from '@/stores/athlete'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
 import { updateSettings } from '@/api/auth'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 
 const { t } = useI18n()
@@ -366,10 +366,10 @@ watch(() => athlete.userId, load, { immediate: true })
       <template v-if="!goalEditing">
         <div class="flex items-center justify-between gap-2">
           <p class="text-sm text-ink-muted">{{ t('body.goalTitle') }}</p>
-          <BkActionBtn
-            icon="edit"
+          <AuIconButton
+            :icon="Pencil"
             data-testid="goal-edit-btn"
-            :aria-label="t('body.goalSet')"
+            :label="t('body.goalSet')"
             @click="openGoalEdit"
           />
         </div>
@@ -446,23 +446,24 @@ watch(() => athlete.userId, load, { immediate: true })
             {{ formatWeight(entry.weight_kg, units) }}
           </span>
           <template v-if="isViewingSelf">
-            <!-- BkActionBtn (item 7 previo): icon-only unificado, mismos
+            <!-- AuIconButton (item 7 previo): icon-only unificado, mismos
                  testid/aria-label que antes para no romper progress.spec —
                  editar queda FUERA del swap de abajo, siempre visible -->
-            <BkActionBtn
-              icon="edit"
+            <AuIconButton
+              :icon="Pencil"
               :data-testid="`edit-body-${entry.date}`"
-              :aria-label="t('common.edit')"
+              :label="t('common.edit')"
               @click="openEdit(entry)"
             />
             <!-- item 7: swap borrar ⟷ confirmar/cancelar con pop-in al
                  aparecer, mismo idiom que el resto del carril (solo entrada) -->
             <Transition name="bk-pop-soft" mode="out-in">
-              <BkActionBtn
+              <AuIconButton
                 v-if="deleteConfirming !== entry.date"
-                icon="delete"
+                :icon="X"
+                tone="danger"
                 :data-testid="`delete-body-${entry.date}`"
-                :aria-label="t('common.delete')"
+                :label="t('common.delete')"
                 @click="deleteConfirming = entry.date"
               />
               <span v-else class="flex items-center gap-1">
@@ -537,10 +538,11 @@ watch(() => athlete.userId, load, { immediate: true })
               <span class="block bk-metric text-2xs text-ink-faint mt-0.5">{{ photo.date }}</span>
             </button>
             <span class="absolute top-1 right-1 rounded-sm bg-void/60">
-              <BkActionBtn
-                icon="delete"
+              <AuIconButton
+                :icon="X"
+                tone="danger"
                 :data-testid="`delete-body-photo-${photo.id}`"
-                :aria-label="t('common.delete')"
+                :label="t('common.delete')"
                 @click="removePhoto(photo.id)"
               />
             </span>

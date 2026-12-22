@@ -18,16 +18,19 @@ import * as domain from '@/api/domain'
 import { createI18nInstance } from '@/i18n'
 import AddExerciseSheet from '../AddExerciseSheet.vue'
 
-// BkSheet teletransporta el contenido a document.body: hay que buscarlo ahí,
-// no en el árbol del wrapper (misma técnica que calendar.spec.ts)
+// el sheet teletransporta el contenido a document.body: hay que buscarlo ahí,
+// no en el árbol del wrapper (misma técnica que calendar.spec.ts). La búsqueda
+// es el combobox de AuListbox
+const searchInput = () => document.querySelector('input[role="combobox"]') as HTMLInputElement
+
 async function typeQuery(text: string) {
-  const input = document.querySelector('[data-testid="search-list-input"]') as HTMLInputElement
+  const input = searchInput()
   input.value = text
   input.dispatchEvent(new Event('input', { bubbles: true }))
   await flushPromises()
 }
 
-describe('AddExerciseSheet (item 5: consume BkSearchList, catálogo completo)', () => {
+describe('AddExerciseSheet (item 5: AuListbox sobre el catálogo completo)', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     vi.mocked(domain.listExercises).mockClear()
@@ -149,8 +152,7 @@ describe('AddExerciseSheet (item 5: consume BkSearchList, catálogo completo)', 
     await wrapper.setProps({ open: true })
     await flushPromises()
 
-    const input = document.querySelector('[data-testid="search-list-input"]') as HTMLInputElement
-    expect(input.value).toBe('')
+    expect(searchInput().value).toBe('')
     expect(document.querySelector('[data-testid="exercise-result-6"]')).not.toBeNull()
   })
 

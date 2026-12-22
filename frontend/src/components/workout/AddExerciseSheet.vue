@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuDialog } from 'audhumla'
+import { AuDialog, AuListbox } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -10,7 +10,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { useAuthStore } from '@/stores/auth'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkSearchList from '@/lib/BkSearchList.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
 import { groupRune, primaryMuscleGroup, primaryRune } from '@/lib/runeResolve'
@@ -37,7 +36,7 @@ const query = ref('')
 // el seleccionado lo deselecciona.
 const supersetMode = ref(false)
 const firstPick = ref<ExerciseOut | null>(null)
-// item 5: catálogo COMPLETO cargado una vez — BkSearchList filtra en
+// item 5: catálogo COMPLETO cargado una vez — la lista filtra en
 // cliente, ya no hay debounce ni una llamada a listExercises por tecla
 const exercises = ref<ExerciseOut[]>([])
 // gatea la lista hasta que el catálogo carga (mismo patrón que WorkoutView):
@@ -145,6 +144,12 @@ async function pick(exercise: ExerciseOut) {
   }
 }
 
+// AuListbox devuelve la clave elegida, no el ejercicio
+function pickById(id: number) {
+  const exercise = exercises.value.find((e) => e.id === id)
+  if (exercise) void pick(exercise)
+}
+
 function resetState() {
   query.value = ''
   firstPick.value = null
@@ -188,25 +193,30 @@ watch(
         {{ firstPick ? t('workout.supersetPickSecond', { name: labelFor(firstPick) }) : t('workout.supersetPickFirst') }}
       </p>
     </div>
-    <!-- v0.8.0 (zurdi: "la lista debería ocupar más pantalla"): de la
-         max-h-64 por defecto de BkSearchList a media pantalla larga — dvh
-         para que la UI del navegador móvil no la empuje bajo el borde -->
-    <!-- v0.11.0: filtro de grupo compartido — v0.24.2 (zurdi): en la MISMA
-         fila que la búsqueda (1/3 + 2/3), vía el slot beside de BkSearchList -->
-    <BkSearchList
+    <!-- v0.8.0 (zurdi: "la lista debería ocupar más pantalla"): la lista
+         llena el sheet (list-class) en vez de quedarse en su alto máximo.
+         v0.24.2 (zurdi: "selector de grupo y búsqueda en la misma row"): el
+         filtro de grupo va en la fila de la búsqueda (slot filters, 1/3).
+         Audhumla #6: es un AuListbox; sin autofocus para que el teclado del
+         móvil no tape la lista al abrir. El primer ejercicio de una
+         superserie es su valor: sale marcado como elegido -->
+    <AuListbox
       v-if="catalogReady"
-      v-model="query"
-      class="flex-1 min-h-0 flex flex-col"
+      v-model:query="query"
+      :model-value="firstPick?.id"
+      class="flex-1"
+      list-class="max-h-none flex-1"
       :items="groupFiltered"
-      :label-fn="labelFor"
-      :search-fn="searchTextFor"
-      :key-fn="(exercise: ExerciseOut) => exercise.id"
+      :item-key="(exercise: ExerciseOut) => exercise.id"
+      :item-label="labelFor"
+      :item-search="searchTextFor"
       :label="t('workout.searchExercise')"
-      max-height-class="flex-1 min-h-0"
-      @select="pick"
+      :search-placeholder="t('workout.searchExercise')"
+      :autofocus="false"
+      @select="pickById"
     >
-      <template #beside>
-        <div data-testid="add-exercise-group-filter">
+      <template #filters>
+        <div class="w-1/3 min-w-0 shrink-0 py-1.5" data-testid="add-exercise-group-filter">
           <GroupFilterSelect v-model="filterGroupId" :muscle-groups="muscleGroups" hide-label />
         </div>
       </template>
@@ -217,8 +227,7 @@ watch(
       <template #item="{ item: exercise }">
         <div
           :data-testid="`exercise-result-${exercise.id}`"
-          class="w-full flex items-center gap-3 text-left p-2 text-sm"
-          :class="firstPick?.id === exercise.id ? 'text-aurora border border-aurora/50 rounded-sm' : 'text-ink'"
+          class="w-full min-w-0 flex items-center gap-3 text-left py-1 text-sm"
         >
           <!-- testid SIN el prefijo exercise-result-: los specs (y el E2E)
                listan filas por ese prefijo y el thumb no es una fila -->
@@ -251,6 +260,6 @@ watch(
           />
         </div>
       </template>
-    </BkSearchList>
+    </AuListbox>
   </AuDialog>
 </template>

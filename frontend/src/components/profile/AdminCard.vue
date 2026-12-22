@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuColorSwatches, AuDialog, AuField, AuInput, toast } from 'audhumla'
+import { Eye, Pencil, X } from '@lucide/vue'
+import { AuButton, AuCard, AuColorSwatches, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -22,7 +23,6 @@ import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import { ApiError } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import BkCheck from '@/lib/BkCheck.vue'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { USER_COLOR_OPTIONS } from '@/tokens/userColors'
 
@@ -388,7 +388,7 @@ function redeemUrl(token: string): string {
                 </td>
                 <td class="py-2 px-2">
                   <div class="flex justify-end gap-2">
-                    <!-- icon-only en todos los tamaños ahora (BkActionBtn,
+                    <!-- icon-only en todos los tamaños ahora (AuIconButton,
                          item 7): el "hidden sm:inline" de antes ya no hace
                          falta, ese era justo el punto de unificar -->
                     <!-- item (v0.4.0): editar (nombre/color/admin) SÍ está
@@ -396,26 +396,27 @@ function redeemUrl(token: string): string {
                          cambiarse su propio nombre/color, el sheet solo
                          oculta el checkbox de admin para uno mismo (ver
                          template del sheet más abajo) -->
-                    <BkActionBtn
-                      icon="edit"
-                      :aria-label="$t('common.edit')"
+                    <AuIconButton
+                      :icon="Pencil"
+                      :label="$t('common.edit')"
                       data-testid="edit-user-btn"
                       @click="openEditUser(user)"
                     />
                     <!-- v0.17.0 act-as: entrar como este usuario — toda la
                          app pasa a operar con su identidad hasta salir desde
                          el banner del shell -->
-                    <BkActionBtn
+                    <AuIconButton
                       v-if="!isOwnUser(user.id)"
-                      icon="view"
-                      :aria-label="$t('admin.actAs')"
+                      :icon="Eye"
+                      :label="$t('admin.actAs')"
                       data-testid="act-as-user-btn"
                       @click="actAsUser(user)"
                     />
-                    <BkActionBtn
+                    <AuIconButton
                       v-if="!isOwnUser(user.id)"
-                      icon="delete"
-                      :aria-label="$t('common.delete')"
+                      :icon="X"
+                      tone="danger"
+                      :label="$t('common.delete')"
                       data-testid="delete-user-btn"
                       @click="handleDeleteUser(user.id)"
                     />

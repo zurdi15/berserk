@@ -1,3 +1,4 @@
+import { Copy } from '@lucide/vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -602,7 +603,7 @@ describe('RoutineList', () => {
       expect(vi.mocked(listRoutines).mock.calls.length).toBeGreaterThan(callsBeforeCopy)
     })
 
-    it('the duplicate action renders an icon-only BkActionBtn with icon="copy", labelled "Duplicar"', async () => {
+    it('the duplicate action renders an icon-only AuIconButton with the Copy icon, labelled "Duplicar"', async () => {
       const { listRoutineTemplates } = await import('@/api/domain')
       vi.mocked(listRoutineTemplates).mockResolvedValueOnce([
         {
@@ -615,7 +616,7 @@ describe('RoutineList', () => {
 
       const duplicateBtn = wrapper.get('[data-testid="duplicate-routine-10"]')
       expect(duplicateBtn.attributes('aria-label')).toBe('Duplicar')
-      expect(duplicateBtn.find('svg').findAll('rect')).toHaveLength(2)
+      expect(duplicateBtn.find('svg').element.innerHTML).toBe(mount(Copy).element.innerHTML)
     })
 
     it('a template card expands to reveal its exercises, same as an own routine card', async () => {

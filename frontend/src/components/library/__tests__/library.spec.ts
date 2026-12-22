@@ -208,10 +208,11 @@ describe('ExerciseManager', () => {
     strengthOption.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
 
-    // facelift v4: controles propios (BkCheck/BkRadio) — se accionan con click
+    // BkCheck se acciona con click; el principal es un AuRadio (input nativo
+    // dentro de su label): se elige con su change
     await byTestId('muscle-group-checkbox-1').trigger('click')
     await flushPromises()
-    await byTestId('muscle-group-primary-1').trigger('click')
+    await byTestId('muscle-group-primary-1').find('input').trigger('change')
 
     await byTestId('save-exercise-btn').trigger('click')
     await flushPromises()

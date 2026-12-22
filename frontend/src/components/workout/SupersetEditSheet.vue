@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuDialog } from 'audhumla'
+import { Pencil } from '@lucide/vue'
+import { AuButton, AuDialog, AuIconButton, AuListbox } from 'audhumla'
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,9 +9,7 @@ import { listExercises, listMuscleGroups } from '@/api/domain'
 import { exerciseName } from '@/components/routines/exerciseName'
 import { toastApiError } from '@/utils/apiErrors'
 import { useAuthStore } from '@/stores/auth'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkSearchList from '@/lib/BkSearchList.vue'
 import { isValidRuneName, primaryMuscleGroup } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
 
@@ -61,9 +60,9 @@ function runeFor(exercise: ExerciseOut): RuneName | null {
   return group && isValidRuneName(group.slug) ? (group.slug as RuneName) : null
 }
 
-function pickReplacement(exercise: ExerciseOut) {
+function pickReplacement(exerciseId: number) {
   if (swappingWeid.value === null) return
-  emit('swap', swappingWeid.value, exercise.id)
+  emit('swap', swappingWeid.value, exerciseId)
   reset()
   emit('close')
 }
@@ -95,10 +94,10 @@ watch(
               <BkRune v-if="member.rune" :name="member.rune" :size="14" />
               <span class="text-sm text-ink truncate">{{ member.name }}</span>
             </span>
-            <BkActionBtn
-              icon="edit"
+            <AuIconButton
+              :icon="Pencil"
               :data-testid="`superset-swap-${member.weid}`"
-              :aria-label="t('workout.supersetSwap')"
+              :label="t('workout.supersetSwap')"
               @click="swappingWeid = member.weid"
             />
           </li>
@@ -124,26 +123,31 @@ watch(
         >
           {{ t('workout.supersetSwapWarning') }}
         </p>
-        <BkSearchList
+        <!-- Audhumla #6: AuListbox, media pantalla de alto también en el
+             móvil (donde la lista por defecto no tiene tope) y sin autofocus,
+             para que el teclado no tape la lista al abrir -->
+        <AuListbox
           v-if="catalogReady"
-          v-model="query"
+          v-model:query="query"
           :items="catalog"
-          :label-fn="labelFor"
-          :key-fn="(exercise: ExerciseOut) => exercise.id"
+          :item-key="(exercise: ExerciseOut) => exercise.id"
+          :item-label="labelFor"
           :label="t('workout.searchExercise')"
-          max-height-class="max-h-[50dvh]"
+          :search-placeholder="t('workout.searchExercise')"
+          :autofocus="false"
+          list-class="max-h-[50dvh] pointer-coarse:max-h-[50dvh]"
           @select="pickReplacement"
         >
           <template #item="{ item: exercise }">
             <div
               :data-testid="`superset-replacement-${exercise.id}`"
-              class="w-full flex items-center justify-between gap-2 text-left p-2 text-sm text-ink"
+              class="w-full min-w-0 flex items-center justify-between gap-2 text-left py-1 text-sm text-ink"
             >
               <span class="truncate">{{ labelFor(exercise) }}</span>
               <BkRune v-if="runeFor(exercise)" :name="runeFor(exercise)!" :size="14" class="shrink-0" />
             </div>
           </template>
-        </BkSearchList>
+        </AuListbox>
       </template>
     </div>
   </AuDialog>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, toast } from 'audhumla'
+import { Copy, Pencil, X } from '@lucide/vue'
+import { AuButton, AuIconButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -18,7 +19,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { useAuthStore } from '@/stores/auth'
 import { formatWeight } from '@/utils/units'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkUser from '@/lib/BkUser.vue'
@@ -230,7 +230,7 @@ onMounted(() => {
              quedan FUERA de él como hermano, para que editar/borrar/copiar
              no disparen también el expand/collapse. -->
         <!-- item 12 (v0.4.3, zurdi): items-center (antes items-start) — la
-             runa y el grupo de acciones (BkActionBtn) centran contra el alto
+             runa y el grupo de acciones (AuIconButton) centran contra el alto
              REAL de la fila, que lo pone el botón de info (el más alto,
              nombre+descripción+contador pueden ser 2-3 líneas). items-center
              TAMBIÉN dentro del propio botón (ver su clase, justo debajo): sin
@@ -267,24 +267,25 @@ onMounted(() => {
                  solo duplicar (ROUTINES-OPEN: "Duplicar" ya aplica también a
                  las propias, variante rápida de una tuya) -->
             <template v-if="item.kind === 'own'">
-              <BkActionBtn
-                icon="edit"
+              <AuIconButton
+                :icon="Pencil"
                 :data-testid="`edit-routine-${item.id}`"
-                :aria-label="$t('common.edit')"
+                :label="$t('common.edit')"
                 @click="openEditor(item)"
               />
-              <BkActionBtn
+              <AuIconButton
                 v-if="deleteConfirming !== item.id"
-                icon="delete"
+                :icon="X"
+                tone="danger"
                 :data-testid="`delete-routine-${item.id}`"
-                :aria-label="$t('common.delete')"
+                :label="$t('common.delete')"
                 @click="deleteConfirming = item.id"
               />
             </template>
-            <BkActionBtn
-              icon="copy"
+            <AuIconButton
+              :icon="Copy"
               :data-testid="`duplicate-routine-${item.id}`"
-              :aria-label="$t('routines.duplicate')"
+              :label="$t('routines.duplicate')"
               @click="duplicateRoutine(item.id)"
             />
           </div>

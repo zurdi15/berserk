@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuField, AuInput, toast } from 'audhumla'
+import { Pencil } from '@lucide/vue'
+import { AuButton, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +9,6 @@ import { createRoutine, deleteRoutineImage, listExercises, listMuscleGroups, rep
 import { toastApiError } from '@/utils/apiErrors'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import { useAuthStore } from '@/stores/auth'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { FUTHARK_RUNE_NAMES, type RuneName } from '@/lib/runes'
@@ -653,10 +653,10 @@ watch(
               <span class="bk-eyebrow truncate">
                 {{ section.label }}
               </span>
-              <BkActionBtn
-                icon="edit"
+              <AuIconButton
+                :icon="Pencil"
                 :data-testid="`routine-block-edit-${section.label}`"
-                :aria-label="$t('routines.blockEdit')"
+                :label="$t('routines.blockEdit')"
                 @click="openBlockEdit(section.label)"
               />
             </div>
@@ -674,10 +674,10 @@ watch(
                     <span class="text-xs text-aurora border border-aurora/40 rounded-sm px-1.5 py-0.5">
                       {{ $t('routines.supersetLabel', { label: block.label }) }}
                     </span>
-                    <BkActionBtn
-                      icon="edit"
+                    <AuIconButton
+                      :icon="Pencil"
                       :data-testid="`editor-superset-edit-${block.label}`"
-                      :aria-label="$t('workout.supersetEdit')"
+                      :label="$t('workout.supersetEdit')"
                       @click="editingBlock = block"
                     />
                   </div>

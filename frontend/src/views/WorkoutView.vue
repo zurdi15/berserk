@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuField, AuInput, AuSegmentedProgress, toast } from 'audhumla'
+import { Pencil } from '@lucide/vue'
+import { AuButton, AuDialog, AuField, AuIconButton, AuInput, AuSegmentedProgress, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -13,7 +14,6 @@ import { estimateRoutineMinutes } from '@/components/workout/routineEstimate'
 import BkMedia from '@/lib/BkMedia.vue'
 import { isValidRuneName, primaryRune } from '@/lib/runeResolve'
 import { isLastOfSuperset, nextSupersetIndex, normalizeSupersets, supersetLabels } from '@/lib/supersets'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import { parseUtc } from '@/utils/datetime'
 import { toastApiError } from '@/utils/apiErrors'
 import { useActiveWorkoutStore } from '@/stores/activeWorkout'
@@ -1028,10 +1028,10 @@ onBeforeUnmount(() => {
             <span class="text-xs text-aurora border border-aurora/40 rounded-sm px-1.5 py-0.5">
               {{ t('workout.superset', { label: block.label }) }}
             </span>
-            <BkActionBtn
-              icon="edit"
+            <AuIconButton
+              :icon="Pencil"
               :data-testid="`superset-edit-${block.label}`"
-              :aria-label="t('workout.supersetEdit')"
+              :label="t('workout.supersetEdit')"
               @click="editingBlock = block"
             />
           </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuDialog } from 'audhumla'
+import { X } from '@lucide/vue'
+import { AuButton, AuCard, AuDialog, AuIconButton } from 'audhumla'
 // v0.14.0 (zurdi: "rutina semanal rotatoria — siempre te sugiere el
 // siguiente entrenamiento que te toca, en orden"): editor del plan. Lista
 // ORDENADA de rutinas; cada mutación manda la lista completa (PUT, contrato
@@ -13,7 +14,6 @@ import { getRotation, putRotation, putRotationNext, routineImageUrl } from '@/ap
 import { useAuthStore } from '@/stores/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { isValidRuneName } from '@/lib/runeResolve'
@@ -186,10 +186,11 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
               :data-testid="`rotation-down-${routine.id}`"
               @click="move(index, 1)"
             >↓</button>
-            <BkActionBtn
-              icon="delete"
+            <AuIconButton
+              :icon="X"
+              tone="danger"
               :data-testid="`rotation-remove-${routine.id}`"
-              :aria-label="t('common.delete')"
+              :label="t('common.delete')"
               @click="remove(routine.id)"
             />
           </div>

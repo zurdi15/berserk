@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuDialog, AuField, AuInput, toast } from 'audhumla'
+import { Pencil, X } from '@lucide/vue'
+import { AuButton, AuCard, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +10,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { groupRune } from '@/lib/runeResolve'
 import { useAuthStore } from '@/stores/auth'
 import BkCheck from '@/lib/BkCheck.vue'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import type { RuneName } from '@/lib/runes'
@@ -245,18 +245,19 @@ async function confirmDelete() {
                  canManage unifica dueño-de-lo-propio y admin-de-lo-global
                  (antes editar solo aparecía en la segunda rama, bug) -->
             <div class="flex items-center gap-2 shrink-0">
-              <BkActionBtn
+              <AuIconButton
                 v-if="canManage(group)"
-                icon="edit"
+                :icon="Pencil"
                 data-testid="edit-muscle-group-btn"
-                :aria-label="$t('common.edit')"
+                :label="$t('common.edit')"
                 @click="openEditGroup(group)"
               />
-              <BkActionBtn
+              <AuIconButton
                 v-if="canManage(group)"
-                icon="delete"
+                :icon="X"
+                tone="danger"
                 data-testid="delete-muscle-group-btn"
-                :aria-label="$t('common.delete')"
+                :label="$t('common.delete')"
                 @click="askDelete(group.id)"
               />
             </div>

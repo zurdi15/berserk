@@ -1,3 +1,4 @@
+import { Eye } from '@lucide/vue'
 import { DOMWrapper, flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -148,7 +149,7 @@ describe('SharingCard', () => {
     expect(users).toEqual(['freyja', 'freyr'])
   })
 
-  it('item 5: revoke and view render as icon-only BkActionBtn with the correct icon and accessible label (aria-label from existing i18n keys)', async () => {
+  it('item 5: revoke and view render as icon-only AuIconButton with the correct icon and accessible label (aria-label from existing i18n keys)', async () => {
     const wrapper = build()
     await wrapper.vm.$nextTick()
     await new Promise(resolve => setTimeout(resolve, 0))
@@ -160,7 +161,7 @@ describe('SharingCard', () => {
 
     const viewBtn = wrapper.get('[data-testid="view-user-btn"]')
     expect(viewBtn.attributes('aria-label')).toBe('Ver')
-    expect(viewBtn.find('ellipse').exists()).toBe(true) // icono "view" de BkActionBtn
+    expect(viewBtn.find('svg').element.innerHTML).toBe(mount(Eye).element.innerHTML)
     expect(viewBtn.text()).not.toContain('Ver')
   })
 

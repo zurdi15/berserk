@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuDialog, AuField, AuInput, AuSelect, AuStepper, toast } from 'audhumla'
+import { Pencil, X } from '@lucide/vue'
+import { AuButton, AuCard, AuDialog, AuField, AuIconButton, AuInput, AuRadio, AuRadioGroup, AuSelect, AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -13,10 +14,8 @@ import { imageFramingStyle } from '@/utils/imageFraming'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { foldSearchText } from '@/utils/searchFold'
 import { useAuthStore } from '@/stores/auth'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
-import BkRadio from '@/lib/BkRadio.vue'
 import BkRune from '@/lib/BkRune.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
@@ -40,8 +39,8 @@ const { load: loadNotes, noteFor } = useExerciseNotes()
 // .order_by(Exercise.name_en) en el backend), así que basta con filtrar en
 // buckets sin reordenar de nuevo.
 //
-// Búsqueda: se DESCARTA adoptar BkSearchList aquí (59 filas de catálogo +
-// públicas de otros es la lista más larga del carril). BkSearchList es un
+// Búsqueda: se DESCARTA adoptar un AuListbox aquí (59 filas de catálogo +
+// públicas de otros es la lista más larga del carril). AuListbox es un
 // combobox de selección única (role="combobox"/listbox/option, un único
 // item "activo", Enter confirma UNA fila) pensado para pickers — esta lista
 // necesita 0-2 botones de acción POR FILA (editar/borrar), lo que exige
@@ -639,16 +638,17 @@ async function confirmDelete() {
               v-if="canEditRow(exercise)"
               class="flex flex-col items-center gap-2 shrink-0"
             >
-              <BkActionBtn
-                icon="edit"
+              <AuIconButton
+                :icon="Pencil"
                 :data-testid="`edit-exercise-${exercise.id}`"
-                :aria-label="$t('common.edit')"
+                :label="$t('common.edit')"
                 @click="openEdit(exercise)"
               />
-              <BkActionBtn
-                icon="delete"
+              <AuIconButton
+                :icon="X"
+                tone="danger"
                 :data-testid="`delete-exercise-${exercise.id}`"
-                :aria-label="$t('common.delete')"
+                :label="$t('common.delete')"
                 @click="askDelete(exercise.id)"
               />
             </div>
@@ -686,8 +686,9 @@ async function confirmDelete() {
           <AuSelect v-model="measurement" :items="measurementOptions" :searchable="(measurementOptions).length > 15" />
         </AuField>
 
-        <div class="space-y-2">
-          <span class="block text-sm text-ink-muted">{{ $t('library.muscleGroups') }}</span>
+        <!-- Audhumla #6: el principal es un AuRadio del grupo (un solo Tab,
+             flechas del navegador); la leyenda nombra el grupo entero -->
+        <AuRadioGroup v-model="primaryGroupId" :label="$t('library.muscleGroups')" data-testid="muscle-groups-field">
           <div v-for="group in muscleGroups" :key="group.id" class="flex items-center gap-3">
             <div class="flex items-center gap-2">
               <BkCheck
@@ -703,21 +704,14 @@ async function confirmDelete() {
                 @click="setGroupChecked(group.id, !checkedGroupIds.includes(group.id))"
               >{{ groupLabel(group) }}</button>
             </div>
-            <div v-if="checkedGroupIds.includes(group.id)" class="flex items-center gap-2">
-              <BkRadio
-                :checked="primaryGroupId === group.id"
-                :data-testid="`muscle-group-primary-${group.id}`"
-                :aria-label="$t('library.primary')"
-                @select="primaryGroupId = group.id"
-              />
-              <button
-                type="button"
-                class="bk-press text-sm text-ink-muted"
-                @click="primaryGroupId = group.id"
-              >{{ $t('library.primary') }}</button>
-            </div>
+            <AuRadio
+              v-if="checkedGroupIds.includes(group.id)"
+              :value="group.id"
+              class="text-sm text-ink-muted"
+              :data-testid="`muscle-group-primary-${group.id}`"
+            >{{ $t('library.primary') }}</AuRadio>
           </div>
-        </div>
+        </AuRadioGroup>
 
         <!-- v0.12.0: imagen del ejercicio. En creación se sube justo
              después de crear la fila; en edición se sube al elegirla.

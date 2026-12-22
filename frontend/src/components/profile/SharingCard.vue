@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuDialog, AuField, AuSelect, toast } from 'audhumla'
+import { Eye, X } from '@lucide/vue'
+import { AuButton, AuCard, AuDialog, AuField, AuIconButton, AuSelect, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -9,7 +10,6 @@ import type { UserDirectoryEntry } from '@/api/domain'
 import type { UserOut } from '@/api/auth'
 import { toastApiError } from '@/utils/apiErrors'
 import { ApiError } from '@/api/client'
-import BkActionBtn from '@/lib/BkActionBtn.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { useAthleteStore } from '@/stores/athlete'
@@ -143,10 +143,11 @@ function handleViewUser(user: UserOut) {
             <div v-for="user in givenUsers" :key="user.id" class="flex items-center justify-between p-2 rounded border border-line">
               <BkUser :user="user" />
               <!-- item 5: icon-only (borrar = misma X que en el resto de la app) -->
-              <BkActionBtn
-                icon="delete"
+              <AuIconButton
+                :icon="X"
+                tone="danger"
                 data-testid="revoke-btn"
-                :aria-label="$t('common.delete')"
+                :label="$t('common.delete')"
                 @click="handleRevoke(user.id)"
               />
             </div>
@@ -163,11 +164,11 @@ function handleViewUser(user: UserOut) {
           <div v-else class="space-y-2">
             <div v-for="user in receivedUsers" :key="user.id" class="flex items-center justify-between p-2 rounded border border-line">
               <BkUser :user="user" />
-              <!-- item 5: icon-only (ojo, nuevo icono de BkActionBtn) -->
-              <BkActionBtn
-                icon="view"
+              <!-- item 5: icon-only (ojo) -->
+              <AuIconButton
+                :icon="Eye"
                 data-testid="view-user-btn"
-                :aria-label="$t('profile.view')"
+                :label="$t('profile.view')"
                 @click="handleViewUser(user)"
               />
             </div>
