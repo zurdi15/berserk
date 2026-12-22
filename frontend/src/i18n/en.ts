@@ -478,6 +478,7 @@ export const en = {
       volume: 'Volume',
       est1rm: 'Est. 1RM',
       level: 'Level',
+    loadMode: 'Load type',
       duration: 'Time',
       distance: 'Distance',
       pace: 'Pace',

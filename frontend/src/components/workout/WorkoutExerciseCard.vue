@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuCheckbox, AuDialog, AuStepper } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuChip, AuDialog, AuStepper } from 'audhumla'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -1351,18 +1351,16 @@ async function moveDown() {
             class="flex flex-wrap gap-1 mt-2"
             :data-testid="`rest-picker-${workoutExercise.id}`"
           >
-            <button
+            <AuChip
               v-for="preset in REST_PRESETS"
               :key="preset"
-              type="button"
-              class="bk-press px-2 py-1 rounded-full border text-xs transition-colors"
-              :class="preset === effectiveRestSeconds ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-              :aria-pressed="preset === effectiveRestSeconds ? 'true' : 'false'"
+              as="button"
+              :pressed="preset === effectiveRestSeconds"
               :data-testid="`rest-preset-${workoutExercise.id}-${preset}`"
               @click="pickRest(preset)"
             >
               {{ preset }}s
-            </button>
+            </AuChip>
           </div>
           <div v-if="restPickerOpen" class="w-40 mt-2" :data-testid="`rest-manual-${workoutExercise.id}`">
             <AuStepper
@@ -1393,35 +1391,31 @@ async function moveDown() {
             class="flex flex-wrap gap-1 mt-2"
             :data-testid="`block-picker-${workoutExercise.id}`"
           >
-            <button
+            <AuChip
               v-if="workoutExercise.block_label != null"
-              type="button"
-              class="bk-press px-2 py-1 rounded-full border text-xs border-line text-ink-muted transition-colors"
+              as="button"
               :data-testid="`block-pick-none-${workoutExercise.id}`"
               @click="pickBlock(null)"
             >
               {{ t('routines.blockNone') }}
-            </button>
-            <button
+            </AuChip>
+            <AuChip
               v-for="label in blockLabels"
               :key="label"
-              type="button"
-              class="bk-press px-2 py-1 rounded-full border text-xs transition-colors"
-              :class="label === workoutExercise.block_label ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-              :aria-pressed="label === workoutExercise.block_label ? 'true' : 'false'"
+              as="button"
+              :pressed="label === workoutExercise.block_label"
               :data-testid="`block-pick-${workoutExercise.id}-${label}`"
               @click="pickBlock(label)"
             >
               {{ label }}
-            </button>
-            <button
-              type="button"
-              class="bk-press px-2 py-1 rounded-full border border-line text-xs text-ink-muted transition-colors"
+            </AuChip>
+            <AuChip
+              as="button"
               :data-testid="`block-new-${workoutExercise.id}`"
               @click="requestNewBlock"
             >
               {{ t('routines.newBlockOption') }}
-            </button>
+            </AuChip>
           </div>
         </div>
 

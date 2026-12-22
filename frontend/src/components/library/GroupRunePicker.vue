@@ -3,6 +3,8 @@
 // tiene su propio picker para rutinas) usada TAL CUAL en el drawer de crear
 // Y en el sheet de editar de MuscleGroupManager — misma marca, misma UX en
 // los dos sitios, en vez de mantener dos copias del mismo grid de botones.
+import { AuIconButton } from 'audhumla'
+
 import BkRune from '@/lib/BkRune.vue'
 import { FUTHARK_RUNE_NAMES, type RuneName } from '@/lib/runes'
 
@@ -26,20 +28,19 @@ function toggle(name: RuneName) {
 
 <template>
   <div class="flex gap-3 flex-wrap max-h-48 overflow-y-auto">
-    <button
+    <AuIconButton
       v-for="runeName in PICKER_RUNES"
       :key="runeName"
-      type="button"
-      class="flex items-center justify-center p-3 rounded-sm border transition-all"
-      :class="modelValue === runeName
-        ? 'border-aurora bg-aurora/10 text-aurora'
-        : 'border-line text-ink-muted hover:border-line-strong hover:text-ink'
-      "
+      variant="secondary"
+      size="lg"
+      :label="runeName"
+      :pressed="modelValue === runeName"
       :data-testid="`group-rune-${runeName}`"
-      :aria-pressed="modelValue === runeName ? 'true' : 'false'"
       @click="toggle(runeName)"
     >
-      <BkRune :name="runeName" :size="24" />
-    </button>
+      <template #icon>
+        <BkRune :name="runeName" :size="24" />
+      </template>
+    </AuIconButton>
   </div>
 </template>

@@ -942,11 +942,10 @@ describe('DaySheet (antes ScheduleSheet — v0.25.0: sin planificación)', () =>
 
       const selfTab = wrapper.get('[data-testid="day-tab-self"]')
       const userTab = wrapper.get('[data-testid="day-tab-7"]')
-      // misma forma: idénticas clases de padding/tamaño en ambas chips (las
-      // clases de estado activo/inactivo difieren a propósito — 'self' es
-      // la pestaña activa por defecto, freyja no lo es — así que se compara
-      // solo el subconjunto ESTÁTICO de forma, no la lista completa)
-      const shapeClasses = ['rounded-full', 'border', 'px-2.5', 'py-1', 'transition-colors']
+      // misma forma: el mismo AuChip lg en ambas (las clases de estado
+      // difieren a propósito — 'self' es la pestaña activa por defecto,
+      // freyja no — así que se compara solo el subconjunto de forma)
+      const shapeClasses = ['rounded-inner', 'border', 'h-8', 'px-3']
       for (const cls of shapeClasses) {
         expect(selfTab.classes()).toContain(cls)
         expect(userTab.classes()).toContain(cls)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuField, AuTimeField } from 'audhumla'
+import { AuButton, AuChip, AuDialog, AuField, AuTimeField } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -302,41 +302,35 @@ loadDayInfo()
       class="flex flex-wrap items-center gap-1.5 mb-4"
     >
       <!-- item 9 (v0.4.3): misma forma que las pestañas de compartidos de
-           abajo (mismo padding/tamaño/BkUser) — antes "Tú" era texto suelto
+           abajo (el mismo AuChip pulsable con su BkUser) — antes "Tú" era texto suelto
            en una chip más ancha (px-3, text-xs propio), visualmente
            distinta a las de los demás usuarios. aria-label propio (en vez
            de dejar que el nombre de BkUser sea el nombre accesible por
            defecto): distingue "esta es TU pestaña" para lectores de
            pantalla, donde el color+nombre por sí solos no lo dejan claro
            (a diferencia de lo visual, donde el usuario ya sabe cuál es el suyo) -->
-      <button
+      <AuChip
         v-if="auth.user"
-        type="button"
+        as="button"
+        size="lg"
+        :pressed="activeTab === 'self'"
         data-testid="day-tab-self"
-        class="bk-press rounded-full border px-2.5 py-1 transition-colors"
-        :class="activeTab === 'self'
-          ? 'border-aurora bg-aurora/10'
-          : 'border-line hover:border-line-strong'"
-        :aria-pressed="activeTab === 'self' ? 'true' : 'false'"
         :aria-label="$t('calendar.dayTabs.selfAria', { name: auth.user.username })"
         @click="selectTab('self')"
       >
         <BkUser :user="{ username: auth.user.username, color: auth.user.color }" size="sm" />
-      </button>
-      <button
+      </AuChip>
+      <AuChip
         v-for="sharedUser in sharedUsersToday"
         :key="sharedUser.user_id"
-        type="button"
+        as="button"
+        size="lg"
+        :pressed="activeTab === sharedUser.user_id"
         :data-testid="`day-tab-${sharedUser.user_id}`"
-        class="bk-press rounded-full border px-2.5 py-1 transition-colors"
-        :class="activeTab === sharedUser.user_id
-          ? 'border-aurora bg-aurora/10'
-          : 'border-line hover:border-line-strong'"
-        :aria-pressed="activeTab === sharedUser.user_id ? 'true' : 'false'"
         @click="selectTab(sharedUser.user_id)"
       >
         <BkUser :user="{ username: sharedUser.username, color: sharedUser.color }" size="sm" />
-      </button>
+      </AuChip>
     </div>
 
     <template v-if="activeTab === 'self'">

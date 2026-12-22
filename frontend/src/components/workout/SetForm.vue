@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuSelect, AuStepper } from 'audhumla'
+import { AuButton, AuChip, AuField, AuSegmented, AuSelect, AuStepper } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -65,6 +65,10 @@ const units = computed(() => props.units)
 // loadSteps.ts (v0.39.0: los comparte con los steppers del reloj).
 const mode = ref<LoadMode>(props.initialSet?.load_mode ?? 'weight')
 const isLevel = computed(() => mode.value === 'level')
+const modeItems = computed(() => [
+  { value: 'weight' as const, label: t('workout.weight') },
+  { value: 'level' as const, label: t('workout.level') },
+])
 const loadStep = computed(() => (isLevel.value ? LEVEL_UI.step : WEIGHT_UI[props.units].step))
 const loadMax = computed(() => (isLevel.value ? LEVEL_UI.max : WEIGHT_UI[props.units].max))
 const loadSuffix = computed(() => (isLevel.value ? '' : props.units))
@@ -192,37 +196,24 @@ function submit(keepOpen: boolean) {
     <div v-if="measurement === 'strength'" class="w-full space-y-2">
       <div class="w-full grid grid-cols-5 gap-2">
         <div class="col-span-3 min-w-0 flex flex-col items-center">
-          <div class="h-6 flex items-center gap-1 mb-2" data-testid="load-mode-toggle">
-            <button
-              type="button"
-              class="bk-press px-2 py-0.5 rounded-full border text-xs transition-colors"
-              :class="!isLevel ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-              :aria-pressed="!isLevel ? 'true' : 'false'"
-              data-testid="load-mode-weight"
-              @click="switchMode('weight')"
-            >
-              {{ t('workout.weight') }}
-            </button>
-            <button
-              type="button"
-              class="bk-press px-2 py-0.5 rounded-full border text-xs transition-colors"
-              :class="isLevel ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-              :aria-pressed="isLevel ? 'true' : 'false'"
-              data-testid="load-mode-level"
-              @click="switchMode('level')"
-            >
-              {{ t('workout.level') }}
-            </button>
-          </div>
+          <AuSegmented
+            :model-value="mode"
+            :items="modeItems"
+            :label="t('workout.loadMode')"
+            size="sm"
+            class="mb-2"
+            data-testid="load-mode-toggle"
+            @update:model-value="switchMode"
+          />
           <!-- v0.17.1 (zurdi): tocar el valor abre entrada directa —
                "literalmente cualquier peso", con coma o punto decimal -->
           <AuStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="isLevel ? 1 : 2.5" :max="loadMax" :suffix="loadSuffix" />
         </div>
         <div class="col-span-2 min-w-0 flex flex-col items-center">
           <!-- v0.23.1 (zurdi: "el peso/nivel no está alineado con las reps"):
-               misma altura h-6 que el toggle kg/nivel de la otra columna,
+               misma altura h-8 que el toggle kg/nivel de la otra columna,
                para que los DOS steppers queden a ras -->
-          <span class="h-6 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
+          <span class="h-8 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
           <AuStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
         </div>
       </div>
@@ -240,36 +231,23 @@ function submit(keepOpen: boolean) {
     <div v-else-if="measurement === 'bodyweight'" class="w-full grid grid-cols-5 gap-2">
       <div class="col-span-2 min-w-0 flex flex-col items-center">
         <!-- v0.23.1 (zurdi: "el peso/nivel no está alineado con las reps"):
-               misma altura h-6 que el toggle kg/nivel de la otra columna,
+               misma altura h-8 que el toggle kg/nivel de la otra columna,
                para que los DOS steppers queden a ras -->
-          <span class="h-6 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
+          <span class="h-8 flex items-center text-xs text-ink-muted mb-2">{{ t('workout.reps') }}</span>
         <AuStepper v-model="reps" size="compact" :step="1" :min="1" :max="100" />
       </div>
       <div class="col-span-3 min-w-0 flex flex-col items-center">
         <!-- mismo toggle que en fuerza — el lastre opcional también puede
              ser un nivel de máquina asistida (0 = sin carga, como siempre) -->
-        <div class="h-6 flex items-center gap-1 mb-2" data-testid="load-mode-toggle">
-          <button
-            type="button"
-            class="bk-press px-2 py-0.5 rounded-full border text-xs transition-colors"
-            :class="!isLevel ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-            :aria-pressed="!isLevel ? 'true' : 'false'"
-            data-testid="load-mode-weight"
-            @click="switchMode('weight')"
-          >
-            {{ t('workout.weight') }}
-          </button>
-          <button
-            type="button"
-            class="bk-press px-2 py-0.5 rounded-full border text-xs transition-colors"
-            :class="isLevel ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-            :aria-pressed="isLevel ? 'true' : 'false'"
-            data-testid="load-mode-level"
-            @click="switchMode('level')"
-          >
-            {{ t('workout.level') }}
-          </button>
-        </div>
+        <AuSegmented
+          :model-value="mode"
+          :items="modeItems"
+          :label="t('workout.loadMode')"
+          size="sm"
+          class="mb-2"
+          data-testid="load-mode-toggle"
+          @update:model-value="switchMode"
+        />
         <AuStepper v-model="weightDisplay" size="compact" editable :step="loadStep" :min="0" :max="loadMax" :suffix="loadSuffix" />
       </div>
     </div>
@@ -308,16 +286,16 @@ function submit(keepOpen: boolean) {
 
     <!-- item 4c: el calentamiento ya no comparte fila con el RPE, cada uno
          en la suya -->
-    <button
-      type="button"
+    <AuChip
+      as="button"
+      size="lg"
+      class="text-sm"
+      :pressed="isWarmup"
       data-testid="warmup-toggle"
-      class="bk-press px-3 py-1.5 rounded-full border text-sm transition-colors"
-      :class="isWarmup ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-      :aria-pressed="isWarmup ? 'true' : 'false'"
       @click="isWarmup = !isWarmup"
     >
       {{ t('workout.warmup') }}
-    </button>
+    </AuChip>
 
     <div class="w-full max-w-32">
       <AuField :label="t('workout.rpe')">

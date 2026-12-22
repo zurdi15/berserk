@@ -1070,9 +1070,9 @@ describe('WorkoutView', () => {
       await wrapper.get('[data-testid="workout-menu-btn"]').trigger('click')
       await flushPromises()
       const toggle = document.body.querySelector('[data-testid="rest-auto-toggle"]') as HTMLElement
-      expect(toggle.getAttribute('aria-label')).toBe('Descanso automático')
-      // el propio botón lleva el texto; nada fuera lo duplica
-      expect(toggle.textContent).toContain('Descanso automático')
+      // AuSwitch: el interruptor va dentro de su <label>, que le da el nombre
+      expect(toggle.getAttribute('role')).toBe('switch')
+      expect(toggle.closest('label')?.textContent).toContain('Descanso automático')
     })
 
     it('tapping the auto-rest toggle off, then logging a set, starts NO timer', async () => {
@@ -1083,9 +1083,9 @@ describe('WorkoutView', () => {
       await wrapper.get('[data-testid="workout-menu-btn"]').trigger('click')
       await flushPromises()
       const toggle = new DOMWrapper(document.body.querySelector('[data-testid="rest-auto-toggle"]') as Element)
-      expect(toggle.attributes('aria-pressed')).toBe('true')
+      expect(toggle.attributes('aria-checked')).toBe('true')
       await toggle.trigger('click')
-      expect(toggle.attributes('aria-pressed')).toBe('false')
+      expect(toggle.attributes('aria-checked')).toBe('false')
       // cerrar el sheet antes de loguear (Escape sobre el top layer)
       await wrapper.get('[data-testid="workout-menu-btn"]').trigger('keydown.esc')
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
@@ -1121,7 +1121,7 @@ describe('WorkoutView', () => {
 
       await wrapper.get('[data-testid="workout-menu-btn"]').trigger('click')
       await flushPromises()
-      expect(document.body.querySelector('[data-testid="rest-auto-toggle"]')?.getAttribute('aria-pressed')).toBe('false')
+      expect(document.body.querySelector('[data-testid="rest-auto-toggle"]')?.getAttribute('aria-checked')).toBe('false')
     })
   })
 

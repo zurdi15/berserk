@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil } from '@lucide/vue'
-import { AuButton, AuDialog, AuField, AuIconButton, AuInput, AuSegmentedProgress, toast } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuIconButton, AuInput, AuSegmentedProgress, AuSwitch, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -1163,19 +1163,16 @@ onBeforeUnmount(() => {
            y la acción destructiva de descartar (su confirm sheet no cambia) -->
       <AuDialog presentation="sheet" :open="workoutMenuOpen" :title="t('workout.menu')" @update:open="$event || (workoutMenuOpen = false)">
         <div class="space-y-4" data-testid="workout-menu-sheet">
-          <!-- v0.9.5/item 4 post-0.3.0: el toggle de descanso automático
-               (autodescriptivo, aria-pressed) — mudado aquí desde el header -->
-          <button
-            type="button"
+          <!-- v0.9.5/item 4 post-0.3.0: el descanso automático, mudado aquí
+               desde el header — es un ajuste on/off: AuSwitch -->
+          <AuSwitch
+            :model-value="restAutoEnabled"
             data-testid="rest-auto-toggle"
-            class="bk-press w-full px-3 py-3 rounded-md border text-sm text-left"
-            :class="restAutoEnabled ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-            :aria-pressed="restAutoEnabled ? 'true' : 'false'"
-            :aria-label="t('timer.autoRest')"
-            @click="toggleRestAuto"
+            class="w-full text-sm"
+            @update:model-value="toggleRestAuto"
           >
             {{ t('timer.autoRest') }}
-          </button>
+          </AuSwitch>
           <!-- item 4: grupos musculares derivados (solo lectura, el backend
                los recalcula) — mudados aquí desde el header -->
           <div

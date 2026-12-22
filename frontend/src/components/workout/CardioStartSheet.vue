@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuStepper } from 'audhumla'
+import { AuButton, AuChip, AuDialog, AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -51,18 +51,18 @@ const label = computed(() => formatDuration(seconds.value))
         />
       </div>
       <div class="flex flex-wrap justify-center gap-1">
-        <button
+        <AuChip
           v-for="minutes in CARDIO_DURATION_PRESETS_MINUTES"
           :key="minutes"
-          type="button"
-          class="bk-press px-3 py-1.5 rounded-sm border text-sm"
-          :class="minutes * 60 === seconds ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-          :aria-pressed="minutes * 60 === seconds ? 'true' : 'false'"
+          as="button"
+          size="lg"
+          class="text-sm"
+          :pressed="minutes * 60 === seconds"
           :data-testid="`cardio-duration-preset-${minutes}`"
           @click="seconds = minutes * 60"
         >
           {{ t('workout.cardio.minutesShort', { n: minutes }) }}
-        </button>
+        </AuChip>
       </div>
       <AuButton variant="primary" size="lg"
         block

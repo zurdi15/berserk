@@ -83,8 +83,8 @@ const loading = ref(false)
 // reservadas a los propios grupos, ver WeekSummaryCard) — ofrece el futhark
 // antiguo completo, para que la runa de la rutina sea una elección libre y
 // no se confunda visualmente con "esta rutina trabaja este músculo"
-const runes: RuneName[] = FUTHARK_RUNE_NAMES
-const berserkerRune: RuneName = 'berserk'
+// — y, al final, el bindrune de la casa
+const pickerRunes: RuneName[] = [...FUTHARK_RUNE_NAMES, 'berserk']
 
 // Methods
 async function loadData() {
@@ -574,30 +574,19 @@ watch(
       <div class="space-y-2">
         <span class="block text-sm text-ink-muted">{{ $t('routines.rune') }}</span>
         <div class="flex gap-3 flex-wrap max-h-48 overflow-y-auto">
-          <button
-            v-for="runeName in runes"
+          <AuIconButton
+            v-for="runeName in pickerRunes"
             :key="runeName"
-            type="button"
-            class="flex items-center justify-center p-3 rounded-sm border transition-all"
-            :class="selectedRune === runeName
-              ? 'border-aurora bg-aurora/10 text-aurora'
-              : 'border-line text-ink-muted hover:border-line-strong hover:text-ink'
-            "
+            variant="secondary"
+            size="lg"
+            :label="runeName"
+            :pressed="selectedRune === runeName"
             @click="selectedRune = selectedRune === runeName ? null : runeName"
           >
-            <BkRune :name="(runeName as RuneName)" :size="24" />
-          </button>
-          <button
-            type="button"
-            class="flex items-center justify-center p-3 rounded-sm border transition-all"
-            :class="selectedRune === 'berserk'
-              ? 'border-aurora bg-aurora/10 text-aurora'
-              : 'border-line text-ink-muted hover:border-line-strong hover:text-ink'
-            "
-            @click="selectedRune = selectedRune === 'berserk' ? null : 'berserk'"
-          >
-            <BkRune name="berserk" :size="24" />
-          </button>
+            <template #icon>
+              <BkRune :name="runeName" :size="24" />
+            </template>
+          </AuIconButton>
         </div>
       </div>
 
