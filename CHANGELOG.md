@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.48.0 - 2026-12-22
+
+### Cambiado
+
+- Las flechas del calendario, del hero de Hoy y de volver, los menús ⋯ y los botones de subir y bajar usan los iconos del resto de apps y un tamaño de toque mayor.
+- «¿Cómo te has sentido?» son botones más grandes, y el elegido se anuncia también al lector de pantalla.
+- Las etiquetas de grupo muscular, tipo de ejercicio, superserie, máximos, PR, plan rotatorio, discos y racha comparten un mismo aspecto.
+- Los enlaces de texto (leyenda de runas, cambiar foto, descanso, bloque, ver ejercicio) tienen todos el mismo estilo.
+
 ## 0.47.0 - 2026-12-22
 
 ### Cambiado
