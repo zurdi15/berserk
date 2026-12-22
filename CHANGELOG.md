@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.47.0 - 2026-12-22
+
+### Cambiado
+
+- «Descanso automático», en las opciones del entreno, es ahora un interruptor.
+- Peso/Nivel al registrar una serie y el rango de las gráficas (3M, 6M, 1A, Todo) son un selector segmentado: la opción elegida se desliza y se cambia también con las flechas.
+- Calentamiento, los minutos de cardio, los descansos, los bloques y las pestañas de usuario del día son chips con el aspecto del resto de apps.
+- Los selectores de runa (de rutina y de grupo muscular) usan los botones de icono del resto de apps, y cada runa se anuncia por su nombre.
+
 ## 0.46.0 - 2026-12-22
 
 ### Cambiado
