@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.44.2 - 2026-12-22
+
+### Arreglado
+- La hoja de registrar serie ya cabe en los móviles pequeños (360 px de
+  ancho): el + de las repeticiones y el botón «Registrar serie» ya no
+  quedan cortados. Si los dos botones no caben lado a lado, cada uno va en
+  su línea.
+
 ## 0.44.1 - 2026-12-21
 
 ### Cambiado
