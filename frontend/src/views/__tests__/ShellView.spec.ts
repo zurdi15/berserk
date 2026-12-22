@@ -85,12 +85,9 @@ describe('ShellView nav', () => {
     expect(desktopHeader.classes()).toContain('sm:block')
     const desktopNav = desktopHeader.find('nav')
     expect(desktopNav.attributes('aria-label')).toBe('Navegación principal')
-    // desktop nav ul is centered
-    const ul = desktopNav.find('ul')
-    expect(ul.classes()).toContain('flex')
-    expect(ul.classes()).toContain('justify-center')
-    const listItems = ul.findAll('li')
-    expect(listItems.length).toBeGreaterThan(0)
+    // AuTopNav mide lo que sus items; el margen automático lo centra
+    expect(desktopNav.classes()).toContain('mx-auto')
+    expect(desktopNav.findAll('li')).toHaveLength(5)
   })
 
   it('has mobile fixed bottom nav (no identity header)', async () => {
@@ -338,8 +335,7 @@ describe('ShellView active section indicator (item 3, round 9)', () => {
   })
 
   // item 1 (v0.4.0): los subrayados por item se retiran — reemplazados por el
-  // indicador deslizante único de abajo (nav-indicator-desktop), igual patrón
-  // que el de móvil
+  // indicador deslizante único de AuTopNav, igual patrón que el de móvil
   it('desktop nav: no per-item underline remains anywhere, active or not', async () => {
     const wrapper = await mountWithRoute('progress')
     await flushPromises()
@@ -359,70 +355,35 @@ describe('ShellView active section indicator (item 3, round 9)', () => {
   })
 
   // item 2 (v0.4.0): la fila de items desktop se alinea por abajo (no
-  // stretch) para que label+runa asienten en la línea del border-b del
-  // header en vez de "flotar" a media barra — ver comentario en ShellView.vue
-  it('item 2: the desktop nav row aligns items to the bottom (items-end) and the header is the positioning context for the indicator', async () => {
+  // stretch) para que label+runa asienten en la línea del border-b del header
+  it('item 2: the desktop nav row aligns items to the bottom (items-end)', async () => {
     const wrapper = await mountWithRoute('progress')
     await flushPromises()
 
-    const desktopHeader = wrapper.findAll('header')[0]
-    expect(desktopHeader.classes()).toContain('relative')
-    const ul = desktopHeader.get('ul')
-    expect(ul.classes()).toContain('items-end')
-    expect(ul.classes()).toContain('justify-center')
+    expect(wrapper.get('header ul').classes()).toContain('items-end')
   })
 
-  // item 1 (v0.4.0): indicador deslizante también en desktop — sigue el mismo
-  // contrato visual que el de móvil (montado siempre, crossfade en /workout)
-  // pero medido en px (offsetLeft/offsetWidth del item activo) porque los
-  // items son de ancho variable, no columnas iguales
-  it('item 1: desktop sliding indicator sits bottom-0 of the header and mirrors the mobile bar\'s opacity crossfade (hidden on /workout, visible elsewhere)', async () => {
-    const onWorkout = await mountWithRoute('workout')
-    await flushPromises()
-    const workoutIndicator = onWorkout.get('[data-testid="nav-indicator-desktop"]')
-    expect(workoutIndicator.classes()).toContain('bottom-0')
-    expect(workoutIndicator.attributes('aria-hidden')).toBe('true')
-    expect(workoutIndicator.attributes('style')).toContain('opacity: 0')
+  // item 1 (v0.4.0): la línea que viaja la lleva AuTopNav (que la mide y la
+  // prueba); aquí, lo que decide Berserk: a qué sección va, y que en /workout
+  // se funde porque la losa encendida ya es la señal
+  it('item 1: the desktop line marks the section on screen and fades on /workout', async () => {
+    const line = (wrapper: Awaited<ReturnType<typeof mountWithRoute>>) => wrapper.get('[data-au-top-nav-indicator]')
 
-    const onToday = await mountWithRoute('today')
-    await flushPromises()
-    expect(onToday.get('[data-testid="nav-indicator-desktop"]').attributes('style')).toContain('opacity: 1')
-  })
-
-  it('item 1: desktop sliding indicator transform/width track the active item\'s measured offsetLeft/offsetWidth and update on route change (jsdom has no real layout — offsetLeft/offsetWidth stubbed per <li>)', async () => {
     const wrapper = await mountWithRoute('today')
-    await flushPromises()
-
-    const desktopItems = wrapper.findAll('header')[0].findAll('li')
-    expect(desktopItems).toHaveLength(5)
-    // geometría determinista y distinta por item: índice i -> left i*120, width 80+i*4
-    desktopItems.forEach((li, i) => {
+    const items = wrapper.findAll('header li')
+    items.forEach((li, i) => {
       Object.defineProperty(li.element, 'offsetLeft', { configurable: true, value: i * 120 })
       Object.defineProperty(li.element, 'offsetWidth', { configurable: true, value: 80 + i * 4 })
     })
-
-    // progress = índice 3 de 5 (today, calendar, workout, progress, profile)
+    // progress = índice 3 de 5: su ancho la identifica (jsdom no guarda `translate`)
     await wrapper.vm.$router.push({ name: 'progress' })
     await flushPromises()
+    expect(line(wrapper).attributes('style')).toContain('width: 92px')
+    expect(line(wrapper).classes()).not.toContain('opacity-0')
 
-    const indicator = wrapper.get('[data-testid="nav-indicator-desktop"]')
-    expect(indicator.attributes('style')).toContain('translateX(360px)') // 3 * 120
-    expect(indicator.attributes('style')).toContain('width: 92px') // 80 + 3*4
-  })
-
-  it('item 1: desktop sliding indicator recomputes on window resize and cleans up the listener on unmount', async () => {
-    const addSpy = vi.spyOn(window, 'addEventListener')
-    const removeSpy = vi.spyOn(window, 'removeEventListener')
-    const wrapper = await mountWithRoute('today')
+    await wrapper.vm.$router.push({ name: 'workout' })
     await flushPromises()
-
-    expect(addSpy).toHaveBeenCalledWith('resize', expect.any(Function))
-    const resizeCall = addSpy.mock.calls.find(([event]) => event === 'resize')
-    expect(resizeCall).toBeTruthy()
-    const handler = resizeCall![1]
-
-    wrapper.unmount()
-    expect(removeSpy).toHaveBeenCalledWith('resize', handler)
+    expect(line(wrapper).classes()).toContain('opacity-0')
   })
 
   it('route=workout: the CTA glow fades in to full opacity on both bars (no breathing anymore — reverted to a single transition-driven layer)', async () => {

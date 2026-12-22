@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { toast } from 'audhumla'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { AuTopNav, toast } from 'audhumla'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useI18n } from 'vue-i18n'
@@ -32,6 +32,9 @@ const items: { name: string; label: string; rune: RuneName }[] = [
   { name: 'progress', label: 'app.nav.progress', rune: 'pr' },
   { name: 'profile', label: 'app.nav.profile', rune: 'dagaz' },
 ]
+
+// los mismos items para la barra de arriba, que identifica cada uno por value
+const desktopItems = items.map((item) => ({ ...item, value: item.name }))
 
 const route = useRoute()
 const router = useRouter()
@@ -179,30 +182,6 @@ const navAvatarSrc = computed(() =>
     : null,
 )
 
-// item 1 (v0.4.0, desktop nav polish): indicador deslizante también arriba,
-// como el de abajo — pero aquí los items son de ancho VARIABLE (etiquetas de
-// texto), no columnas iguales de 1/5, así que en vez de fracciones fijas se
-// mide el rectángulo real del item activo (offsetLeft/offsetWidth) y el
-// indicador se posiciona con transform+width en píxeles. El <header> es el
-// contexto de posicionamiento (position:relative, ver template) para que el
-// translateX() sea relativo al header entero (donde el <ul> vive centrado),
-// no al <li> — y para que el indicador pueda vivir bottom-0 DEL HEADER (item
-// 2), sobre la misma línea que su border-b.
-const desktopItemRefs = ref<(HTMLLIElement | null)[]>([])
-function setDesktopItemRef(el: Element | null, index: number) {
-  desktopItemRefs.value[index] = el as HTMLLIElement | null
-}
-
-const indicatorLeft = ref(0)
-const indicatorWidth = ref(0)
-
-function updateIndicator() {
-  const el = desktopItemRefs.value[activeIndex.value]
-  if (!el) return
-  indicatorLeft.value = el.offsetLeft
-  indicatorWidth.value = el.offsetWidth
-}
-
 // v0.6.0 offline: el shell es quien cablea la sincronización — listeners de
 // red (una vez), replay al recuperar conexión, drenado al arrancar (si la
 // PWA murió en el gym con cola pendiente), y el resultado del drenado como
@@ -221,9 +200,6 @@ onMounted(() => {
   // al retirarse — la vista de aterrizaje hidrata de caché caliente y pinta
   // entera de golpe, sin saltos
   runBootSplash()
-
-  updateIndicator()
-  window.addEventListener('resize', updateIndicator)
 
   // v0.13.2 shell Android: pedir el permiso de notificaciones UNA vez al
   // arrancar (momento claro de UX) en vez de en mitad del primer descanso;
@@ -259,13 +235,9 @@ onMounted(() => {
   if (navigator.onLine) outbox.syncNow()
 })
 onUnmounted(() => {
-  window.removeEventListener('resize', updateIndicator)
   disposeBackOnline?.()
   disposeDrained?.()
 })
-// activeIndex, no route.name: el ancho de los items es estático (5 fijos),
-// así que solo hace falta remedir cuando cambia CUÁL item está activo
-watch(activeIndex, () => nextTick(updateIndicator))
 
 // h-dvh (no min-h-dvh) en la raíz de abajo: un tope real de altura es lo que
 // permite que <main> reparta con flex-1 un alto DEFINIDO — sin él, una vista
@@ -281,127 +253,103 @@ watch(activeIndex, () => nextTick(updateIndicator))
 
 <template>
   <div class="h-dvh flex flex-col bk-safe-top">
-    <!-- Desktop navbar: barra superior centrada con destinos (identidad por ahora en móvil).
-         relative: contexto de posicionamiento del indicador deslizante de abajo (item 1/2) —
-         translateX() queda relativo al header entero (donde el <ul> vive centrado), y el
-         indicador puede vivir bottom-0 DE AQUÍ, sobre la misma línea que border-b. -->
-    <header class="hidden sm:block border-b border-line relative">
-      <nav :aria-label="$t('app.nav.label')">
-        <!-- items-end (item 2): sin esto, align-items:stretch (default) estira cada <li> al
-             alto del más alto (la CTA, por su slab) pero el contenido de los DEMÁS items
-             (RouterLink, altura de contenido) se queda arriba de ESE <li> más alto, dejando
-             hueco vacío debajo antes de tocar el borde — los items "flotan" a media barra en
-             vez de asentar en la línea del border-b. items-end alinea cada <li> por su propio
-             borde inferior en vez de estirarlo, así que label+runa quedan al mismo nivel en
-             todos los items normales; la CTA sigue sobresaliendo por debajo vía su propio
-             -mb-5 (pintado fuera de su caja de layout, ver más abajo), sin tocar eso. -->
-        <ul class="flex items-end justify-center gap-2">
-          <li
-            v-for="(item, index) in items"
-            :key="item.name"
-            :ref="(el) => setDesktopItemRef(el as Element | null, index)"
+    <!-- Desktop navbar: AuTopNav con la línea que viaja sobre el border-b hasta
+         la sección activa. Los items los pinta Berserk (etiqueta + runa, y el
+         de entreno es la losa del CTA), así que van por el slot #item. En
+         /workout no hay línea: la losa encendida ya es la señal. -->
+    <header class="hidden sm:block border-b border-line">
+      <AuTopNav
+        class="mx-auto"
+        indicator="line"
+        :items="desktopItems"
+        :active="activeSection === 'workout' ? undefined : activeSection"
+        :label="$t('app.nav.label')"
+      >
+        <template #item="{ item }">
+          <!-- v0.7.0: el item de entreno YA NO es un RouterLink — es una
+               losa <div> con botones dentro (countdown navega, X cancela),
+               ver el why-comment largo del script. h-12 fijo (item 8): el
+               alto nunca cambia entre runa/countdown/countdown+X; el ANCHO
+               sí, y la X anima el suyo al entrar/salir (bk-cta-x). -->
+          <div
+            v-if="item.value === 'workout'"
+            class="flex flex-col items-center gap-1 px-3 py-2"
+            :class="activeSection === 'workout' ? 'text-aurora' : 'text-ink-faint hover:text-ink'"
           >
-            <!-- v0.7.0: el item de entreno YA NO es un RouterLink — es una
-                 losa <div> con botones dentro (countdown navega, X cancela),
-                 ver el why-comment largo del script. h-12 fijo (item 8): el
-                 alto nunca cambia entre runa/countdown/countdown+X; el ANCHO
-                 sí, y la X anima el suyo al entrar/salir (bk-cta-x). -->
-            <div
-              v-if="item.name === 'workout'"
-              class="flex flex-col items-center gap-1 px-3 py-2"
-              :class="activeSection === 'workout' ? 'text-aurora' : 'text-ink-faint hover:text-ink'"
-            >
-              <span class="text-sm">{{ $t(item.label) }}</span>
-              <div class="bk-slab rounded-md relative -mb-5 h-12 flex items-stretch border-aurora text-aurora" data-testid="cta-slab">
-                <!-- sin respirar (revertido): una sola capa, apagada por defecto,
-                     que funde a opacity 1 cuando /workout está activo -->
-                <span
-                  class="absolute inset-0 rounded-md shadow-(--bk-shadow-aurora)"
-                  :style="{ opacity: workoutGlowOpacity, transition: 'opacity var(--bk-dur-3) var(--bk-ease-out)' }"
-                  aria-hidden="true"
-                  data-testid="workout-glow"
-                />
-                <button
-                  type="button"
-                  class="bk-press relative px-2.5 flex items-center justify-center"
-                  :aria-label="$t(item.label)"
-                  @click="goWorkout"
-                >
-                  <!-- swap rune<->countdown: out-in para que la runa entre sola
-                       tras salir el countdown — y como BkRune monta con carve,
-                       la runa se RE-TALLA al volver.
-                       whitespace-nowrap (item 8): el countdown nunca envuelve
-                       línea; el ancho crece en su lugar. -->
-                  <!-- v0.11.4 (zurdi revocó el ✓ de la v0.10.0): al llegar a 0
-                       el countdown SALE en bk-cta-melt (difumina + su ancho
-                       colapsa al hueco de la runa, la losa se estrecha durante
-                       la salida) y la runa entra tallándose sobre la losa ya
-                       del tamaño final; el glow a tope de la gracia se queda -->
-                  <Transition name="bk-cta-melt" mode="out-in">
-                    <span
-                      v-if="resting && !timerFinished"
-                      key="timer"
-                      data-testid="cta-timer"
-                      class="bk-metric text-sm whitespace-nowrap"
-                    >{{ timer.label }}</span>
-                    <BkRune v-else key="rune" :name="item.rune" :size="26" :carve="true" />
-                  </Transition>
-                </button>
-                <!-- v0.7.0: X roja SIEMPRE visible mientras se descansa; se
-                     pliega YA en la fase finished (nada que cancelar) -->
-                <Transition name="bk-cta-x">
-                  <button
+            <span class="text-sm">{{ $t(item.label) }}</span>
+            <div class="bk-slab rounded-md relative -mb-5 h-12 flex items-stretch border-aurora text-aurora" data-testid="cta-slab">
+              <!-- sin respirar (revertido): una sola capa, apagada por defecto,
+                   que funde a opacity 1 cuando /workout está activo -->
+              <span
+                class="absolute inset-0 rounded-md shadow-(--bk-shadow-aurora)"
+                :style="{ opacity: workoutGlowOpacity, transition: 'opacity var(--bk-dur-3) var(--bk-ease-out)' }"
+                aria-hidden="true"
+                data-testid="workout-glow"
+              />
+              <button
+                type="button"
+                class="bk-press relative px-2.5 flex items-center justify-center"
+                :aria-label="$t(item.label)"
+                @click="goWorkout"
+              >
+                <!-- swap rune<->countdown: out-in para que la runa entre sola
+                     tras salir el countdown — y como BkRune monta con carve,
+                     la runa se RE-TALLA al volver.
+                     whitespace-nowrap (item 8): el countdown nunca envuelve
+                     línea; el ancho crece en su lugar. -->
+                <!-- v0.11.4 (zurdi revocó el ✓ de la v0.10.0): al llegar a 0
+                     el countdown SALE en bk-cta-melt (difumina + su ancho
+                     colapsa al hueco de la runa, la losa se estrecha durante
+                     la salida) y la runa entra tallándose sobre la losa ya
+                     del tamaño final; el glow a tope de la gracia se queda -->
+                <Transition name="bk-cta-melt" mode="out-in">
+                  <span
                     v-if="resting && !timerFinished"
-                    type="button"
-                    data-testid="cta-cancel-rest"
-                    class="bk-press relative flex items-center text-danger"
-                    :aria-label="$t('timer.cancelRest')"
-                    @click="cancelRest"
-                  >
-                    <span class="pr-2.5 pl-0.5">✕</span>
-                  </button>
+                    key="timer"
+                    data-testid="cta-timer"
+                    class="bk-metric text-sm whitespace-nowrap"
+                  >{{ timer.label }}</span>
+                  <BkRune v-else key="rune" :name="item.rune" :size="26" :carve="true" />
                 </Transition>
-              </div>
+              </button>
+              <!-- v0.7.0: X roja SIEMPRE visible mientras se descansa; se
+                   pliega YA en la fase finished (nada que cancelar) -->
+              <Transition name="bk-cta-x">
+                <button
+                  v-if="resting && !timerFinished"
+                  type="button"
+                  data-testid="cta-cancel-rest"
+                  class="bk-press relative flex items-center text-danger"
+                  :aria-label="$t('timer.cancelRest')"
+                  @click="cancelRest"
+                >
+                  <span class="pr-2.5 pl-0.5">✕</span>
+                </button>
+              </Transition>
             </div>
-            <RouterLink
-              v-else
-              :to="{ name: item.name }"
-              class="flex flex-col items-center gap-1 px-3 py-2 text-ink-faint hover:text-ink"
-              active-class="text-aurora"
-            >
-              <span class="text-sm">{{ $t(item.label) }}</span>
-              <span>
-                <img
-                  v-if="item.name === 'profile' && navAvatarSrc"
-                  :src="navAvatarSrc"
-                  alt=""
-                  class="relative w-5 h-5 rounded-full object-cover border"
-                  :class="route.name === 'profile' ? 'border-aurora' : 'border-line-strong'"
-                  data-testid="nav-avatar-desktop"
-                  @error="navAvatarError = true"
-                />
-                <BkRune v-else :name="item.rune" :size="20" :carve="false" class="relative" />
-              </span>
-            </RouterLink>
-          </li>
-        </ul>
-      </nav>
-      <!-- item 1: indicador deslizante único (no uno por item) — igual patrón que el de
-           móvil (SIEMPRE montado, cruza a opacity 0 en vez de desmontarse en /workout, ver
-           comentario de nav-indicator más abajo), pero medido en px porque los items no son
-           columnas iguales. width/transform con los mismos tokens dur-3/ease-out. -->
-      <div
-        class="absolute bottom-0 left-0 h-0.5 rounded-full bg-aurora"
-        :style="{
-          transform: `translateX(${indicatorLeft}px)`,
-          width: `${indicatorWidth}px`,
-          opacity: activeSection === 'workout' ? 0 : 1,
-          transition:
-            'transform var(--bk-dur-3) var(--bk-ease-out), width var(--bk-dur-3) var(--bk-ease-out), opacity var(--bk-dur-3) var(--bk-ease-out)',
-        }"
-        aria-hidden="true"
-        data-testid="nav-indicator-desktop"
-      />
+          </div>
+          <RouterLink
+            v-else
+            :to="{ name: item.value }"
+            class="flex flex-col items-center gap-1 px-3 py-2"
+            :class="activeSection === item.value ? 'text-aurora' : 'text-ink-faint hover:text-ink'"
+          >
+            <span class="text-sm">{{ $t(item.label) }}</span>
+            <span>
+              <img
+                v-if="item.value === 'profile' && navAvatarSrc"
+                :src="navAvatarSrc"
+                alt=""
+                class="relative w-5 h-5 rounded-full object-cover border"
+                :class="route.name === 'profile' ? 'border-aurora' : 'border-line-strong'"
+                data-testid="nav-avatar-desktop"
+                @error="navAvatarError = true"
+              />
+              <BkRune v-else :name="item.rune" :size="20" :carve="false" class="relative" />
+            </span>
+          </RouterLink>
+        </template>
+      </AuTopNav>
     </header>
     <!-- facelift: las tres bandas de estado (atleta/act-as/offline) viven
          agrupadas en StatusBanners — una franja, no tres barras sueltas -->
@@ -482,8 +430,8 @@ watch(activeIndex, () => nextTick(updateIndicator))
             <RouterLink
               v-else
               :to="{ name: item.name }"
-              class="flex flex-col items-center gap-1 py-2.5 text-ink-faint"
-              active-class="text-aurora"
+              class="flex flex-col items-center gap-1 py-2.5"
+              :class="activeSection === item.name ? 'text-aurora' : 'text-ink-faint'"
             >
               <!-- v0.21.3 (zurdi): el avatar ocupa el hueco de la runa a SU
                    tamaño exacto (22px) y la etiqueta "Perfil" vuelve siempre
