@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.45.0 - 2026-12-22
+
+### Cambiado
+
+- Los botones de editar, borrar, ver y duplicar usan los iconos del resto de apps y un tamaño de toque uniforme.
+- El buscador de «Añadir ejercicio» y el de cambiar un ejercicio de una superserie tienen el aspecto y el teclado de los demás selectores; el filtro de grupo sigue en la misma fila y el teclado del móvil ya no se abre solo. En modo superserie, el primer ejercicio elegido sale marcado.
+- El grupo muscular primario de un ejercicio se elige con un radio que se maneja también con las flechas.
+
 ## 0.44.2 - 2026-12-22
 
 ### Arreglado
