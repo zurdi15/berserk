@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.46.0 - 2026-12-22
+
+### Cambiado
+
+- Todas las casillas de la app son ya las del resto de apps. El check grande de serie hecha y el de «He estirado» mantienen su gesto: el relleno entra con un rebote, el tick se dibuja y la casilla brilla.
+- Al registrar una serie desde la siguiente prevista, su casilla se queda marcada mientras se guarda, así se ve el gesto completo.
+- En los formularios, tocar el texto de una casilla también la marca.
+
 ## 0.45.0 - 2026-12-22
 
 ### Cambiado
