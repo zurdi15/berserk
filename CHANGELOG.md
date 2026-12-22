@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.49.0 - 2026-12-22
+
+### Cambiado
+
+- La barra superior de escritorio usa la navegación común del resto de apps: la línea viaja con el mismo muelle hasta la sección en la que estás.
+
+### Arreglado
+
+- La sección activa se ve por fin en su color, arriba en escritorio y abajo en el móvil: se quedaba en gris como las demás.
+
 ## 0.48.0 - 2026-12-22
 
 ### Cambiado
