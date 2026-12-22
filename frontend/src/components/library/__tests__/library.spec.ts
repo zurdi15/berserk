@@ -541,7 +541,7 @@ describe('ExerciseManager', () => {
     expect(ownTag.findComponent({ name: 'BkRune' }).props('size')).toBe(12)
   })
 
-  it('item 2 (v0.4.2): the attribution chip renders on its own row below the name, sized down (text-2xs)', async () => {
+  it('item 2 (v0.4.2): the attribution chip renders on its own row below the name, in the small chip size', async () => {
     const { listExercises, listMuscleGroups } = await import('@/api/domain')
     vi.mocked(listExercises).mockResolvedValue([
       {
@@ -561,7 +561,7 @@ describe('ExerciseManager', () => {
     // v0.21.4: sin chip de catálogo — la fila dedicada se comprueba con el
     // chip de TIPO (cardio), que sigue viviendo fuera del párrafo del nombre
     const chip = row.get('[data-testid="exercise-measurement-tag-1"]')
-    expect(chip.classes()).toContain('text-2xs')
+    expect(chip.classes()).toContain('text-xs')
     expect(nameEl.element.contains(chip.element)).toBe(false)
   })
 
@@ -1003,7 +1003,7 @@ describe('MuscleGroupManager', () => {
     expect(byTestId('group-is-global-checkbox').exists()).toBe(true)
   })
 
-  it('item 2 (v0.4.2): the Global badge renders on its own row below the name, sized down (text-2xs)', async () => {
+  it('item 2 (v0.4.2): the Global badge renders on its own row below the name, in the small chip size', async () => {
     const { listMuscleGroups } = await import('@/api/domain')
     vi.mocked(listMuscleGroups).mockResolvedValue([
       { id: 1, slug: 'pecho', name_es: 'Pecho', name_en: 'Chest', owner_id: null },
@@ -1018,7 +1018,7 @@ describe('MuscleGroupManager', () => {
 
     const badge = row.get('[data-testid="global-group-badge"]')
     expect(badge.text()).toBe('Global')
-    expect(badge.classes()).toContain('text-2xs')
+    expect(badge.classes()).toContain('text-xs')
     // fila DEDICADA: el badge no vive dentro de la fila del nombre
     expect(nameRow.element.contains(badge.element)).toBe(false)
   })

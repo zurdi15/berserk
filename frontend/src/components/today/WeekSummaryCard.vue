@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuCard, AuTooltip, useAnimatedNumber } from 'audhumla'
+import { AuCard, AuIconButton, AuTooltip, useAnimatedNumber } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RuneName } from '@/lib/runes'
@@ -143,7 +143,8 @@ const weekDots = computed(() => {
 
       <div v-if="muscleGroupsInWeek.length > 0" class="pt-2 border-t border-line">
         <p class="text-ink-muted text-sm mb-2">{{ $t('today.muscleGroupsTouched') }}</p>
-        <div class="flex flex-wrap gap-2">
+        <!-- el botón mide 32px y la runa 24: el margen la alinea con el texto -->
+        <div class="-ms-1 flex flex-wrap">
           <!-- item 3 (v0.3.0): tap/click o foco+Enter revela el nombre del
                grupo — las runas no se autoexplican fuera del contexto del
                catálogo (mismo problema que ya resolvió la leyenda del
@@ -154,9 +155,9 @@ const weekDots = computed(() => {
             :content="muscleGroupName(mg)"
             tap
           >
-            <button type="button" class="bk-press rounded-sm" :aria-label="muscleGroupName(mg)">
-              <BkRune :name="(mg.slug as RuneName)" :size="24" />
-            </button>
+            <AuIconButton size="sm" :label="muscleGroupName(mg)">
+              <template #icon><BkRune :name="(mg.slug as RuneName)" :size="24" /></template>
+            </AuIconButton>
           </AuTooltip>
         </div>
       </div>

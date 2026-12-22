@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuAnimatedNumber, AuAnimatedText, AuButton, AuCard } from 'audhumla'
+import { ChevronLeft, ChevronRight } from '@lucide/vue'
+import { AuAnimatedNumber, AuAnimatedText, AuButton, AuCard, AuIconButton } from 'audhumla'
 // facelift — el HERO de Hoy: absorbe RotationNextCard + TodaySessionCard en
 // una sola pieza estilo referencia (foto/runa de fondo, "Hoy toca", nombre
 // grande, CTA dominante). Estados, en orden:
@@ -158,28 +159,28 @@ function startFree() {
              ABSOLUTAS al centro vertical de la card entera (el ancestro
              posicionado es el contenedor de contenido de BkHero, que cubre
              todo el hero), sobre el hueco central donde respira la runa -->
-        <button
+        <AuIconButton
           v-if="routines.length > 1"
-          type="button"
-          class="bk-press absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border bk-hero-line flex items-center justify-center"
-          :disabled="switching || undefined"
-          :aria-label="t('today.heroPrev')"
+          variant="secondary"
+          round
+          :icon="ChevronLeft"
+          :label="t('today.heroPrev')"
+          class="bk-hero-btn absolute top-1/2 left-2 -translate-y-1/2"
+          :disabled="switching"
           data-testid="hero-prev"
           @click="selectDelta(-1)"
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
-        <button
+        />
+        <AuIconButton
           v-if="routines.length > 1"
-          type="button"
-          class="bk-press absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border bk-hero-line flex items-center justify-center"
-          :disabled="switching || undefined"
-          :aria-label="t('today.heroNext')"
+          variant="secondary"
+          round
+          :icon="ChevronRight"
+          :label="t('today.heroNext')"
+          class="bk-hero-btn absolute top-1/2 right-2 -translate-y-1/2"
+          :disabled="switching"
           data-testid="hero-next"
           @click="selectDelta(1)"
-        >
-          <span aria-hidden="true">›</span>
-        </button>
+        />
         <p class="bk-eyebrow bk-hero-accent">{{ workoutActive ? t('today.heroInProgress') : t('today.heroEyebrow') }}</p>
         <!-- v0.24.3 (zurdi): el título entra letra a letra al cambiar de
              rutina (AuAnimatedText) — la Transition out-in de antes muere -->

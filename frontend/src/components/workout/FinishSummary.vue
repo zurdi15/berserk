@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuCheckbox, AuField, AuInput, useAnimatedNumber } from 'audhumla'
+import { AuButton, AuCheckbox, AuField, AuIconButton, AuInput, useAnimatedNumber } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -144,18 +144,19 @@ watch(note, () => {
     <div class="space-y-2 border-t border-line pt-4">
       <p class="text-sm text-ink-muted">{{ t('workout.feeling') }}</p>
       <div class="flex gap-2">
-        <button
+        <AuIconButton
           v-for="n in 5"
           :key="n"
-          type="button"
+          variant="secondary"
+          size="lg"
+          class="w-auto flex-1"
+          :pressed="feeling === n"
+          :label="`${t('workout.feeling')} ${n}`"
           :data-testid="`feeling-${n}`"
-          class="bk-press flex-1 flex items-center justify-center h-12 rounded-md border transition-colors"
-          :class="feeling === n ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-          :aria-label="`${t('workout.feeling')} ${n}`"
           @click="pickFeeling(n)"
         >
-          <BkRune name="berserk" :size="22" />
-        </button>
+          <template #icon><BkRune name="berserk" :size="22" /></template>
+        </AuIconButton>
       </div>
     </div>
 

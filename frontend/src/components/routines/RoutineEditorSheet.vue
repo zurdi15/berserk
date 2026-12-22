@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil } from '@lucide/vue'
-import { AuButton, AuCheckbox, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
+import { AuButton, AuCheckbox, AuChip, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -653,9 +653,9 @@ watch(
                   :data-testid="`editor-superset-container-${block.label}`"
                 >
                   <div class="flex items-center justify-center gap-2">
-                    <span class="text-xs text-aurora border border-aurora/40 rounded-sm px-1.5 py-0.5">
+                    <AuChip round size="sm" tone="accent">
                       {{ $t('routines.supersetLabel', { label: block.label }) }}
-                    </span>
+                    </AuChip>
                     <AuIconButton
                       :icon="Pencil"
                       :data-testid="`editor-superset-edit-${block.label}`"

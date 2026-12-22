@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { X } from '@lucide/vue'
-import { AuButton, AuCard, AuDialog, AuIconButton } from 'audhumla'
+import { ArrowDown, ArrowUp, X } from '@lucide/vue'
+import { AuButton, AuCard, AuChip, AuDialog, AuIconButton } from 'audhumla'
 // v0.14.0 (zurdi: "rutina semanal rotatoria — siempre te sugiere el
 // siguiente entrenamiento que te toca, en orden"): editor del plan. Lista
 // ORDENADA de rutinas; cada mutación manda la lista completa (PUT, contrato
@@ -170,22 +170,22 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
               />
               <span class="break-words text-ink flex-1 min-w-0">{{ routine.name }}</span>
             </button>
-            <button
+            <AuIconButton
               v-if="index > 0"
-              type="button"
-              class="bk-press w-8 h-8 text-ink-muted hover:text-ink shrink-0"
-              :aria-label="t('routines.moveUp')"
+              size="sm"
+              :icon="ArrowUp"
+              :label="t('routines.moveUp')"
               :data-testid="`rotation-up-${routine.id}`"
               @click="move(index, -1)"
-            >↑</button>
-            <button
+            />
+            <AuIconButton
               v-if="index < entries.length - 1"
-              type="button"
-              class="bk-press w-8 h-8 text-ink-muted hover:text-ink shrink-0"
-              :aria-label="t('routines.moveDown')"
+              size="sm"
+              :icon="ArrowDown"
+              :label="t('routines.moveDown')"
               :data-testid="`rotation-down-${routine.id}`"
               @click="move(index, 1)"
-            >↓</button>
+            />
             <AuIconButton
               :icon="X"
               tone="danger"
@@ -231,12 +231,9 @@ function ownerOf(routine: RoutineOut): 'mine' | 'global' | 'user' {
               class="mt-0.5"
               :data-testid="`rotation-pick-owner-${routine.id}`"
             >
-              <span
-                v-if="ownerOf(routine) === 'global'"
-                class="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-2xs text-ink-faint"
-              >
+              <AuChip v-if="ownerOf(routine) === 'global'" round size="sm" class="text-ink-muted">
                 {{ t('routines.globalTemplate') }}
-              </span>
+              </AuChip>
               <BkUser
                 v-else-if="routine.owner_username"
                 :user="{ username: routine.owner_username, color: null }"

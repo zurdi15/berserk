@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ChevronLeft } from '@lucide/vue'
 import { AuChart } from 'audhumla/chart'
-import { AuTabs } from 'audhumla'
+import { AuChip, AuIconButton, AuTabs } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -142,15 +143,14 @@ function goBack() {
 <template>
   <div class="space-y-4 bk-stagger" data-testid="exercise-detail">
     <div class="flex items-center gap-2" :style="{ '--bk-stagger-i': 0 }">
-      <button
-        type="button"
-        class="bk-press w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink-muted hover:text-ink"
-        :aria-label="t('common.back')"
+      <AuIconButton
+        variant="secondary"
+        round
+        :icon="ChevronLeft"
+        :label="t('common.back')"
         data-testid="exercise-detail-back"
         @click="goBack"
-      >
-        <span aria-hidden="true">‹</span>
-      </button>
+      />
       <h2 class="bk-title flex-1 min-w-0 break-words">{{ title }}</h2>
     </div>
 
@@ -168,31 +168,17 @@ function goBack() {
         />
         <div class="flex-1 min-w-0 space-y-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span
-              v-if="group"
-              class="inline-flex items-center gap-1 rounded-full border border-line px-1.5 py-0.5 text-2xs text-ink-faint"
-            >
-              <BkRune v-if="groupRune(group)" :name="groupRune(group)!" :size="12" />
-              <span>{{ groupLabel(group) }}</span>
-            </span>
-            <span
-              v-if="exercise.measurement !== 'strength'"
-              class="inline-flex items-center rounded-full border border-aurora/40 px-1.5 py-0.5 text-2xs text-aurora"
-            >
+            <AuChip v-if="group" round size="sm" class="text-ink-muted">
+              <template v-if="groupRune(group)" #leading><BkRune :name="groupRune(group)!" :size="12" /></template>
+              {{ groupLabel(group) }}
+            </AuChip>
+            <AuChip v-if="exercise.measurement !== 'strength'" round size="sm" tone="accent">
               {{ t(`library.measurements.${exercise.measurement}`) }}
-            </span>
+            </AuChip>
           </div>
           <div v-if="maxWeightRecord || maxLevelRecord" class="flex flex-wrap gap-2">
-            <span
-              v-if="maxWeightRecord"
-              class="inline-flex items-center gap-1.5 rounded-full border border-ember/50 text-ember px-2.5 py-1 text-xs bk-metric"
-              data-testid="detail-max-weight"
-            >{{ t('progress.maxWeightChip', { value: formatWeight(maxWeightRecord.value, units) }) }}</span>
-            <span
-              v-if="maxLevelRecord"
-              class="inline-flex items-center gap-1.5 rounded-full border border-ember/50 text-ember px-2.5 py-1 text-xs bk-metric"
-              data-testid="detail-max-level"
-            >{{ t('progress.maxLevelChip', { n: maxLevelRecord.value }) }}</span>
+            <AuChip v-if="maxWeightRecord" round tone="accent-2" class="bk-metric" data-testid="detail-max-weight">{{ t('progress.maxWeightChip', { value: formatWeight(maxWeightRecord.value, units) }) }}</AuChip>
+            <AuChip v-if="maxLevelRecord" round tone="accent-2" class="bk-metric" data-testid="detail-max-level">{{ t('progress.maxLevelChip', { n: maxLevelRecord.value }) }}</AuChip>
           </div>
           <p class="text-sm text-ink-muted">
             {{ t('progress.detail.sessionCount', { n: sessions.length }, sessions.length) }}

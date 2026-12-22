@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAnimatedNumber } from 'audhumla'
+import { AuChip, useAnimatedNumber } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -26,13 +26,15 @@ const animatedWeeks = useAnimatedNumber(() => weeks.value)
 </script>
 
 <template>
-  <div
+  <AuChip
+    round
+    size="lg"
+    :tone="weeks >= 1 ? 'accent-2' : 'neutral'"
+    class="h-10 shrink-0 pointer-coarse:h-10"
     data-testid="streak-card"
-    class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 shrink-0"
-    :class="weeks >= 1 ? 'border-ember/50 text-ember' : 'border-line text-ink-muted'"
     :aria-label="t('today.streakWeeks', { n: weeks }, weeks)"
   >
-    <BkRune name="streak" :size="20" :tone="tone" />
+    <template #leading><BkRune name="streak" :size="20" :tone="tone" /></template>
     <span class="bk-metric text-xl" aria-hidden="true">{{ animatedWeeks ?? 0 }}</span>
-  </div>
+  </AuChip>
 </template>

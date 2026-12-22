@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import BkRune from '@/lib/BkRune.vue'
 import { useAthleteStore } from '@/stores/athlete'
 
@@ -26,14 +27,9 @@ const athlete = useAthleteStore()
         />
         {{ $t('athlete.viewing', { name: athlete.viewing!.username }) }}
       </span>
-      <button
-        type="button"
-        data-testid="athlete-banner-stop"
-        class="bk-press text-ink-muted hover:text-ink"
-        @click="athlete.clear()"
-      >
+      <AuButton variant="link" size="sm" class="text-ink-muted hover:text-ink" data-testid="athlete-banner-stop" @click="athlete.clear()">
         {{ $t('athlete.stop') }}
-      </button>
+      </AuButton>
     </div>
   </Transition>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton } from 'audhumla'
+import { ChevronLeft } from '@lucide/vue'
+import { AuButton, AuChip, AuIconButton } from 'audhumla'
 // facelift — pantalla de PRE-INICIO de una rutina (el "detalle de entreno"
 // de la referencia): hero con la foto del primer ejercicio (o runa), card
 // solapada con el resumen "{b} bloques · {n} ejercicios · ~{min} min" y el
@@ -178,32 +179,28 @@ function goBack() {
     <div class="-mx-4 -mt-4" :style="{ '--bk-stagger-i': 0 }">
       <!-- v0.21.2/3 (zurdi): backdrop = isla con la runa a plena presencia,
            TEMATIZADA (oscuro = la nocturna de siempre; claro = niebla pálida
-           coherente con el tema). El back usa bk-hero-back (doble modo:
+           coherente con el tema). El back usa bk-hero-btn (doble modo:
            tematizado sobre la isla, cristal blanco sobre foto) — con
            bg-scrim en oscuro el círculo era el color del lienzo y solo se
            veía el chevron -->
       <BkHero :src="heroSrc" :rune="heroRune" flush backdrop>
         <template #corner>
-          <button
-            type="button"
+          <AuIconButton
+            variant="secondary"
+            round
+            :icon="ChevronLeft"
+            :label="t('prestart.back')"
+            class="bk-hero-btn"
             data-testid="prestart-back"
-            class="bk-press w-10 h-10 rounded-full border bk-hero-back flex items-center justify-center"
-            :aria-label="t('prestart.back')"
             @click="goBack"
-          >
-            <span aria-hidden="true">‹</span>
-          </button>
+          />
         </template>
       </BkHero>
     </div>
 
     <!-- card resumen solapada sobre el hero -->
     <section class="bk-slab p-5 -mt-12 relative space-y-3" :style="{ '--bk-stagger-i': 1 }">
-      <span
-        v-if="routine.id === rotationNextId"
-        class="bk-eyebrow inline-block rounded-full border border-aurora/50 bg-aurora/10 px-2.5 py-1 text-aurora"
-        data-testid="prestart-today-chip"
-      >{{ t('prestart.todayChip') }}</span>
+      <AuChip v-if="routine.id === rotationNextId" round tone="accent" data-testid="prestart-today-chip">{{ t('prestart.todayChip') }}</AuChip>
       <h1 class="bk-display text-ink">{{ routine.name }}</h1>
       <p class="text-sm text-ink-muted" data-testid="prestart-summary">{{ summary }}</p>
       <AuButton variant="primary" size="lg"
@@ -242,10 +239,7 @@ function goBack() {
             <p class="text-base font-medium text-ink truncate">{{ rowName(row) }}</p>
             <p class="bk-metric text-sm text-ink-muted">{{ rowMeta(row) }}</p>
           </div>
-          <span
-            v-if="superset"
-            class="inline-flex items-center rounded-full border border-aurora/50 text-aurora text-xs px-2 py-0.5 shrink-0"
-          >{{ t('workout.superset', { label: superset }) }}</span>
+          <AuChip v-if="superset" round size="sm" tone="accent" class="shrink-0">{{ t('workout.superset', { label: superset }) }}</AuChip>
         </div>
       </div>
     </div>

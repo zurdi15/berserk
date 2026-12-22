@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Pencil } from '@lucide/vue'
-import { AuButton, AuDialog, AuField, AuIconButton, AuInput, AuSegmentedProgress, AuSwitch, toast } from 'audhumla'
+import { Ellipsis, Pencil } from '@lucide/vue'
+import { AuButton, AuChip, AuDialog, AuField, AuIconButton, AuInput, AuSegmentedProgress, AuSwitch, toast } from 'audhumla'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -957,15 +957,13 @@ onBeforeUnmount(() => {
                 <span class="font-medium text-ink">{{ workoutTitle }}</span>
               </p>
             </div>
-            <button
-              type="button"
+            <AuIconButton
+              round
+              :icon="Ellipsis"
+              :label="t('workout.menu')"
               data-testid="workout-menu-btn"
-              class="bk-press w-10 h-10 rounded-full text-xl text-ink-muted hover:text-ink hover:bg-slab shrink-0"
-              :aria-label="t('workout.menu')"
               @click="workoutMenuOpen = true"
-            >
-              ⋯
-            </button>
+            />
           </div>
         </div>
       </div>
@@ -1025,9 +1023,9 @@ onBeforeUnmount(() => {
           :style="{ '--bk-stagger-i': vi + 2 }"
         >
           <div class="flex items-center justify-center gap-2">
-            <span class="text-xs text-aurora border border-aurora/40 rounded-sm px-1.5 py-0.5">
+            <AuChip round size="sm" tone="accent">
               {{ t('workout.superset', { label: block.label }) }}
-            </span>
+            </AuChip>
             <AuIconButton
               :icon="Pencil"
               :data-testid="`superset-edit-${block.label}`"
@@ -1180,14 +1178,16 @@ onBeforeUnmount(() => {
             class="flex flex-wrap gap-1.5"
             data-testid="workout-header-muscle-tags"
           >
-            <span
+            <AuChip
               v-for="group in derivedMuscleGroups"
               :key="group.id"
+              round
+              size="sm"
+              class="text-ink-muted"
               :data-testid="`muscle-tag-${group.id}`"
-              class="px-2 py-0.5 rounded-full border border-line text-xs text-ink-muted"
             >
               {{ muscleTagLabel(group) }}
-            </span>
+            </AuChip>
           </div>
           <AuButton variant="secondary" tone="danger" size="lg"
             block
@@ -1277,11 +1277,14 @@ onBeforeUnmount(() => {
             <span class="flex items-center gap-2">
               <span class="text-base font-medium text-ink truncate">{{ routine.name }}</span>
               <!-- v0.14.0: chip del plan rotatorio en la rutina que toca -->
-              <span
+              <AuChip
                 v-if="routine.id === rotationNextId"
-                class="text-2xs text-aurora border border-aurora/50 bg-aurora/10 rounded-full px-1.5 py-0.5 shrink-0"
+                round
+                size="sm"
+                tone="accent"
+                class="shrink-0"
                 :data-testid="`rotation-chip-${routine.id}`"
-              >{{ t('rotation.chip') }}</span>
+              >{{ t('rotation.chip') }}</AuChip>
             </span>
             <span class="block text-sm text-ink-muted">{{ routineMeta(routine) }}</span>
           </span>

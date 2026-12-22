@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Copy, Pencil, X } from '@lucide/vue'
-import { AuButton, AuIconButton, toast } from 'audhumla'
+import { AuButton, AuChip, AuIconButton, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -300,12 +300,9 @@ onMounted(() => {
              en RoutineOut (fuera de este carril), BkUser cae a su fallback
              aurora — sigue siendo la primitiva correcta. -->
         <div v-if="item.kind !== 'own'" class="flex items-center" :data-testid="`template-attribution-${item.id}`">
-          <span
-            v-if="item.kind === 'global'"
-            class="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-2xs text-ink-faint"
-          >
+          <AuChip v-if="item.kind === 'global'" round size="sm" class="text-ink-muted">
             {{ $t('routines.globalTemplate') }}
-          </span>
+          </AuChip>
           <BkUser
             v-else-if="item.owner_username"
             :user="{ username: item.owner_username, color: null }"

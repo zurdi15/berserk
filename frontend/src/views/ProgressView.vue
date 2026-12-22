@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { AuChart } from 'audhumla/chart'
-import { AuCard, AuDialog, AuTabs } from 'audhumla'
+import { AuButton, AuCard, AuChip, AuDialog, AuTabs } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -308,28 +308,20 @@ watch(exerciseId, () => {
         <!-- v0.24.0: rango temporal — filtra los puntos, no remonta el chart -->
         <div class="flex items-center justify-between gap-2">
           <RangeChips v-model="chartRange" />
-          <button
+          <AuButton
             v-if="exerciseId !== null"
-            type="button"
-            class="bk-press text-xs text-aurora shrink-0"
+            variant="link"
+            size="sm"
             data-testid="open-exercise-detail"
             @click="router.push({ name: 'exercise-detail', params: { exerciseId } })"
           >
             {{ t('progress.detail.open') }}
-          </button>
+          </AuButton>
         </div>
         <!-- v0.20.x: los máximos del ejercicio a la vista, sin ir a Récords -->
         <div v-if="maxWeightRecord || maxLevelRecord" class="flex flex-wrap gap-2">
-          <span
-            v-if="maxWeightRecord"
-            class="inline-flex items-center gap-1.5 rounded-full border border-ember/50 text-ember px-2.5 py-1 text-xs bk-metric"
-            data-testid="chart-max-weight"
-          >{{ t('progress.maxWeightChip', { value: formatWeight(maxWeightRecord.value, units) }) }}</span>
-          <span
-            v-if="maxLevelRecord"
-            class="inline-flex items-center gap-1.5 rounded-full border border-ember/50 text-ember px-2.5 py-1 text-xs bk-metric"
-            data-testid="chart-max-level"
-          >{{ t('progress.maxLevelChip', { n: maxLevelRecord.value }) }}</span>
+          <AuChip v-if="maxWeightRecord" round tone="accent-2" class="bk-metric" data-testid="chart-max-weight">{{ t('progress.maxWeightChip', { value: formatWeight(maxWeightRecord.value, units) }) }}</AuChip>
+          <AuChip v-if="maxLevelRecord" round tone="accent-2" class="bk-metric" data-testid="chart-max-level">{{ t('progress.maxLevelChip', { n: maxLevelRecord.value }) }}</AuChip>
         </div>
         <!-- :key="exerciseId" (item 2): remonta el chart al cambiar de
              ejercicio para repetir el revelado progresivo de la serie — el

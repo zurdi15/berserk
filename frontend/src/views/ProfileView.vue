@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ChevronLeft } from '@lucide/vue'
 import { AuButton, AuDialog, AuListRow } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -220,14 +221,16 @@ async function handleLogout() {
     <!-- SECCIONES: fila de vuelta + contenido -->
     <template v-else>
       <div class="flex items-center gap-2">
-        <button
-          type="button"
-          class="bk-press flex items-center gap-1 text-sm text-ink-muted hover:text-ink"
+        <AuButton
+          variant="ghost"
+          size="sm"
+          :icon="ChevronLeft"
+          class="-ms-2.5"
           data-testid="profile-back"
           @click="backToHub"
         >
-          <span aria-hidden="true">‹</span> {{ t('profile.tab') }}
-        </button>
+          {{ t('profile.tab') }}
+        </AuButton>
         <h1 class="bk-title text-ink flex-1 text-center pr-12">{{ sectionTitle }}</h1>
       </div>
 

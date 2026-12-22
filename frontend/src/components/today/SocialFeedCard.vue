@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuCard } from 'audhumla'
+import { AuCard, AuChip } from 'audhumla'
 // v0.12.0 (backlog social): feed de actividad de los usuarios que comparten
 // su registro conmigo + comparativa amistosa de la semana. Si nadie comparte
 // conmigo, la card entera desaparece (visible) — cero ruido para cuentas sin
@@ -80,13 +80,16 @@ function volumeLabel(volumeKg: number): string {
           <span class="text-xs text-ink-muted truncate">
             {{ groupsFor(i) ? t('today.feed.trained', { groups: groupsFor(i) }) : t('today.feed.trainedPlain') }}
           </span>
-          <span
+          <AuChip
             v-if="event.pr_count > 0"
-            class="text-2xs text-ember border border-ember/50 bg-ember/10 rounded-sm px-1 py-0.5 shrink-0"
+            round
+            size="sm"
+            tone="accent-2"
+            class="shrink-0"
             :data-testid="`feed-prs-${i}`"
           >
             {{ t('today.feed.prs', { n: event.pr_count }) }}
-          </span>
+          </AuChip>
         </div>
         <p class="bk-metric text-2xs text-ink-faint pl-4">
           {{ dateLabel(event.date) }}<template v-if="event.duration_seconds"> · {{ durationLabel(event.duration_seconds) }}</template><template v-if="event.volume_kg"> · {{ volumeLabel(event.volume_kg) }}</template>

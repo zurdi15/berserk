@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil, X } from '@lucide/vue'
-import { AuButton, AuCard, AuCheckbox, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuChip, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -232,12 +232,9 @@ async function confirmDelete() {
                    idioma visual de "atribución". Una fila propia (owner_id
                    del usuario) no renderiza esta fila en absoluto. -->
               <div v-if="group.owner_id === null" class="mt-1">
-                <span
-                  data-testid="global-group-badge"
-                  class="inline-flex items-center rounded-full border border-line px-1.5 py-0.5 text-2xs text-ink-faint uppercase"
-                >
+                <AuChip round size="sm" class="text-ink-muted" data-testid="global-group-badge">
                   {{ $t('library.globalGroup') }}
-                </span>
+                </AuChip>
               </div>
             </div>
             <!-- item 1: icon-only, como en RoutineList/AdminCard. item 14:

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ChevronLeft, ChevronRight, Info } from '@lucide/vue'
 import { AuHeatmap } from 'audhumla/chart'
-import { AuDialog } from 'audhumla'
+import { AuButton, AuDialog, AuIconButton } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -218,22 +219,20 @@ watch(() => athlete.userId, () => {
          chevrons circulares a la derecha — el patrón de la referencia -->
     <div class="flex items-center gap-2" data-testid="month-nav">
       <h1 class="flex-1 bk-title text-ink capitalize">{{ label }}</h1>
-      <button
-        type="button"
-        class="bk-press w-10 h-10 rounded-full border border-line-strong text-ink flex items-center justify-center hover:border-aurora hover:text-aurora"
-        :aria-label="$t('calendar.prevMonth')"
+      <AuIconButton
+        variant="secondary"
+        round
+        :icon="ChevronLeft"
+        :label="$t('calendar.prevMonth')"
         @click="prevMonth"
-      >
-        <span aria-hidden="true">‹</span>
-      </button>
-      <button
-        type="button"
-        class="bk-press w-10 h-10 rounded-full border border-line-strong text-ink flex items-center justify-center hover:border-aurora hover:text-aurora"
-        :aria-label="$t('calendar.nextMonth')"
+      />
+      <AuIconButton
+        variant="secondary"
+        round
+        :icon="ChevronRight"
+        :label="$t('calendar.nextMonth')"
         @click="nextMonth"
-      >
-        <span aria-hidden="true">›</span>
-      </button>
+      />
     </div>
 
     <!-- v0.5.0: sin región de scroll propia — grid, leyenda de compartidos,
@@ -286,19 +285,16 @@ watch(() => athlete.userId, () => {
            texto sigue siendo lo clicable y lo accesible, el icono es puro
            refuerzo visual (aria-hidden). -->
       <div class="flex justify-center">
-        <button
-          type="button"
-          class="bk-press inline-flex items-center gap-1.5 text-xs text-ink-faint underline decoration-dotted"
+        <AuButton
+          variant="link"
+          size="sm"
+          :icon="Info"
+          class="text-ink-muted"
           data-testid="rune-legend-btn"
           @click="runeLegendOpen = true"
         >
-          <span
-            class="flex items-center justify-center w-3.5 h-3.5 rounded-full border border-line-strong text-2xs leading-none not-italic no-underline"
-            aria-hidden="true"
-            data-testid="rune-legend-info-icon"
-          >i</span>
           {{ $t('calendar.runeLegend') }}
-        </button>
+        </AuButton>
       </div>
 
       <!-- Heatmap: siempre visible, incluso con datos vacíos (AuHeatmap ya

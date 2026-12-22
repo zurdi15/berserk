@@ -1322,20 +1322,15 @@ describe('CalendarView layout (round 6, items 3/4)', () => {
   })
 
   // item 7 (v0.4.2): "gana un pequeño icono ⓘ" junto al texto del trigger —
-  // recupera el idiom de circulito-i bordeado que existía ANTES de la item 13
-  // (ver git show 60bd285: el botón entero era ese círculo), pero ahora solo
-  // como refuerzo visual DENTRO del botón de texto, no como el trigger entero
-  it('item 7 (v0.4.2): the rune-legend trigger carries a small bordered-i info icon next to its text', async () => {
+  // solo refuerzo visual DENTRO del botón de texto, no el trigger entero
+  it('item 7 (v0.4.2): the rune-legend trigger carries a small info icon next to its text', async () => {
     const wrapper = mount(CalendarView, {
       global: { plugins: [createI18nInstance()] },
     })
     await flushPromises()
 
     const infoButton = wrapper.get('[data-testid="rune-legend-btn"]')
-    const icon = infoButton.get('[data-testid="rune-legend-info-icon"]')
-    expect(icon.text()).toBe('i')
-    expect(icon.classes()).toContain('rounded-full')
-    expect(icon.classes()).toContain('border')
+    const icon = infoButton.get('svg.lucide-info')
     // decorativo: el texto visible del botón ya es su nombre accesible
     expect(icon.attributes('aria-hidden')).toBe('true')
   })

@@ -79,7 +79,8 @@ describe('TodayView', () => {
   it('renders the streak in ember when alive', async () => {
     const wrapper = mount(TodayView, { global: { plugins: [createI18nInstance()] } })
     await flushPromises()
-    expect(wrapper.find('[data-testid="streak-card"]').classes().join(' ')).toContain('text-ember')
+    // la segunda tinta del tema de Berserk es el ember
+    expect(wrapper.find('[data-testid="streak-card"]').classes()).toContain('text-accent-2')
     expect(wrapper.text()).toContain('3')
   })
 

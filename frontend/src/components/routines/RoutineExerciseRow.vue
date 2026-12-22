@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuSelect, AuStepper } from 'audhumla'
+import { ArrowDown, ArrowUp } from '@lucide/vue'
+import { AuButton, AuField, AuIconButton, AuSelect, AuStepper } from 'audhumla'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -125,24 +126,20 @@ const restOptions = computed(() => {
         {{ exerciseName(exercise, locale) }}
       </span>
       <div class="ml-auto flex items-center gap-1 shrink-0">
-        <button
+        <AuIconButton
           v-if="index > 0"
-          type="button"
-          class="bk-press w-8 h-8 text-ink-muted hover:text-ink"
-          :aria-label="t('routines.moveUp')"
+          size="sm"
+          :icon="ArrowUp"
+          :label="t('routines.moveUp')"
           @click="emit('moveUp', index)"
-        >
-          ↑
-        </button>
-        <button
+        />
+        <AuIconButton
           v-if="index < count - 1"
-          type="button"
-          class="bk-press w-8 h-8 text-ink-muted hover:text-ink"
-          :aria-label="t('routines.moveDown')"
+          size="sm"
+          :icon="ArrowDown"
+          :label="t('routines.moveDown')"
           @click="emit('moveDown', index)"
-        >
-          ↓
-        </button>
+        />
         <AuButton variant="secondary" tone="danger" @click="emit('remove', row.id)">
           {{ t('routines.remove') }}
         </AuButton>

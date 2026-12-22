@@ -702,7 +702,7 @@ describe('RoutineList', () => {
     })
   })
 
-  // brief: "Ownership chip on its own row, smaller" — text-2xs scale, y la
+  // brief: "Ownership chip on its own row, smaller" — AuChip sm, y la
   // atribución de otro usuario vía BkUser en size="xs" (más pequeño que el
   // "sm" que usaba UNIFIED-LISTINGS antes de esta pivot)
   describe('ROUTINES-OPEN: compact attribution row', () => {
@@ -714,7 +714,7 @@ describe('RoutineList', () => {
       return wrapper
     }
 
-    it('renders the "Global" chip at text-2xs scale for a legacy owner_id NULL routine', async () => {
+    it('renders the "Global" chip in the small size for a legacy owner_id NULL routine', async () => {
       const { listRoutineTemplates } = await import('@/api/domain')
       vi.mocked(listRoutineTemplates).mockResolvedValueOnce([
         {
@@ -726,7 +726,7 @@ describe('RoutineList', () => {
       const wrapper = await buildReady()
 
       const attribution = wrapper.get('[data-testid="template-attribution-10"]')
-      expect(attribution.find('span').classes()).toContain('text-2xs')
+      expect(attribution.find('span').classes()).toContain('text-xs')
     })
 
     it('renders a global routine\'s owner via BkUser at size="xs"', async () => {

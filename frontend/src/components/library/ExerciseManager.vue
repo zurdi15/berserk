@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil, X } from '@lucide/vue'
-import { AuButton, AuCard, AuCheckbox, AuDialog, AuField, AuIconButton, AuInput, AuRadio, AuRadioGroup, AuSelect, AuStepper, toast } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuChip, AuDialog, AuField, AuIconButton, AuInput, AuRadio, AuRadioGroup, AuSelect, AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -575,18 +575,16 @@ async function confirmDelete() {
                 v-if="primaryGroup(exercise) || exercise.kind === 'other'"
                 class="flex items-center gap-1.5 flex-wrap mt-1"
               >
-                <span
+                <AuChip
                   v-if="primaryGroup(exercise)"
-                  class="inline-flex items-center gap-1 rounded-full border border-line px-1.5 py-0.5 text-2xs text-ink-faint"
+                  round
+                  size="sm"
+                  class="text-ink-muted"
                   :data-testid="`exercise-group-tag-${exercise.id}`"
                 >
-                  <BkRune
-                    v-if="primaryGroupRune(exercise)"
-                    :name="primaryGroupRune(exercise)!"
-                    :size="12"
-                  />
-                  <span>{{ groupLabel(primaryGroup(exercise)!) }}</span>
-                </span>
+                  <template v-if="primaryGroupRune(exercise)" #leading><BkRune :name="primaryGroupRune(exercise)!" :size="12" /></template>
+                  {{ groupLabel(primaryGroup(exercise)!) }}
+                </AuChip>
                 <!-- UNIFIED-LISTINGS → v0.21.4 (zurdi: "quita la tag de
                      catálogo predefinido"): la atribución queda SOLO para lo
                      público de otro usuario (BkUser); el catálogo admin va
@@ -611,12 +609,9 @@ async function confirmDelete() {
                 v-if="exercise.measurement !== 'strength' && !(exercise.measurement === 'cardio' && primaryGroup(exercise)?.slug === 'cardio')"
                 class="mt-1"
               >
-                <span
-                  class="inline-flex items-center rounded-full border border-aurora/40 px-1.5 py-0.5 text-2xs text-aurora"
-                  :data-testid="`exercise-measurement-tag-${exercise.id}`"
-                >
+                <AuChip round size="sm" tone="accent" :data-testid="`exercise-measurement-tag-${exercise.id}`">
                   {{ $t(`library.measurements.${exercise.measurement}`) }}
-                </span>
+                </AuChip>
               </div>
             </div>
             </component>

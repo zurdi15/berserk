@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCheckbox, AuDateField, AuField, AuInput, AuStepper, AuTimeField, toast } from 'audhumla'
+import { ChevronLeft } from '@lucide/vue'
+import { AuButton, AuCheckbox, AuChip, AuDateField, AuField, AuIconButton, AuInput, AuStepper, AuTimeField, toast } from 'audhumla'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -223,15 +224,14 @@ onMounted(() => {
          como rutina" como botón block debajo -->
     <div class="space-y-2" :style="{ '--bk-stagger-i': 0 }">
       <div class="flex items-center gap-2 min-w-0">
-        <button
-          type="button"
+        <AuIconButton
+          round
+          :icon="ChevronLeft"
+          :label="t('workout.backToCalendar')"
+          class="-ms-2"
           data-testid="back-to-calendar"
-          class="bk-press w-8 h-8 shrink-0 text-ink-muted hover:text-ink"
-          :aria-label="t('workout.backToCalendar')"
           @click="router.push({ name: 'calendar' })"
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
+        />
         <h1 class="bk-title text-ink truncate">
           {{ t('workout.editTitle') }}
         </h1>
@@ -269,14 +269,15 @@ onMounted(() => {
     <div v-if="derivedMuscleGroups.length" class="bk-slab p-4 space-y-2" :style="{ '--bk-stagger-i': 2 }">
       <p class="text-sm text-ink-muted">{{ t('workout.muscleTags') }}</p>
       <div class="flex flex-wrap gap-2">
-        <span
+        <AuChip
           v-for="group in derivedMuscleGroups"
           :key="group.id"
+          round
+          class="text-ink-muted"
           :data-testid="`muscle-tag-${group.id}`"
-          class="px-3 py-1.5 rounded-sm border border-line text-sm text-ink-muted"
         >
           {{ locale === 'es' ? group.name_es : group.name_en }}
-        </span>
+        </AuChip>
       </div>
     </div>
 
@@ -316,18 +317,18 @@ onMounted(() => {
     <div class="bk-slab p-4 space-y-3" :style="{ '--bk-stagger-i': workoutEditor.workout.exercises.length + 4 }">
       <p class="text-sm text-ink-muted">{{ t('workout.feeling') }}</p>
       <div class="flex gap-2">
-        <button
+        <AuIconButton
           v-for="n in 5"
           :key="n"
-          type="button"
+          variant="secondary"
+          size="lg"
+          :pressed="workoutEditor.workout.feeling === n"
+          :label="`${t('workout.feeling')} ${n}`"
           :data-testid="`feeling-${n}`"
-          class="p-2 rounded-sm border"
-          :class="workoutEditor.workout.feeling === n ? 'border-aurora text-aurora bg-aurora/10' : 'border-line text-ink-muted'"
-          :aria-label="`${t('workout.feeling')} ${n}`"
           @click="pickFeeling(n)"
         >
-          <BkRune name="berserk" :size="20" />
-        </button>
+          <template #icon><BkRune name="berserk" :size="20" /></template>
+        </AuIconButton>
       </div>
       <AuField :label="t('workout.note')" label-inside>
         <AuInput v-model="note" />

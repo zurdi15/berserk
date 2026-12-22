@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { useI18n } from 'vue-i18n'
 
 import { online } from '@/offline/net'
@@ -34,9 +35,9 @@ function exitActAs() {
       class="flex items-center justify-between gap-2 px-4 py-1.5 border-b border-aurora bg-stone text-sm"
     >
       <span class="text-aurora">{{ t('app.updateAvailable') }}</span>
-      <button type="button" data-testid="update-apply" class="bk-press font-semibold text-ink hover:text-aurora" @click="applyAppUpdate">
+      <AuButton variant="link" size="sm" class="text-ink" data-testid="update-apply" @click="applyAppUpdate">
         {{ t('app.updateNow') }}
-      </button>
+      </AuButton>
     </div>
     <AthleteBanner />
     <!-- v0.17.0 act-as: banda PERSISTENTE mientras un admin actúa como otro
@@ -48,14 +49,9 @@ function exitActAs() {
       class="flex items-center justify-between gap-2 px-4 py-1.5 border-b border-ember bg-stone text-sm"
     >
       <span class="text-ember">{{ t('admin.actingAs', { name: actAs.username }) }}</span>
-      <button
-        type="button"
-        data-testid="act-as-exit"
-        class="bk-press text-ink-muted hover:text-ink"
-        @click="exitActAs"
-      >
+      <AuButton variant="link" size="sm" class="text-ink-muted hover:text-ink" data-testid="act-as-exit" @click="exitActAs">
         {{ t('admin.actAsExit') }}
-      </button>
+      </AuButton>
     </div>
     <!-- v0.6.0 offline: banda de estado — visible sin red o con cola
          pendiente; desaparece sola al drenar. Informativa, no interactiva:

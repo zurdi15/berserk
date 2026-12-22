@@ -467,22 +467,23 @@ watch(() => athlete.userId, load, { immediate: true })
                 @click="deleteConfirming = entry.date"
               />
               <span v-else class="flex items-center gap-1">
-                <button
-                  type="button"
+                <AuButton
+                  variant="secondary"
+                  tone="danger"
+                  size="sm"
                   :data-testid="`confirm-delete-body-${entry.date}`"
-                  class="text-danger text-xs px-2 py-1 border border-danger rounded-sm"
                   @click="confirmDelete(entry.date)"
                 >
                   {{ t('common.confirm') }}
-                </button>
-                <button
-                  type="button"
+                </AuButton>
+                <AuButton
+                  variant="ghost"
+                  size="sm"
                   :data-testid="`cancel-delete-body-${entry.date}`"
-                  class="text-ink-faint text-xs px-2 py-1"
                   @click="deleteConfirming = null"
                 >
                   {{ t('common.cancel') }}
-                </button>
+                </AuButton>
               </span>
             </Transition>
           </template>

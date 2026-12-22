@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { AuButton } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -97,25 +98,26 @@ async function removeAvatar() {
     />
     <!-- solo en Cuenta: el hub queda limpio (el avatar ya es el botón) -->
     <div v-if="props.removable" class="flex items-center gap-4">
-      <button
-        type="button"
-        class="bk-press text-sm text-aurora underline decoration-dotted"
-        :disabled="avatarBusy || undefined"
+      <AuButton
+        variant="link"
+        size="sm"
+        :disabled="avatarBusy"
         data-testid="profile-avatar-change"
         @click="pickAvatar"
       >
         {{ t('profile.changeAvatar') }}
-      </button>
-      <button
+      </AuButton>
+      <AuButton
         v-if="auth.user?.has_avatar"
-        type="button"
-        class="bk-press text-sm text-ink-faint underline decoration-dotted"
-        :disabled="avatarBusy || undefined"
+        variant="link"
+        size="sm"
+        class="text-ink-muted"
+        :disabled="avatarBusy"
         data-testid="profile-avatar-remove"
         @click="removeAvatar"
       >
         {{ t('profile.removeAvatar') }}
-      </button>
+      </AuButton>
     </div>
   </div>
 </template>

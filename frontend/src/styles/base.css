@@ -269,18 +269,15 @@ body::before {
       radial-gradient(circle at 50% 45%, var(--bk-aurora-glow-soft), transparent 62%),
       var(--bk-bg-void);
   }
-  /* botón atrás del hero (pre-inicio): mismo doble modo que la tinta —
-     tematizado sobre la isla, cristal blanco fijo sobre foto (ahí el lienzo
-     es siempre oscuro) */
-  .bk-hero-back {
-    background-color: var(--bk-bg-stone);
-    border-color: var(--bk-line-strong);
-    color: var(--bk-ink);
-  }
-  .bk-hero-backdrop .bk-hero-back {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.25);
-    color: rgba(255, 255, 255, 0.9);
+  /* botones redondos sobre el hero (atrás del pre-inicio, flechas del
+     carrusel): mismo doble modo que la tinta. Sobre foto, cristal blanco fijo
+     (ahí el lienzo es siempre oscuro): se redefinen los tokens que pinta
+     AuIconButton, que gana a una regla de esta capa pero lee estas variables */
+  .bk-hero-backdrop .bk-hero-btn {
+    --au-surface: rgba(255, 255, 255, 0.1);
+    --au-surface-sunken: rgba(255, 255, 255, 0.2);
+    --bk-line-strong: rgba(255, 255, 255, 0.28);
+    --bk-ink: rgba(255, 255, 255, 0.92);
   }
   .bk-hero-backdrop .bk-hero-content {
     color: rgba(255, 255, 255, 0.96);
@@ -327,14 +324,7 @@ body::before {
   .bk-hero-backdrop .bk-hero-accent {
     color: rgb(79, 216, 196);
   }
-  /* bordes (flechas del carrusel, chips de sesión) y puntos del carrusel:
-     mismo doble modo que la tinta */
-  .bk-hero-line {
-    border-color: var(--bk-line-strong);
-  }
-  .bk-hero-backdrop .bk-hero-line {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
+  /* puntos del carrusel: mismo doble modo que la tinta */
   .bk-hero-dot {
     background-color: var(--bk-line-strong);
   }

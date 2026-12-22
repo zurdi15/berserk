@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuCheckbox, AuDialog, AuListbox } from 'audhumla'
+import { AuCheckbox, AuChip, AuDialog, AuListbox } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -233,17 +233,15 @@ watch(
           <div class="min-w-0 flex-1">
             <p class="break-words">{{ labelFor(exercise) }}</p>
             <div v-if="primaryGroup(exercise)" class="mt-1">
-              <span
-                class="inline-flex items-center gap-1 rounded-full border border-line px-1.5 py-0.5 text-2xs text-ink-faint"
+              <AuChip
+                round
+                size="sm"
+                class="text-ink-muted"
                 :data-testid="`exercise-group-tag-${exercise.id}`"
               >
-                <BkRune
-                  v-if="groupRune(primaryGroup(exercise))"
-                  :name="groupRune(primaryGroup(exercise))!"
-                  :size="12"
-                />
-                <span>{{ groupLabel(primaryGroup(exercise)!) }}</span>
-              </span>
+                <template v-if="groupRune(primaryGroup(exercise))" #leading><BkRune :name="groupRune(primaryGroup(exercise))!" :size="12" /></template>
+                {{ groupLabel(primaryGroup(exercise)!) }}
+              </AuChip>
             </div>
           </div>
           <ExerciseNoteButton

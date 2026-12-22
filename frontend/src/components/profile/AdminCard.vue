@@ -538,18 +538,18 @@ function redeemUrl(token: string): string {
     <!-- Backup section -->
     <AuCard :title="$t('admin.backup.title')">
       <div class="flex flex-wrap gap-2">
-        <!-- anchor real (no fetch+blob): mismas clases que BkButton variant
-             primary/md para que se vea igual, pero navega de verdad — un
-             ZIP puede pesar cientos de MB y el navegador ya sabe transmitir
-             una descarga de FileResponse sin que JS tenga que bufferearla -->
-        <a
+        <!-- enlace real (no fetch+blob): un ZIP puede pesar cientos de MB y el
+             navegador ya sabe transmitir la descarga sin que JS la bufferee -->
+        <AuButton
+          as="a"
+          variant="primary"
+          size="lg"
           :href="BACKUP_EXPORT_URL"
           download
           data-testid="export-backup-link"
-          class="bk-press inline-flex items-center justify-center gap-2 font-display font-semibold rounded-full transition-colors h-12 px-6 bg-aurora-deep text-void hover:bg-aurora"
         >
           {{ $t('admin.backup.export') }}
-        </a>
+        </AuButton>
         <AuButton variant="secondary" size="lg"
           data-testid="restore-backup-btn"
           @click="openRestorePicker"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuField, AuSelect, AuStepper } from 'audhumla'
+import { AuButton, AuChip, AuDialog, AuField, AuSelect, AuStepper } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -86,14 +86,16 @@ function formatPlate(weight: number): string {
           {{ t('workout.plates.barOnly') }}
         </p>
         <div v-else-if="grouped.length" class="flex flex-wrap items-center gap-1.5">
-          <span
+          <AuChip
             v-for="[plate, count] in grouped"
             :key="plate"
-            class="bk-metric inline-flex items-center rounded-sm border border-aurora/50 bg-aurora/10 text-aurora px-2 py-1 text-sm"
+            round
+            tone="accent"
+            class="bk-metric"
             :data-testid="`plate-chip-${plate}`"
           >
             {{ count }}×{{ formatPlate(plate) }}
-          </span>
+          </AuChip>
         </div>
         <p v-else class="text-sm text-ink-faint">{{ t('workout.plates.none') }}</p>
         <!-- si el inventario no alcanza el objetivo exacto, decirlo SIEMPRE -->

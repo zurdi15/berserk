@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuField, AuInput, AuSelect, AuTooltip, toast } from 'audhumla'
+import { Info } from '@lucide/vue'
+import { AuButton, AuCard, AuField, AuIconButton, AuInput, AuSelect, AuTooltip, toast } from 'audhumla'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -83,9 +84,7 @@ async function shareOrCopy() {
       <div class="flex min-w-0 items-center gap-1.5">
         <h2 class="bk-title text-ink truncate">{{ $t('foodCalculator.title') }}</h2>
         <AuTooltip :content="$t('foodCalculator.info')" tap>
-          <button type="button" class="bk-press rounded-sm" :aria-label="$t('foodCalculator.info')">
-            <span class="text-lg leading-none text-ink-muted" aria-hidden="true">ⓘ</span>
-          </button>
+          <AuIconButton size="sm" round :icon="Info" :label="$t('foodCalculator.info')" />
         </AuTooltip>
       </div>
     </template>

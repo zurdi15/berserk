@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuField, AuInput } from 'audhumla'
+import { AuChip, AuField, AuInput } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -197,17 +197,15 @@ watch(() => athlete.userId, load)
           <span class="flex-1 min-w-0">
           <span class="block break-words text-base">{{ exerciseName(exercise, locale) }}</span>
           <span v-if="primaryGroup(exercise)" class="mt-1 block">
-            <span
-              class="inline-flex items-center gap-1 rounded-full border border-line px-1.5 py-0.5 text-2xs text-ink-faint"
+            <AuChip
+              round
+              size="sm"
+              class="text-ink-muted"
               :data-testid="`exercise-group-tag-${exercise.id}`"
             >
-              <BkRune
-                v-if="isValidRuneName(primaryGroup(exercise)!.slug)"
-                :name="(primaryGroup(exercise)!.slug as RuneName)"
-                :size="12"
-              />
-              <span>{{ groupLabel(primaryGroup(exercise)!) }}</span>
-              </span>
+              <template v-if="isValidRuneName(primaryGroup(exercise)!.slug)" #leading><BkRune :name="(primaryGroup(exercise)!.slug as RuneName)" :size="12" /></template>
+              {{ groupLabel(primaryGroup(exercise)!) }}
+            </AuChip>
           </span>
           <!-- v0.24.1 (zurdi): el chip del TIPO en SU propia fila — salvo
                cuando duplicaría al de grupo (grupo "Cardio" en una cinta) -->
@@ -215,12 +213,9 @@ watch(() => athlete.userId, load)
             v-if="exercise.measurement !== 'strength' && !(exercise.measurement === 'cardio' && primaryGroup(exercise)?.slug === 'cardio')"
             class="mt-1 block"
           >
-            <span
-              class="inline-flex items-center rounded-full border border-aurora/40 px-1.5 py-0.5 text-2xs text-aurora"
-              :data-testid="`picker-measurement-tag-${exercise.id}`"
-            >
+            <AuChip round size="sm" tone="accent" :data-testid="`picker-measurement-tag-${exercise.id}`">
               {{ t(`library.measurements.${exercise.measurement}`) }}
-            </span>
+            </AuChip>
           </span>
         </span>
         <!-- v0.24.1: el máximo del ejercicio a la derecha — la card deja de

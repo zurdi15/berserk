@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuCheckbox, AuChip, AuDialog, AuStepper } from 'audhumla'
+import { ArrowUp, Ellipsis } from '@lucide/vue'
+import { AuButton, AuCard, AuCheckbox, AuChip, AuDialog, AuIconButton, AuStepper } from 'audhumla'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -1023,23 +1024,24 @@ async function moveDown() {
               class="bk-metric"
               :data-testid="`set-count-${workoutExercise.id}`"
             >{{ effectiveSetCount }}<template v-if="live && targetSets != null && targetSets >= effectiveSetCount">/{{ targetSets }}</template></span>
-            <span
+            <AuChip
               v-if="supersetNext"
+              round
+              size="sm"
+              tone="accent"
+              class="shrink-0"
               :data-testid="`superset-next-${workoutExercise.id}`"
-              class="text-xs text-aurora bg-aurora/15 border border-aurora rounded-full px-1.5 py-0.5 shrink-0"
-            >{{ t('workout.supersetNext') }}</span>
+            >{{ t('workout.supersetNext') }}</AuChip>
           </p>
         </div>
       </div>
-      <button
-        type="button"
+      <AuIconButton
+        round
+        :icon="Ellipsis"
+        :label="t('workout.exerciseMenu')"
         :data-testid="`exercise-menu-${workoutExercise.id}`"
-        class="bk-press w-10 h-10 rounded-full text-xl text-ink-muted hover:text-ink hover:bg-slab shrink-0"
-        :aria-label="t('workout.exerciseMenu')"
         @click="menuOpen = true"
-      >
-        ⋯
-      </button>
+      />
     </div>
 
     <!-- v0.12.0: nota persistente del ejercicio ("asiento en el 5") — la
@@ -1088,18 +1090,20 @@ async function moveDown() {
       <!-- v0.24.0: sugerencia de progresión — cumplido el objetivo entero la
            última sesión, la chip propone subir; tocarla abre el cajón con el
            peso sugerido ya puesto -->
-      <button
+      <AuChip
         v-if="progressionSuggestion != null && !locked"
-        type="button"
-        class="bk-press w-full flex items-center gap-1.5 rounded-lg border border-aurora/40 bg-aurora/5 px-2 py-1 text-left"
+        as="button"
+        size="lg"
+        tone="accent"
+        :icon="ArrowUp"
+        class="w-full"
         :title="t('workout.progressionTitle')"
         :data-testid="`progression-hint-${workoutExercise.id}`"
         @click="openSuggested"
       >
-        <span class="text-aurora text-xs" aria-hidden="true">↑</span>
-        <span class="bk-metric text-sm text-aurora">{{ formatLoad(progressionSuggestion, units, 'weight') }}</span>
-        <span class="text-2xs text-ink-faint">{{ t('workout.progressionHint') }}</span>
-      </button>
+        <span class="bk-metric text-sm">{{ formatLoad(progressionSuggestion, units, 'weight') }}</span>
+        <span class="ms-1.5 text-xs text-ink-muted">{{ t('workout.progressionHint') }}</span>
+      </AuChip>
       <TransitionGroup name="bk-remove">
       <div
         v-for="set in workoutExercise.sets"
@@ -1337,15 +1341,16 @@ async function moveDown() {
              (autoRestFires); v0.9.4: cardio no descansa. item 7 (v0.4.3):
              presets + stepper manual, mismo revelado de un nivel. -->
         <div v-if="restEnabled && autoRestFires && !isCardio">
-          <button
-            type="button"
-            class="bk-press text-sm text-ink-muted underline decoration-dotted"
+          <AuButton
+            variant="link"
+            size="sm"
+            class="text-ink-muted"
             :data-testid="`rest-toggle-${workoutExercise.id}`"
             :aria-expanded="restPickerOpen ? 'true' : 'false'"
             @click="restPickerOpen = !restPickerOpen"
           >
             {{ t('workout.restLabel', { seconds: effectiveRestSeconds }) }}
-          </button>
+          </AuButton>
           <div
             v-if="restPickerOpen"
             class="flex flex-wrap gap-1 mt-2"
@@ -1377,15 +1382,16 @@ async function moveDown() {
 
         <!-- v0.18.1: picker de bloque (solo en vivo) — mismo idiom -->
         <div v-if="live && actions.setExerciseBlock">
-          <button
-            type="button"
-            class="bk-press text-sm text-ink-muted underline decoration-dotted"
+          <AuButton
+            variant="link"
+            size="sm"
+            class="text-ink-muted"
             :data-testid="`block-toggle-${workoutExercise.id}`"
             :aria-expanded="blockPickerOpen ? 'true' : 'false'"
             @click="blockPickerOpen = !blockPickerOpen"
           >
             {{ t('workout.blockLabel', { name: currentBlockName }) }}
-          </button>
+          </AuButton>
           <div
             v-if="blockPickerOpen"
             class="flex flex-wrap gap-1 mt-2"
