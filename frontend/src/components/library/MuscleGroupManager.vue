@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil, X } from '@lucide/vue'
-import { AuButton, AuCard, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +9,6 @@ import { createMuscleGroup, deleteMuscleGroup, listMuscleGroups, updateMuscleGro
 import { toastApiError } from '@/utils/apiErrors'
 import { groupRune } from '@/lib/runeResolve'
 import { useAuthStore } from '@/stores/auth'
-import BkCheck from '@/lib/BkCheck.vue'
 import BkRune from '@/lib/BkRune.vue'
 import BkEmpty from '@/lib/BkEmpty.vue'
 import type { RuneName } from '@/lib/runes'
@@ -301,18 +300,13 @@ async function confirmDelete() {
           <GroupRunePicker v-model="rune" />
         </div>
 
-        <div v-if="auth.user?.is_admin" class="flex items-center gap-2">
-          <BkCheck
-            size="sm"
-            :model-value="isGlobal"
-            data-testid="group-is-global-checkbox"
-            :aria-label="$t('library.isGlobal')"
-            @update:model-value="isGlobal = $event"
-          />
-          <button type="button" class="bk-press text-sm text-ink-muted" @click="isGlobal = !isGlobal">
-            {{ $t('library.isGlobal') }}
-          </button>
-        </div>
+        <AuCheckbox
+          v-if="auth.user?.is_admin"
+          :model-value="isGlobal"
+          class="text-sm text-ink-muted"
+          data-testid="group-is-global-checkbox"
+          @update:model-value="isGlobal = $event === true"
+        >{{ $t('library.isGlobal') }}</AuCheckbox>
         <div class="flex gap-2">
           <AuButton variant="secondary" size="lg" @click="createGroupOpen = false">
             {{ $t('common.cancel') }}

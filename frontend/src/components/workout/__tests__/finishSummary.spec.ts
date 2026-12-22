@@ -135,12 +135,12 @@ describe('FinishSummary', () => {
     it('toggles on click, calling updateWorkout with the new value', async () => {
       const wrapper = build()
       const toggle = wrapper.get('[data-testid="stretched-toggle"]')
-      expect(toggle.attributes('aria-pressed')).toBe('false')
+      expect((toggle.element as HTMLInputElement).checked).toBe(false)
 
-      await toggle.trigger('click')
+      await toggle.setValue(true)
       await flushPromises()
 
-      expect(toggle.attributes('aria-pressed')).toBe('true')
+      expect((toggle.element as HTMLInputElement).checked).toBe(true)
       expect(domain.updateWorkout).toHaveBeenCalledWith(9, { stretched: true })
     })
 
@@ -149,10 +149,10 @@ describe('FinishSummary', () => {
       const wrapper = build()
       const toggle = wrapper.get('[data-testid="stretched-toggle"]')
 
-      await toggle.trigger('click')
+      await toggle.setValue(true)
       await flushPromises()
 
-      expect(toggle.attributes('aria-pressed')).toBe('false')
+      expect((toggle.element as HTMLInputElement).checked).toBe(false)
     })
   })
 

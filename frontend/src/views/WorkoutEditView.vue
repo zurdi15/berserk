@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuDateField, AuField, AuInput, AuStepper, AuTimeField, toast } from 'audhumla'
+import { AuButton, AuCheckbox, AuDateField, AuField, AuInput, AuStepper, AuTimeField, toast } from 'audhumla'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -333,21 +333,12 @@ onMounted(() => {
         <AuInput v-model="note" />
       </AuField>
 
-      <button
-        type="button"
+      <AuCheckbox
+        :model-value="workoutEditor.workout.stretched"
+        class="text-sm text-ink-muted"
         data-testid="stretched-toggle"
-        class="bk-press flex items-center gap-2 text-sm"
-        :class="workoutEditor.workout.stretched ? 'text-aurora' : 'text-ink-muted'"
-        :aria-pressed="workoutEditor.workout.stretched ? 'true' : 'false'"
-        @click="toggleStretched"
-      >
-        <span
-          class="w-4 h-4 rounded-xs border shrink-0"
-          :class="workoutEditor.workout.stretched ? 'border-aurora bg-aurora/20' : 'border-line'"
-          aria-hidden="true"
-        />
-        {{ t('workout.stretched') }}
-      </button>
+        @update:model-value="toggleStretched"
+      >{{ t('workout.stretched') }}</AuCheckbox>
     </div>
 
     <SaveAsRoutineSheet

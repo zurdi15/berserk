@@ -506,7 +506,7 @@ describe('AdminCard', () => {
 
       const adminCheckbox = document.querySelector('[data-testid="edit-is-admin-checkbox"]') as HTMLButtonElement
       expect(adminCheckbox).not.toBeNull()
-      expect(adminCheckbox.getAttribute('aria-checked')).toBe('false') // user2 no es admin
+      expect((adminCheckbox as unknown as HTMLInputElement).checked).toBe(false) // user2 no es admin
 
       usernameInput.value = 'user2renamed'
       usernameInput.dispatchEvent(new Event('input', { bubbles: true }))

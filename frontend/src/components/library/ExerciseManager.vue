@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil, X } from '@lucide/vue'
-import { AuButton, AuCard, AuDialog, AuField, AuIconButton, AuInput, AuRadio, AuRadioGroup, AuSelect, AuStepper, toast } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuDialog, AuField, AuIconButton, AuInput, AuRadio, AuRadioGroup, AuSelect, AuStepper, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -14,7 +14,6 @@ import { imageFramingStyle } from '@/utils/imageFraming'
 import { getViewCache, setViewCache } from '@/utils/viewCache'
 import { foldSearchText } from '@/utils/searchFold'
 import { useAuthStore } from '@/stores/auth'
-import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
@@ -690,20 +689,12 @@ async function confirmDelete() {
              flechas del navegador); la leyenda nombra el grupo entero -->
         <AuRadioGroup v-model="primaryGroupId" :label="$t('library.muscleGroups')" data-testid="muscle-groups-field">
           <div v-for="group in muscleGroups" :key="group.id" class="flex items-center gap-3">
-            <div class="flex items-center gap-2">
-              <BkCheck
-                size="sm"
-                :model-value="checkedGroupIds.includes(group.id)"
-                :data-testid="`muscle-group-checkbox-${group.id}`"
-                :aria-label="groupLabel(group)"
-                @update:model-value="setGroupChecked(group.id, $event)"
-              />
-              <button
-                type="button"
-                class="bk-press text-sm text-ink-muted text-left"
-                @click="setGroupChecked(group.id, !checkedGroupIds.includes(group.id))"
-              >{{ groupLabel(group) }}</button>
-            </div>
+            <AuCheckbox
+              :model-value="checkedGroupIds.includes(group.id)"
+              class="text-sm text-ink-muted"
+              :data-testid="`muscle-group-checkbox-${group.id}`"
+              @update:model-value="setGroupChecked(group.id, $event === true)"
+            >{{ groupLabel(group) }}</AuCheckbox>
             <AuRadio
               v-if="checkedGroupIds.includes(group.id)"
               :value="group.id"

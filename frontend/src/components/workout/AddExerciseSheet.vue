@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuDialog, AuListbox } from 'audhumla'
+import { AuCheckbox, AuDialog, AuListbox } from 'audhumla'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -10,7 +10,6 @@ import { toastApiError } from '@/utils/apiErrors'
 import { useAuthStore } from '@/stores/auth'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
-import BkCheck from '@/lib/BkCheck.vue'
 import GroupFilterSelect from '@/lib/GroupFilterSelect.vue'
 import { groupRune, primaryMuscleGroup, primaryRune } from '@/lib/runeResolve'
 import type { RuneName } from '@/lib/runes'
@@ -177,19 +176,13 @@ watch(
     <!-- v0.8.0: check de superserie sobre la lista (solo si el store de esta
          superficie sabe añadir pares — el editor retroactivo no lo enseña) -->
     <div v-if="actions.addSupersetPair" class="px-1 pb-2 space-y-1">
-      <div class="flex items-center gap-2">
-        <BkCheck
-          size="sm"
-          :model-value="supersetMode"
-          data-testid="superset-mode-checkbox"
-          :aria-label="t('workout.supersetMode')"
-          @update:model-value="supersetMode = $event"
-        />
-        <button type="button" class="bk-press text-sm text-ink-muted" @click="supersetMode = !supersetMode">
-          {{ t('workout.supersetMode') }}
-        </button>
-      </div>
-      <p v-if="supersetMode" class="text-xs text-aurora pl-6" data-testid="superset-pick-hint">
+      <AuCheckbox
+        :model-value="supersetMode"
+        class="text-sm text-ink-muted"
+        data-testid="superset-mode-checkbox"
+        @update:model-value="supersetMode = $event === true"
+      >{{ t('workout.supersetMode') }}</AuCheckbox>
+      <p v-if="supersetMode" class="text-xs text-aurora pl-7" data-testid="superset-pick-hint">
         {{ firstPick ? t('workout.supersetPickSecond', { name: labelFor(firstPick) }) : t('workout.supersetPickFirst') }}
       </p>
     </div>

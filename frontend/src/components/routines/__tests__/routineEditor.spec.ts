@@ -539,7 +539,7 @@ describe('RoutineEditorSheet', () => {
       const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
-      expect(checkbox.getAttribute('aria-checked')).toBe('true')
+      expect((checkbox as unknown as HTMLInputElement).checked).toBe(true)
     })
 
     it('reflects the routine\'s is_global when editing an existing one', async () => {
@@ -556,7 +556,7 @@ describe('RoutineEditorSheet', () => {
       const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
-      expect(checkbox.getAttribute('aria-checked')).toBe('true')
+      expect((checkbox as unknown as HTMLInputElement).checked).toBe(true)
     })
 
     it('saving a NEW routine without touching the (already-checked) checkbox sends is_global: true to createRoutine', async () => {
@@ -573,7 +573,7 @@ describe('RoutineEditorSheet', () => {
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       // sin tocar el checkbox: ya nace marcado (item 10)
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
-      expect(checkbox.getAttribute('aria-checked')).toBe('true')
+      expect((checkbox as unknown as HTMLInputElement).checked).toBe(true)
       await wrapper.vm.$nextTick()
 
       const saveButton = Array.from(dialog.querySelectorAll('button')).find((b) => b.textContent === 'Guardar')
@@ -625,7 +625,7 @@ describe('RoutineEditorSheet', () => {
       const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
-      expect(checkbox.getAttribute('aria-checked')).toBe('true')
+      expect((checkbox as unknown as HTMLInputElement).checked).toBe(true)
       checkbox.click()
       await wrapper.vm.$nextTick()
 
@@ -649,9 +649,9 @@ describe('RoutineEditorSheet', () => {
       // flujo globalize)
       const dialogs = document.querySelectorAll('dialog[open]:has(.bg-surface-raised)')
       const dialog = dialogs[dialogs.length - 1] as HTMLElement
-      // facelift v4: control PROPIO (BkCheck, role=checkbox) — nunca nativo
+      // AuCheckbox: un input nativo de tipo checkbox
       const checkbox = dialog.querySelector('[data-testid="routine-is-global-checkbox"]') as HTMLButtonElement
-      expect(checkbox.getAttribute('role')).toBe('checkbox')
+      expect(checkbox.type).toBe('checkbox')
       expect(checkbox.disabled).toBe(false)
     })
   })

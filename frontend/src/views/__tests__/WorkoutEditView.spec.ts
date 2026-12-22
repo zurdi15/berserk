@@ -367,13 +367,13 @@ describe('WorkoutEditView', () => {
       await flushPromises()
 
       const toggle = wrapper.get('[data-testid="stretched-toggle"]')
-      expect(toggle.attributes('aria-pressed')).toBe('false')
+      expect((toggle.element as HTMLInputElement).checked).toBe(false)
 
       await toggle.trigger('click')
       await flushPromises()
 
       expect(domain.updateWorkout).toHaveBeenCalledWith(4, { stretched: true })
-      expect(toggle.attributes('aria-pressed')).toBe('true')
+      expect((toggle.element as HTMLInputElement).checked).toBe(true)
     })
   })
 

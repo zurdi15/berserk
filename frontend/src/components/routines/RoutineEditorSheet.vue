@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Pencil } from '@lucide/vue'
-import { AuButton, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
+import { AuButton, AuCheckbox, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -9,7 +9,6 @@ import { createRoutine, deleteRoutineImage, listExercises, listMuscleGroups, rep
 import { toastApiError } from '@/utils/apiErrors'
 import { displayToKg, kgToDisplay } from '@/utils/units'
 import { useAuthStore } from '@/stores/auth'
-import BkCheck from '@/lib/BkCheck.vue'
 import BkRune from '@/lib/BkRune.vue'
 import { FUTHARK_RUNE_NAMES, type RuneName } from '@/lib/runes'
 import { normalizeSupersets, supersetLabels, type SupersetValue } from '@/lib/supersets'
@@ -609,19 +608,13 @@ watch(
            cedía la propiedad) — mismo patrón visual que el checkbox
            isPublic de ExerciseManager. -->
       <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <BkCheck
-            size="sm"
-            :model-value="isGlobal"
-            data-testid="routine-is-global-checkbox"
-            :aria-label="$t('routines.isGlobal')"
-            @update:model-value="isGlobal = $event"
-          />
-          <button type="button" class="bk-press text-sm text-ink-muted" @click="isGlobal = !isGlobal">
-            {{ $t('routines.isGlobal') }}
-          </button>
-        </div>
-        <p class="text-xs text-ink-faint pl-6">{{ $t('routines.isGlobalHint') }}</p>
+        <AuCheckbox
+          :model-value="isGlobal"
+          class="text-sm text-ink-muted"
+          data-testid="routine-is-global-checkbox"
+          @update:model-value="isGlobal = $event === true"
+        >{{ $t('routines.isGlobal') }}</AuCheckbox>
+        <p class="text-xs text-ink-faint pl-7">{{ $t('routines.isGlobalHint') }}</p>
       </div>
 
       <!-- Exercises Section -->

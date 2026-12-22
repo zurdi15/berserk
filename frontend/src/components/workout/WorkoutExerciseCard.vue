@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuCard, AuDialog, AuStepper } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuDialog, AuStepper } from 'audhumla'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -41,7 +41,6 @@ import {
   type PersistedCardioCountdown,
 } from '@/utils/uiPrefs'
 import { displayToKg, formatLoad, kgToDisplay } from '@/utils/units'
-import BkCheck from '@/lib/BkCheck.vue'
 import BkMedia from '@/lib/BkMedia.vue'
 import BkRune from '@/lib/BkRune.vue'
 import type { RuneName } from '@/lib/runes'
@@ -1134,9 +1133,10 @@ async function moveDown() {
         </span>
         <!-- des-marcar = borrar la serie (facelift v2) — el pie del cajón
              de edición sigue existiendo como camino explícito -->
-        <BkCheck
+        <AuCheckbox
           :model-value="true"
-          size="md"
+          size="lg"
+          celebrate
           :disabled="locked"
           :aria-label="set.is_warmup ? t('workout.warmup') : t('workout.setDone', { n: effectiveNumber(set) })"
           :data-testid="`uncheck-set-${set.id}`"
@@ -1168,11 +1168,15 @@ async function moveDown() {
             <template v-if="!isCardio">{{ effectiveSetCount + g }}. </template>{{ ghostLabel }}
           </span>
         </button>
-        <BkCheck
+        <!-- el check del fantasma queda marcado mientras se registra: el
+             gesto (relleno con muelle, tick que se dibuja) se ve entero bajo
+             el dedo; un segundo toque lo frena quickLogWith -->
+        <AuCheckbox
           v-if="g === 1"
-          :model-value="false"
-          size="md"
-          :disabled="quickLogging || !exercise"
+          :model-value="quickLogging"
+          size="lg"
+          celebrate
+          :disabled="!exercise"
           :data-testid="`ghost-check-${workoutExercise.id}`"
           :aria-label="t('workout.logSet')"
           @update:model-value="quickLog"

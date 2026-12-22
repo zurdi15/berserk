@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Eye, Pencil, X } from '@lucide/vue'
-import { AuButton, AuCard, AuColorSwatches, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
+import { AuButton, AuCard, AuCheckbox, AuColorSwatches, AuDialog, AuField, AuIconButton, AuInput, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -22,7 +22,6 @@ import { parseUtc } from '@/utils/datetime'
 import { isPasswordValid, passwordErrorKey } from '@/utils/passwordValidation'
 import { ApiError } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import BkCheck from '@/lib/BkCheck.vue'
 import BkUser from '@/lib/BkUser.vue'
 import { USER_COLOR_OPTIONS } from '@/tokens/userColors'
 
@@ -577,16 +576,12 @@ function redeemUrl(token: string): string {
         <AuField :label="$t('admin.password')" :error="createPasswordError" label-inside data-testid="create-password-field">
           <AuInput v-model="createPassword" type="password" />
         </AuField>
-        <label class="flex items-center gap-2 cursor-pointer">
-          <BkCheck
-            size="sm"
-            :model-value="createIsAdmin"
-            data-testid="create-is-admin-checkbox"
-            :aria-label="$t('admin.isAdmin')"
-            @update:model-value="createIsAdmin = $event"
-          />
-          <span class="text-sm text-ink-muted">{{ $t('admin.isAdmin') }}</span>
-        </label>
+        <AuCheckbox
+          :model-value="createIsAdmin"
+          class="text-sm text-ink-muted"
+          data-testid="create-is-admin-checkbox"
+          @update:model-value="createIsAdmin = $event === true"
+        >{{ $t('admin.isAdmin') }}</AuCheckbox>
         <div class="flex gap-2">
           <AuButton variant="secondary" size="lg"
             @click="createUserOpen = false"
@@ -629,19 +624,13 @@ function redeemUrl(token: string): string {
              en la propia fila — mismo criterio visual que resetear/borrar,
              que ya desaparecen del todo para uno mismo en vez de quedar
              ahí sin poder tocarse -->
-        <label
+        <AuCheckbox
           v-if="editUserId !== null && !isOwnUser(editUserId)"
-          class="flex items-center gap-2 cursor-pointer"
-        >
-          <BkCheck
-            size="sm"
-            :model-value="editIsAdmin"
-            data-testid="edit-is-admin-checkbox"
-            :aria-label="$t('admin.isAdmin')"
-            @update:model-value="editIsAdmin = $event"
-          />
-          <span class="text-sm text-ink-muted">{{ $t('admin.isAdmin') }}</span>
-        </label>
+          :model-value="editIsAdmin"
+          class="text-sm text-ink-muted"
+          data-testid="edit-is-admin-checkbox"
+          @update:model-value="editIsAdmin = $event === true"
+        >{{ $t('admin.isAdmin') }}</AuCheckbox>
         <div class="flex gap-2">
           <AuButton variant="secondary" size="lg"
             @click="editUserOpen = false"

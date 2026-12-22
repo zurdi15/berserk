@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuField, AuInput, useAnimatedNumber } from 'audhumla'
+import { AuButton, AuCheckbox, AuField, AuInput, useAnimatedNumber } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -163,28 +163,17 @@ watch(note, () => {
       <AuInput v-model="note" />
     </AuField>
 
-    <!-- estirado: mismo contrato (botón con aria-pressed) con el check
-         grande del rediseño como visual — span, no BkCheck: un botón dentro
-         de otro botón sería HTML inválido -->
-    <button
-      type="button"
+    <!-- estirado: el mismo check grande que marca una serie hecha
+         (AuCheckbox celebrate); si el guardado falla, toggleStretched
+         revierte y la casilla vuelve con él -->
+    <AuCheckbox
+      :model-value="stretched"
+      size="lg"
+      celebrate
+      class="text-base text-ink-muted"
       data-testid="stretched-toggle"
-      class="bk-press flex items-center gap-3 text-base"
-      :class="stretched ? 'text-aurora' : 'text-ink-muted'"
-      :aria-pressed="stretched ? 'true' : 'false'"
-      @click="toggleStretched"
-    >
-      <span
-        class="flex items-center justify-center w-7 h-7 rounded-md border-2 shrink-0 transition-colors"
-        :class="stretched ? 'border-aurora bg-aurora-deep text-void' : 'border-line-strong text-transparent'"
-        aria-hidden="true"
-      >
-        <svg v-if="stretched" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
-          <path d="M4 12.5l5 5L20 7" />
-        </svg>
-      </span>
-      {{ t('workout.stretched') }}
-    </button>
+      @update:model-value="toggleStretched"
+    >{{ t('workout.stretched') }}</AuCheckbox>
 
     <AuButton variant="secondary" size="lg"
       block

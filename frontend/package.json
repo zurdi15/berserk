@@ -17,7 +17,7 @@
     "@fontsource/chakra-petch": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@lucide/vue": "^1.95.0",
-    "audhumla": "^0.31.0",
+    "audhumla": "^0.32.0",
     "pinia": "^3.0.2",
     "uplot": "^1.6.32",
     "vue": "^3.5.13",

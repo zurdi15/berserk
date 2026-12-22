@@ -1,13 +1,12 @@
 import { mount, RouterLinkStub } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
-import BkCheck from '../BkCheck.vue'
 import BkHero from '../BkHero.vue'
 import BkMedia from '../BkMedia.vue'
 
 // primitivas nuevas del facelift — ver el plan del rediseño: BkChip extrae
 // el chip inline repetido, BkMedia es la pieza "fotos protagonistas" con
-// fallback rúnico, BkCheck el check grande de serie, BkSegmentedProgress la
+// fallback rúnico (el check grande de serie es AuCheckbox celebrate), BkSegmentedProgress la
 // barra por bloques del player, BkListRow la fila de hub/listas y BkHero el
 // hero con scrim.
 
@@ -99,33 +98,5 @@ describe('BkHero', () => {
     expect(wrapper.classes()).toContain('bk-hero-backdrop')
     expect(wrapper.classes()).not.toContain('bk-hero-island')
     expect(wrapper.html()).toContain('from-scrim')
-  })
-})
-
-describe('BkCheck', () => {
-  it('is a custom checkbox button, never a native input (noNativeFormControls)', () => {
-    const wrapper = mount(BkCheck, { props: { modelValue: false } })
-    expect(wrapper.element.tagName).toBe('BUTTON')
-    expect(wrapper.attributes('role')).toBe('checkbox')
-    expect(wrapper.attributes('aria-checked')).toBe('false')
-    expect(wrapper.find('input').exists()).toBe(false)
-  })
-
-  it('toggles via update:modelValue and draws the tick only when checked', async () => {
-    const wrapper = mount(BkCheck, { props: { modelValue: false } })
-    expect(wrapper.find('svg').exists()).toBe(false)
-    await wrapper.trigger('click')
-    expect(wrapper.emitted('update:modelValue')![0]).toEqual([true])
-
-    const checked = mount(BkCheck, { props: { modelValue: true } })
-    expect(checked.attributes('aria-checked')).toBe('true')
-    expect(checked.find('svg path').classes()).toContain('bk-check-stroke')
-    expect(checked.classes()).toContain('bk-check-pop')
-  })
-
-  it('disabled blocks the toggle', async () => {
-    const wrapper = mount(BkCheck, { props: { modelValue: false, disabled: true } })
-    await wrapper.trigger('click')
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 })
