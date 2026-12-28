@@ -1,6 +1,6 @@
 # berserk · Wear OS
 
-App de reloj (Galaxy Watch 8 / Wear OS 6+) que muestra los temporizadores de berserk: cuenta atrás de descanso, countdown de cardio y crono del entreno, con vibración en la muñeca al llegar a cero. No habla con el servidor ni con la web: **la shell Android del móvil ([mobile/android](../android)) publica cada temporizador en la Wear OS Data Layer y el reloj lo pinta**.
+App de reloj (Galaxy Watch 8 / Wear OS 6+) que muestra los temporizadores de berserk: cuenta atrás de descanso, countdown de cardio y crono del entreno, con vibración en la muñeca al llegar a cero. No habla con el servidor ni con la web (a Internet solo sale para buscar su propia actualización en GitHub): **la shell Android del móvil ([mobile/android](../android)) publica cada temporizador en la Wear OS Data Layer y el reloj lo pinta**.
 
 ```
 Web (restTimer.ts / WorkoutExerciseCard.vue / activeWorkout.ts)
@@ -61,7 +61,11 @@ La release firmada la hace CI (`.github/workflows/android.yml`, job `wear`) con 
 4. En el móvil, la shell de la **misma versión** (o posterior con el puente): en *Perfil → Ajustes* debe leerse "Reloj vinculado: Galaxy Watch8". Arranca un descanso: la cuenta atrás aparece en el reloj en uno o dos segundos.
 5. Apaga la depuración inalámbrica al terminar: gasta batería.
 
-Para actualizar, repite `adb connect` + `adb install -r`. La app del reloj es deliberadamente "tonta" (solo pinta estado), así que rara vez cambia.
+### Actualizar
+
+Desde la versión que trae `AppUpdater`, la app se actualiza sola, sin adb: al abrirla en reposo mira la última release de GitHub (como mucho cada 6 horas) y, si hay una más nueva, enseña **Actualizar a vX.Y.Z**. Descarga la APK por Wi-Fi si puede, comprueba su SHA-256 contra el que publica GitHub y la instala. La primera vez el reloj abre sus ajustes para permitir «Instalar apps desconocidas»; al volver, sigue solo. Con un temporizador en marcha no se ofrece, porque instalar mata el proceso.
+
+Android exige la misma firma, así que solo entra una APK firmada con el keystore de la release. Para probarlo en local, `BK_UPDATE_URL` cambia la dirección al compilar (un JSON con la forma del de GitHub: `tag_name` y `assets` con `name`, `browser_download_url` y `digest`).
 
 En debug, las dos APKs (shell y reloj) tienen que firmarse con el **mismo** keystore de debug (la misma máquina) y sin `applicationIdSuffix`: la Data Layer falla en silencio si el paquete o la firma no coinciden.
 

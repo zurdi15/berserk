@@ -64,6 +64,8 @@ import dev.zurdi.berserk.wear.core.TimerKind
 import dev.zurdi.berserk.wear.notify.Haptics
 import dev.zurdi.berserk.wear.sync.PhoneLink
 import dev.zurdi.berserk.wear.ui.theme.Slab
+import dev.zurdi.berserk.wear.update.AppUpdater
+import dev.zurdi.berserk.wear.update.UpdateState
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -97,12 +99,14 @@ private val STEPPER_VALUE_WIDTH = 84.dp
 fun TimerApp(
     engine: TimerEngine,
     link: PhoneLink,
+    updater: AppUpdater,
     appVersion: String,
     notificationsGranted: Boolean,
 ) {
     val board by engine.board.collectAsState()
     val exerciseSpec by engine.exercise.collectAsState()
     val undeliveredAt by engine.commandUndeliveredAt.collectAsState()
+    val update by updater.state.collectAsState()
     val presenceFlow = remember(link) { link.phonePresence() }
     // arranca apagada hasta la primera lectura (sub-segundo): mejor que una runa optimista
     val phonePresence by presenceFlow.collectAsState(initial = PhoneLink.PhonePresence.NONE)
@@ -161,6 +165,8 @@ fun TimerApp(
                 presence = phonePresence,
                 notificationsGranted = notificationsGranted,
                 appVersion = appVersion,
+                update = update,
+                onUpdate = updater::install,
             )
         }
     }
@@ -537,7 +543,13 @@ private fun AlarmScreen(timer: ActiveTimer, onAcknowledge: () -> Unit) {
 }
 
 @Composable
-private fun IdleScreen(presence: PhoneLink.PhonePresence, notificationsGranted: Boolean, appVersion: String) {
+private fun IdleScreen(
+    presence: PhoneLink.PhonePresence,
+    notificationsGranted: Boolean,
+    appVersion: String,
+    update: UpdateState,
+    onUpdate: () -> Unit,
+) {
     val aurora = MaterialTheme.colorScheme.primary
     val pulse by rememberPulse(periodMs = 3_000, label = "idle")
     val nearby = presence == PhoneLink.PhonePresence.NEARBY
@@ -587,6 +599,7 @@ private fun IdleScreen(presence: PhoneLink.PhonePresence, notificationsGranted: 
                         modifier = Modifier.padding(horizontal = 24.dp),
                     )
                 }
+                UpdateAction(update, onUpdate)
             }
             Text(
                 text = stringResource(R.string.version, appVersion),
@@ -596,6 +609,45 @@ private fun IdleScreen(presence: PhoneLink.PhonePresence, notificationsGranted: 
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp),
             )
         }
+    }
+}
+
+/**
+ * Versión nueva: botón para instalarla y, desde ahí, en qué va. Solo en reposo:
+ * instalar mata el proceso y en pleno entreno se llevaría la cuenta atrás.
+ */
+@Composable
+private fun UpdateAction(update: UpdateState, onUpdate: () -> Unit) {
+    val button = when (update) {
+        is UpdateState.Available -> stringResource(R.string.update_available, update.version)
+        is UpdateState.Failed -> stringResource(R.string.update_failed, update.version)
+        else -> null
+    }
+    val progress = when (update) {
+        is UpdateState.Downloading -> stringResource(R.string.update_downloading, update.percent)
+        UpdateState.Asking -> stringResource(R.string.update_asking)
+        UpdateState.Installing -> stringResource(R.string.update_installing)
+        else -> null
+    }
+    if (button != null) {
+        Spacer(Modifier.height(10.dp))
+        CompactButton(
+            onClick = onUpdate,
+            colors = ButtonDefaults.filledTonalButtonColors(
+                containerColor = Slab,
+                contentColor = MaterialTheme.colorScheme.primary,
+            ),
+        ) {
+            Text(text = button, textAlign = TextAlign.Center, maxLines = 1)
+        }
+    } else if (progress != null) {
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = progress,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

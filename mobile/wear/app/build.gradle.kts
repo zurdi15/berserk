@@ -31,6 +31,9 @@ android {
         targetSdk = 36
         versionCode = bkVersionCode
         versionName = bkVersionName
+        // la última release publicada; el env solo sirve para probar contra un servidor local
+        val updateUrl = System.getenv("BK_UPDATE_URL") ?: "https://api.github.com/repos/zurdi15/berserk/releases/latest"
+        buildConfigField("String", "UPDATE_URL", "\"$updateUrl\"")
     }
 
     signingConfigs {

@@ -20,6 +20,15 @@
          justo lo que es esta. Sin exactitud se degrada a inexacta (ver TimerAlarms). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- actualizarse a sí misma desde la release de GitHub (ver AppUpdater) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <queries>
+        <intent><action android:name="android.settings.MANAGE_UNKNOWN_APP_SOURCES" /></intent>
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -84,6 +93,10 @@
             android:name=".alarm.AlarmService"
             android:exported="false"
             android:foregroundServiceType="shortService" />
+
+        <receiver
+            android:name=".update.UpdateReceiver"
+            android:exported="false" />
 
         <!-- tras reiniciar o actualizar: las alarmas se pierden → rehidratar -->
         <receiver

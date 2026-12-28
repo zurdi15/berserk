@@ -14,6 +14,7 @@ import dev.zurdi.berserk.wear.BuildConfig
 import dev.zurdi.berserk.wear.TimerEngine
 import dev.zurdi.berserk.wear.sync.PhoneLink
 import dev.zurdi.berserk.wear.ui.theme.BerserkWearTheme
+import dev.zurdi.berserk.wear.update.AppUpdater
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -37,6 +38,7 @@ class MainActivity : ComponentActivity() {
                 TimerApp(
                     engine = engine,
                     link = link,
+                    updater = AppUpdater.get(this),
                     appVersion = BuildConfig.VERSION_NAME,
                     notificationsGranted = notificationsGranted.value,
                 )
@@ -55,6 +57,7 @@ class MainActivity : ComponentActivity() {
         // por si se perdió algún evento (app recién instalada, Play services
         // reiniciado): la Data Layer guarda el último estado de cada temporizador
         lifecycleScope.launch { engine.restoreFromDataLayer() }
+        AppUpdater.get(this).check()
     }
 
     /** Sin POST_NOTIFICATIONS no hay ongoing ni Ongoing Activity: se pide la primera vez que se abre la app. */

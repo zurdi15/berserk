@@ -27,4 +27,9 @@
     <string name="phone_disconnected">Phone not connected</string>
     <string name="notifications_needed">Allow notifications to see timers on the watch face</string>
     <string name="version">v%1$s</string>
+    <string name="update_available">Update to v%1$s</string>
+    <string name="update_downloading">Downloading %1$d%%</string>
+    <string name="update_asking">Allow installing apps</string>
+    <string name="update_installing">Installing…</string>
+    <string name="update_failed">Retry v%1$s</string>
 </resources>
