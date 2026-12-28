@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.50.0 - 2026-12-28
+
+### Añadido
+
+- La app del reloj se actualiza sola, sin ordenador: cuando hay versión nueva aparece un botón en su pantalla de reposo. La primera vez el reloj pide permitir «Instalar apps desconocidas». Esta versión hay que instalarla todavía como siempre; las siguientes, desde el propio reloj.
+
 ## 0.49.0 - 2026-12-22
 
 ### Cambiado
